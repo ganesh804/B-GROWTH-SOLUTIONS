@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
 import { ArrowRight, Check, Star, Zap, ShieldCheck, Clock, Sparkles } from 'lucide-react';
@@ -80,10 +80,15 @@ const addOns = [
 ];
 
 export default async function PricingPage() {
-  const faqs = await prisma.fAQ.findMany({ 
-    where: { category: 'Pricing' }, 
-    orderBy: { order: 'asc' } 
-  });
+  let faqs: any[] = [];
+  try {
+    faqs = await prisma.fAQ.findMany({ 
+      where: { category: 'Pricing' }, 
+      orderBy: { order: 'asc' } 
+    });
+  } catch (err) {
+    console.error('PricingPage faqs query error:', err);
+  }
 
   return (
     <div className="min-h-screen bg-white">

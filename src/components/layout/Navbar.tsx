@@ -44,7 +44,7 @@ export default function Navbar() {
             <img
               src="/nav-logo.png"
               alt="B Growth Agency"
-              className="h-7 sm:h-8 xl:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-9 sm:h-10 xl:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
             />
           </Link>
 

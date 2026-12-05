@@ -1,0 +1,241 @@
+[
+  {
+    "id": "audit_vz0aegs",
+    "auditNumber": "BGA-MED-2581",
+    "auditDate": "11 Nov 2026",
+    "leadAuditor": "Adharsh Katari (Clinical Principal Lead)",
+    "patient": {
+      "companyName": "Apex Wealth Partners",
+      "websiteUrl": "https://apexwealth.example.com",
+      "industry": "FinTech & Wealth Management",
+      "stage": "scaling",
+      "currentMonthlyRevenue": 2800000,
+      "targetMonthlyRevenue": 7500000,
+      "averageOrderValue": 450000,
+      "monthlyVisitors": 14200,
+      "primaryComplaints": [
+        "High paid ad spend with rising CAC",
+        "Low mobile visitor conversion (<0.9%)",
+        "No interactive wealth projection tools"
+      ],
+      "biomarkers": {
+        "trafficScore": 7.2,
+        "conversionScore": 3.1,
+        "brandingScore": 7.8,
+        "retentionScore": 6.5,
+        "videoScore": 4
+      }
+    },
+    "healthIndex": 56,
+    "clinicalCondition": "CHRONIC_HEMORRHAGE",
+    "conditionTitle": "Chronic Bottleneck: Heart & Circulation Malfunction",
+    "executiveDiagnosis": "Apex Wealth Partners has viable core offerings, but the growth engine is choked specifically by its HEART. Solving this single organ will release massive trapped revenue.",
+    "organs": {
+      "lungs": {
+        "key": "lungs",
+        "name": "Lungs & Oxygenation (Organic Demand & Inbound Traffic)",
+        "anatomicalFunction": "Extracts oxygen (qualified buyers) from the market ecosystem to sustain business metabolism.",
+        "score": 72,
+        "status": "HEALTHY",
+        "statusColor": "text-emerald-600 bg-emerald-50 border-emerald-200",
+        "clinicalFinding": "Deep healthy respiration. Consistent inbound qualified demand actively feeding sales channels.",
+        "primaryRisk": "Sudden platform algorithmic change or ad spend pause could trigger immediate liquidity crisis."
+      },
+      "heart": {
+        "key": "heart",
+        "name": "Heart & Circulation (Conversion Architecture & Digital Experience)",
+        "anatomicalFunction": "Pumps warm visitor attention through high-converting funnel pathways into settled revenue.",
+        "score": 31,
+        "status": "CRITICAL",
+        "statusColor": "text-rose-600 bg-rose-50 border-rose-200",
+        "clinicalFinding": "Cardiac arrest in conversion funnel. Sub-1% visitor conversion, sluggish mobile LCP (>3.8s), causing 80%+ traffic leak.",
+        "primaryRisk": "Every marketing rupee spent is 70% wasted because the website funnel cannot hold blood/capital."
+      },
+      "immune": {
+        "key": "immune",
+        "name": "Immune System (Brand Authority & Pricing Moat)",
+        "anatomicalFunction": "Protects gross margins against commodity pricing pressure and copycat competitors.",
+        "score": 78,
+        "status": "HEALTHY",
+        "statusColor": "text-emerald-600 bg-emerald-50 border-emerald-200",
+        "clinicalFinding": "Impermeable brand moat. Premium typography, bespoke design tokens, and undeniable aesthetic supremacy.",
+        "primaryRisk": "Competitors with superior visual identity will continue undercutting or stealing high-tier clients."
+      },
+      "metabolism": {
+        "key": "metabolism",
+        "name": "Digestive Metabolism (Retention, Client Portal & LTV)",
+        "anatomicalFunction": "Digests closed deals into compounded recurring cashflow and organic referral loops.",
+        "score": 65,
+        "status": "VULNERABLE",
+        "statusColor": "text-amber-600 bg-amber-50 border-amber-200",
+        "clinicalFinding": "Functional but leaking. Repeat referral loop is accidental rather than engineered into an automated client ecosystem.",
+        "primaryRisk": "Company stays on a grueling acquisition treadmill, working twice as hard just to replace lost revenue."
+      },
+      "voice": {
+        "key": "voice",
+        "name": "Vocal Chords & Nervous System (Cinema Video & Emotional Resonance)",
+        "anatomicalFunction": "Broadcasts category authority through high-retention video storytelling that stops scrolls.",
+        "score": 40,
+        "status": "CRITICAL",
+        "statusColor": "text-rose-600 bg-rose-50 border-rose-200",
+        "clinicalFinding": "Vocal mutism. Zero commercial video assets. Competitors with dynamic video reels capture 90% of user attention.",
+        "primaryRisk": "Social and digital audiences ignore static banners, driving ad fatigue and soaring cost-per-click."
+      }
+    },
+    "criticalBottleneckOrgan": "heart",
+    "prescription": {
+      "primaryPackage": {
+        "name": "Growth Engine Sprint (Next.js 14 Custom Architecture)",
+        "slug": "web-development",
+        "priceFormatted": "₹34,999",
+        "timeline": "14-Day Delivery",
+        "clinicalObjective": "Resuscitate conversion heart rate: Replace slow template site with sub-second Next.js 14 stack, bespoke CRO layout, and interactive lead capture.",
+        "deliverables": [
+          "Next.js 14 App Router Architecture (Lighthouse 98+ Guarantee)",
+          "Bespoke Figma UI/UX Conversion Design System",
+          "Interactive High-Intent Lead Capture Flows",
+          "Integrated Analytics & Real-Time Conversion Tracking"
+        ]
+      },
+      "auxiliaryTherapies": [
+        {
+          "name": "Complete Visual Brand Identity Kit",
+          "costFormatted": "₹8,999",
+          "clinicalReason": "Eliminate cheap perception so visitors feel confident booking high-ticket services."
+        },
+        {
+          "name": "Commercial Video Bundle (5 High-Retention Reels)",
+          "costFormatted": "₹8,499",
+          "clinicalReason": "Embed dynamic founder video proofs directly into hero conversion paths."
+        }
+      ],
+      "contraindications": [
+        "CEASE all performance ad budget increases immediately until conversion rate crosses 2.5%.",
+        "DO NOT purchase cheap off-the-shelf WordPress/Wix plugins that degrade Core Web Vitals."
+      ],
+      "projectedRevenueLift": {
+        "low": 1645000,
+        "high": 3995000,
+        "recoveryTimeDays": 14,
+        "estimatedRoas": "4.8x - 8.2x"
+      }
+    }
+  },
+  {
+    "id": "audit_ug97uhb",
+    "auditNumber": "BGA-MED-7830",
+    "auditDate": "11 Nov 2026",
+    "leadAuditor": "Adharsh Katari (Clinical Principal Lead)",
+    "patient": {
+      "companyName": "FitVerse Athletics",
+      "websiteUrl": "https://fitverse.example.com",
+      "industry": "D2C Activewear & Athletics",
+      "stage": "growth",
+      "currentMonthlyRevenue": 850000,
+      "targetMonthlyRevenue": 3000000,
+      "averageOrderValue": 2400,
+      "monthlyVisitors": 32000,
+      "primaryComplaints": [
+        "Ad fatigue on Instagram & Meta",
+        "Social audience scrolling past static poster ads",
+        "Competitors releasing viral cinema reels"
+      ],
+      "biomarkers": {
+        "trafficScore": 6,
+        "conversionScore": 5.5,
+        "brandingScore": 5.8,
+        "retentionScore": 4.8,
+        "videoScore": 2.5
+      }
+    },
+    "healthIndex": 52,
+    "clinicalCondition": "CHRONIC_HEMORRHAGE",
+    "conditionTitle": "Chronic Bottleneck: Vocal Chords & Nervous System Malfunction",
+    "executiveDiagnosis": "FitVerse Athletics has viable core offerings, but the growth engine is choked specifically by its VOICE. Solving this single organ will release massive trapped revenue.",
+    "organs": {
+      "lungs": {
+        "key": "lungs",
+        "name": "Lungs & Oxygenation (Organic Demand & Inbound Traffic)",
+        "anatomicalFunction": "Extracts oxygen (qualified buyers) from the market ecosystem to sustain business metabolism.",
+        "score": 60,
+        "status": "VULNERABLE",
+        "statusColor": "text-amber-600 bg-amber-50 border-amber-200",
+        "clinicalFinding": "Restricted airflow. Traffic volume is adequate but buyer intent is lukewarm, causing unpredictable monthly pipeline.",
+        "primaryRisk": "Sudden platform algorithmic change or ad spend pause could trigger immediate liquidity crisis."
+      },
+      "heart": {
+        "key": "heart",
+        "name": "Heart & Circulation (Conversion Architecture & Digital Experience)",
+        "anatomicalFunction": "Pumps warm visitor attention through high-converting funnel pathways into settled revenue.",
+        "score": 55,
+        "status": "VULNERABLE",
+        "statusColor": "text-amber-600 bg-amber-50 border-amber-200",
+        "clinicalFinding": "Arrhythmic conversion. Good desktop layout but mobile experience drops off 45% of potential checkouts or leads.",
+        "primaryRisk": "Every marketing rupee spent is 70% wasted because the website funnel cannot hold blood/capital."
+      },
+      "immune": {
+        "key": "immune",
+        "name": "Immune System (Brand Authority & Pricing Moat)",
+        "anatomicalFunction": "Protects gross margins against commodity pricing pressure and copycat competitors.",
+        "score": 58,
+        "status": "VULNERABLE",
+        "statusColor": "text-amber-600 bg-amber-50 border-amber-200",
+        "clinicalFinding": "Moderate brand resilience. Credibility exists locally but fails to command high-ticket enterprise retainers.",
+        "primaryRisk": "Competitors with superior visual identity will continue undercutting or stealing high-tier clients."
+      },
+      "metabolism": {
+        "key": "metabolism",
+        "name": "Digestive Metabolism (Retention, Client Portal & LTV)",
+        "anatomicalFunction": "Digests closed deals into compounded recurring cashflow and organic referral loops.",
+        "score": 48,
+        "status": "VULNERABLE",
+        "statusColor": "text-amber-600 bg-amber-50 border-amber-200",
+        "clinicalFinding": "Functional but leaking. Repeat referral loop is accidental rather than engineered into an automated client ecosystem.",
+        "primaryRisk": "Company stays on a grueling acquisition treadmill, working twice as hard just to replace lost revenue."
+      },
+      "voice": {
+        "key": "voice",
+        "name": "Vocal Chords & Nervous System (Cinema Video & Emotional Resonance)",
+        "anatomicalFunction": "Broadcasts category authority through high-retention video storytelling that stops scrolls.",
+        "score": 25,
+        "status": "CRITICAL",
+        "statusColor": "text-rose-600 bg-rose-50 border-rose-200",
+        "clinicalFinding": "Vocal mutism. Zero commercial video assets. Competitors with dynamic video reels capture 90% of user attention.",
+        "primaryRisk": "Social and digital audiences ignore static banners, driving ad fatigue and soaring cost-per-click."
+      }
+    },
+    "criticalBottleneckOrgan": "voice",
+    "prescription": {
+      "primaryPackage": {
+        "name": "Cinema 4K Commercial Shoot & High-Retention Reel Pod",
+        "slug": "advertising-and-business-film-production",
+        "priceFormatted": "₹49,999",
+        "timeline": "12-Day Delivery",
+        "clinicalObjective": "Break through ad fatigue and organic silence with RED / ARRI 4K cinema commercial production and retention-engineered cuts.",
+        "deliverables": [
+          "Full Commercial Film Direction & On-Set Lighting Crew",
+          "RED / ARRI 4K Raw Production with DaVinci Color Grading",
+          "5x High-Retention 60s Reels with Kinetic Captions",
+          "Sound Design & Audio Mastering for Social Algorithms"
+        ]
+      },
+      "auxiliaryTherapies": [
+        {
+          "name": "Poster Campaign Bundle (10 Social Ads)",
+          "costFormatted": "₹3,999",
+          "clinicalReason": "Pair video ads with static retargeting creatives across Instagram & LinkedIn."
+        }
+      ],
+      "contraindications": [
+        "DO NOT post low-resolution smartphone talking head videos with muffled audio.",
+        "AVOID generic agency stock footage that degrades brand authenticity."
+      ],
+      "projectedRevenueLift": {
+        "low": 860000,
+        "high": 1720000,
+        "recoveryTimeDays": 14,
+        "estimatedRoas": "5.2x - 9.0x"
+      }
+    }
+  }
+]

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
 import { ArrowRight, Sparkles, TrendingUp, Zap, ShieldCheck, CheckCircle2, Award } from 'lucide-react';
@@ -12,10 +12,15 @@ export const metadata = {
 export const revalidate = 0;
 
 export default async function PortfolioPage() {
-  const portfolio = await prisma.portfolioItem.findMany({
-    where: { status: 'published' },
-    orderBy: { order: 'asc' },
-  });
+  let portfolio: any[] = [];
+  try {
+    portfolio = await prisma.portfolioItem.findMany({
+      where: { status: 'published' },
+      orderBy: { order: 'asc' },
+    });
+  } catch (err) {
+    console.error('PortfolioPage query error:', err);
+  }
 
   return (
     <div className="min-h-screen bg-white">

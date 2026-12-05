@@ -35,9 +35,14 @@ const values = [
 ];
 
 export default async function AboutPage() {
-  const team = await prisma.teamMember.findMany({
-    orderBy: { order: 'asc' },
-  });
+  let team: any[] = [];
+  try {
+    team = await prisma.teamMember.findMany({
+      orderBy: { order: 'asc' },
+    });
+  } catch (err) {
+    console.error('AboutPage team query error:', err);
+  }
 
   return (
     <div className="min-h-screen bg-white">

@@ -41,10 +41,15 @@ function getIcon(name: string) {
 }
 
 export default async function ServicesPage() {
-  const services = await prisma.service.findMany({
-    where: { status: 'published' },
-    orderBy: { order: 'asc' },
-  });
+  let services: any[] = [];
+  try {
+    services = await prisma.service.findMany({
+      where: { status: 'published' },
+      orderBy: { order: 'asc' },
+    });
+  } catch (err) {
+    console.error('ServicesPage query error:', err);
+  }
 
   return (
     <div className="min-h-screen bg-white">

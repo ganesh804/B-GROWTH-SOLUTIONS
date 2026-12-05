@@ -176,6 +176,61 @@ export default async function HomePage() {
       </section>
 
       {/* ================================================================
+          02 — THE PROVEN METHODOLOGY (Placed directly second after Hero)
+          Incorporating the Hospital Diagnostic Model from Founder Deck
+          ================================================================ */}
+      <section id="methodology" className="bg-white py-20 sm:py-24 border-b border-blue-100">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="mb-14">
+            <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
+              02 — THE PROVEN METHODOLOGY
+            </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <h2 className="text-3xl sm:text-5xl font-black uppercase text-[#0B1420] max-w-2xl tracking-tight leading-[1]">
+                FROM DIAGNOSIS<br />TO PRODUCTION.
+              </h2>
+              <p className="text-slate-600 text-xs sm:text-sm max-w-sm leading-relaxed">
+                Our 6-step hospital diagnostic model eliminates agency guesswork and guarantees measurable business transformation.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {process.map((step, i) => (
+              <div
+                key={i}
+                className="bg-[#F8FAFF] border border-blue-100 rounded-3xl p-7 hover:border-[#1853CF] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* High-Contrast Standout Number Badge */}
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="w-12 h-12 rounded-2xl bg-[#1853CF] text-white flex items-center justify-center font-black text-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform">
+                      {step.n}
+                    </span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-[#1853CF] bg-blue-100/70 px-2.5 py-1 rounded-md">
+                      Phase {step.n}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base sm:text-lg font-black uppercase text-[#0B1420] group-hover:text-[#1853CF] transition-colors mb-2 leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                    {step.desc}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-5 border-t border-blue-100/70 flex items-center justify-between text-[11px] text-slate-400 font-bold uppercase tracking-wider">
+                  <span>Guaranteed SLA</span>
+                  <span className="text-[#1853CF] font-black inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Verified Milestone</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
           CLIENT LOGOS MARQUEE — Infinite Smooth Scroll with Real Brand Logos & Larger Cards
           ================================================================ */}
       <section className="bg-[#F8FAFF] pt-20 pb-16 border-b border-blue-100/80 overflow-hidden relative">
@@ -606,60 +661,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ================================================================
-          PROCESS — Pure White Canvas with High-Contrast Numbered Badges
-          Incorporating the Hospital Diagnostic Model from Founder Deck
-          ================================================================ */}
-      <section className="bg-white py-20 sm:py-24 border-t border-blue-100">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="mb-14">
-            <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
-              05 — THE PROVEN METHODOLOGY
-            </div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <h2 className="text-3xl sm:text-5xl font-black uppercase text-[#0B1420] max-w-2xl tracking-tight leading-[1]">
-                FROM DIAGNOSIS<br />TO PRODUCTION.
-              </h2>
-              <p className="text-slate-600 text-xs sm:text-sm max-w-sm leading-relaxed">
-                Our 6-step hospital diagnostic model eliminates agency guesswork and guarantees measurable business transformation.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {process.map((step, i) => (
-              <div
-                key={i}
-                className="bg-[#F8FAFF] border border-blue-100 rounded-3xl p-7 hover:border-[#1853CF] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* High-Contrast Standout Number Badge */}
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="w-12 h-12 rounded-2xl bg-[#1853CF] text-white flex items-center justify-center font-black text-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform">
-                      {step.n}
-                    </span>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#1853CF] bg-blue-100/70 px-2.5 py-1 rounded-md">
-                      Phase {step.n}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-black uppercase text-[#0B1420] group-hover:text-[#1853CF] transition-colors mb-2 leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {step.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-5 border-t border-blue-100/70 flex items-center justify-between text-[11px] text-slate-400 font-bold uppercase tracking-wider">
-                  <span>Guaranteed SLA</span>
-                  <span className="text-[#1853CF] font-black inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Verified Milestone</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ================================================================
           TESTIMONIALS — Soft Ice Blue Background with Elevated Crisp White Cards
