@@ -14,11 +14,13 @@ export const metadata = {
 };
 
 export default async function HomePage() {
+  let services: any[] = [];
   let testimonials: any[] = [];
   let faqs: any[] = [];
 
   try {
-    [testimonials, faqs] = await Promise.all([
+    [services, testimonials, faqs] = await Promise.all([
+      prisma.service.findMany({ where: { status: 'published' }, orderBy: { order: 'asc' } }),
       prisma.testimonial.findMany({ where: { isFeatured: true }, orderBy: { order: 'asc' }, take: 3 }),
       prisma.fAQ.findMany({ orderBy: { order: 'asc' }, take: 6 }),
     ]);
@@ -398,6 +400,99 @@ export default async function HomePage() {
               <div className="w-2 h-2 rounded-full bg-blue-100 group-hover:bg-[#1853CF] transition-colors duration-300" />
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ================================================================
+          SERVICES — Pure White & Royal Blue World-Class Studio Showcase
+          ================================================================ */}
+      <section id="services" className="py-24 bg-[#F8FAFF]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+
+          {/* Section Header */}
+          <div className="mb-16">
+            <div className="section-label">Our Capabilities</div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-[#0B1420] max-w-2xl leading-[1]">
+                SERVICES BUILT<br />TO DOMINATE.
+              </h2>
+              <Link href="/services" className="btn-blue flex-shrink-0">
+                All Service Tiers
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Services Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service, index) => {
+              const pricing = service.pricingTiers ? JSON.parse(service.pricingTiers) : [];
+              const starterPrice = pricing[0]?.price || service.startingPrice;
+              const features = service.features ? JSON.parse(service.features) : [];
+
+              return (
+                <div key={service.id} className="bg-white border border-blue-100 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(31,95,230,0.06)] hover:border-[#1853CF] hover:shadow-[0_20px_45px_rgba(31,95,230,0.12)] transition-all duration-300 group flex flex-col">
+
+                  {/* Image */}
+                  <div className="relative h-56 overflow-hidden bg-blue-50">
+                    <img
+                      src={service.coverImage}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+
+                    {/* Category badge */}
+                    <div className="absolute top-4 left-4 bg-[#1853CF] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider shadow-sm">
+                      {service.category}
+                    </div>
+
+                    {/* Price badge */}
+                    <div className="absolute bottom-4 right-4 bg-white text-[#1853CF] text-[11px] font-black px-3.5 py-1.5 rounded-lg shadow-lg">
+                      FROM ₹{starterPrice.toLocaleString()}
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-7 flex flex-col flex-1">
+                    <h3 className="text-xl font-black text-[#0B1420] mb-2.5 group-hover:text-[#1853CF] transition-colors leading-tight">
+                      <Link href={`/services/${service.slug}`}>{service.title}</Link>
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+                      {service.shortDescription}
+                    </p>
+
+                    {/* Features */}
+                    <div className="space-y-2.5 mb-6 border-t border-blue-50 pt-4">
+                      {features.slice(0, 3).map((f: string, i: number) => (
+                        <div key={i} className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
+                          <Check className="w-3.5 h-3.5 text-[#1853CF] flex-shrink-0" />
+                          <span>{f}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* CTA row */}
+                    <div className="flex gap-3 mt-auto">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="flex-1 text-center py-2.5 border border-[#1853CF] text-[#1853CF] text-xs font-bold uppercase tracking-wide rounded-xl hover:bg-[#1853CF] hover:text-white transition-all"
+                      >
+                        View Details
+                      </Link>
+                      <Link
+                        href={`/quote?service=${encodeURIComponent(service.title)}`}
+                        className="flex-1 text-center py-2.5 bg-[#1853CF] text-white text-xs font-bold uppercase tracking-wide rounded-xl hover:bg-[#1749C0] transition-colors shadow-sm"
+                      >
+                        Get Quote
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
