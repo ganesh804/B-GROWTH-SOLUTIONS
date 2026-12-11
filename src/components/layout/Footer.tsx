@@ -14,11 +14,7 @@ const footerLinks = {
     { label: 'Brand Strategy', href: '/services' },
   ],
   Studio: [
-    { label: 'About Agency', href: '/about' },
-    { label: 'Showcase Gallery', href: '/gallery' },
-    { label: 'Portfolio Works', href: '/portfolio' },
     { label: 'Pricing Plans', href: '/pricing' },
-    { label: 'Careers & Internships', href: '/careers' },
     { label: 'Team & Founder', href: '/team' },
     { label: 'Case Studies', href: '/blog' },
   ],

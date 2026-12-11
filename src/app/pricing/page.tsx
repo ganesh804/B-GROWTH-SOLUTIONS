@@ -1,7 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
-import { ArrowRight, Check, Star, Zap, ShieldCheck, Clock, Sparkles } from 'lucide-react';
+import {
+  ArrowRight, Check, Star, Zap, ShieldCheck, Clock, Sparkles,
+  Code2, Palette, Video, Globe, Layers, Megaphone, Smartphone,
+  ShoppingCart, Film, Workflow, Cpu, Layout, PenTool
+} from 'lucide-react';
 import PricingRoiCalculator from '@/components/pricing/PricingRoiCalculator';
 
 export const metadata = {
@@ -68,26 +72,56 @@ const plans = [
   },
 ];
 
-const addOns = [
-  { name: 'Commercial Poster Design (Single)', price: '₹499' },
-  { name: 'Poster Campaign Bundle (10 designs)', price: '₹3,999' },
-  { name: 'Complete Visual Brand Identity Kit', price: '₹8,999' },
-  { name: 'High-Retention Video Reel Edit (60s)', price: '₹1,999' },
-  { name: 'Commercial Video Bundle (5 reels)', price: '₹8,499' },
-  { name: 'Cinema 4K Commercial Shoot (30s-60s)', price: '₹49,999' },
-  { name: 'SEO Ranking & Technical Retainer', price: '₹9,999/mo' },
-  { name: 'Social Media Growth Pack (30 creatives)', price: '₹14,999/mo' },
-];
+function getIcon(name: string) {
+  switch (name) {
+    case 'Code':
+    case 'Code2':
+      return <Code2 className="w-5 h-5 text-[#1853CF]" />;
+    case 'Palette':
+      return <Palette className="w-5 h-5 text-[#1853CF]" />;
+    case 'Video':
+      return <Video className="w-5 h-5 text-[#1853CF]" />;
+    case 'Globe':
+      return <Globe className="w-5 h-5 text-[#1853CF]" />;
+    case 'Layers':
+      return <Layers className="w-5 h-5 text-[#1853CF]" />;
+    case 'Megaphone':
+      return <Megaphone className="w-5 h-5 text-[#1853CF]" />;
+    case 'Smartphone':
+      return <Smartphone className="w-5 h-5 text-[#1853CF]" />;
+    case 'ShoppingCart':
+      return <ShoppingCart className="w-5 h-5 text-[#1853CF]" />;
+    case 'Film':
+      return <Film className="w-5 h-5 text-[#1853CF]" />;
+    case 'Workflow':
+      return <Workflow className="w-5 h-5 text-[#1853CF]" />;
+    case 'Cpu':
+      return <Cpu className="w-5 h-5 text-[#1853CF]" />;
+    case 'Layout':
+      return <Layout className="w-5 h-5 text-[#1853CF]" />;
+    case 'PenTool':
+      return <PenTool className="w-5 h-5 text-[#1853CF]" />;
+    default:
+      return <Code2 className="w-5 h-5 text-[#1853CF]" />;
+  }
+}
 
 export default async function PricingPage() {
   let faqs: any[] = [];
+  let services: any[] = [];
   try {
-    faqs = await prisma.fAQ.findMany({ 
-      where: { category: 'Pricing' }, 
-      orderBy: { order: 'asc' } 
-    });
+    [faqs, services] = await Promise.all([
+      prisma.fAQ.findMany({
+        where: { category: 'Pricing' },
+        orderBy: { order: 'asc' },
+      }),
+      prisma.service.findMany({
+        where: { status: 'published' },
+        orderBy: { order: 'asc' },
+      }),
+    ]);
   } catch (err) {
-    console.error('PricingPage faqs query error:', err);
+    console.error('PricingPage query error:', err);
   }
 
   return (
@@ -221,29 +255,102 @@ export default async function PricingPage() {
       </section>
 
       {/* ================================================================
-          ADD-ON CAPABILITIES — Soft Ice Mist Background (#F8FAFF)
+          ALL SERVICES & CAPABILITIES PRICING GRID
           ================================================================ */}
-      <section className="bg-[#F8FAFF] py-20 sm:py-24 border-b border-blue-100/70">
+      <section className="bg-white py-20 sm:py-24 border-b border-blue-100/70">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="mb-12 text-center">
-            <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
-              MODULAR CAPABILITIES
+
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+            <div>
+              <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
+                ALL CAPABILITIES ({services.length})
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#0B1420] tracking-tight">
+                CHOOSE YOUR ENGAGEMENT.
+              </h2>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#0B1420] tracking-tight">
-              A LA CARTE SPRINT ADD-ONS.
-            </h2>
+            <p className="text-slate-500 text-xs sm:text-sm font-semibold max-w-sm">
+              Custom-scoped retainers or fixed-price sprints. Transparent deliverables with zero hidden costs.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
-            {addOns.map((item, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-white border border-blue-100 hover:border-[#1853CF] transition-all shadow-xs flex flex-col justify-between">
-                <div className="text-xs font-bold text-[#0B1420] mb-3">{item.name}</div>
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Fixed Rate</span>
-                  <span className="text-sm font-black text-[#1853CF]">{item.price}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service) => {
+              const features = service.features ? JSON.parse(service.features) : [];
+              const pricing = service.pricingTiers ? JSON.parse(service.pricingTiers) : [];
+              const starterPrice = pricing[0]?.price || service.startingPrice;
+
+              return (
+                <div
+                  key={service.id}
+                  className="bg-white border border-blue-100/90 rounded-2xl overflow-hidden hover:border-[#1853CF] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col group"
+                >
+                  <div className="relative h-56 overflow-hidden bg-slate-100">
+                    <img
+                      src={service.coverImage}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+                    <div className="absolute top-3.5 left-3.5 bg-[#1853CF] text-white text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-sm">
+                      {service.category}
+                    </div>
+
+                    {service.isFeatured && (
+                      <div className="absolute top-3.5 right-3.5 bg-amber-400 text-black text-[10px] font-black px-2.5 py-1 rounded uppercase flex items-center gap-1 shadow-sm">
+                        <Star className="w-2.5 h-2.5" fill="black" /> Popular
+                      </div>
+                    )}
+
+                    <div className="absolute bottom-3.5 left-4 text-white">
+                      <div className="text-[10px] text-white/70 uppercase tracking-wider">Starting at</div>
+                      <div className="text-2xl font-black tracking-tight">₹{starterPrice.toLocaleString()}</div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="p-2.5 bg-blue-50 border border-blue-100 rounded-xl text-[#1853CF]">
+                        {getIcon(service.icon)}
+                      </div>
+                      <h3 className="text-lg font-black text-[#0B1420] group-hover:text-[#1853CF] transition-colors leading-tight">
+                        <Link href={`/services/${service.slug}`}>{service.title}</Link>
+                      </h3>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1 line-clamp-3">
+                      {service.shortDescription}
+                    </p>
+
+                    <div className="space-y-2 mb-6 border-t border-slate-100 pt-4">
+                      {features.slice(0, 4).map((f: string, i: number) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
+                          <Check className="w-3.5 h-3.5 text-[#1853CF] flex-shrink-0 mt-0.5" />
+                          <span>{f}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex gap-2.5 mt-auto pt-2">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="flex-1 text-center py-2.5 border border-blue-200 text-[#1853CF] text-xs font-black uppercase tracking-wider rounded-xl hover:bg-blue-50 transition-all"
+                      >
+                        Details
+                      </Link>
+                      <Link
+                        href={`/quote?service=${encodeURIComponent(service.title)}`}
+                        className="flex-1 text-center py-2.5 bg-[#1853CF] text-white text-xs font-black uppercase tracking-wider rounded-xl hover:bg-blue-700 transition-colors shadow-sm"
+                      >
+                        Get Quote
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -262,7 +369,7 @@ export default async function PricingPage() {
                 NEED A CUSTOM SPRINT ARCHITECTURE?
               </h2>
               <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
-                If your project spans multi-platform apps, cinema advertising film sets, or dedicated engineering retainers, let's architect a custom scope.
+                If your project spans multi-platform apps, cinema advertising film sets, or dedicated engineering retainers, let&apos;s architect a custom scope.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link

@@ -133,16 +133,13 @@ export default function HomeShowcaseGallery() {
           <div>
             <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2 flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-[#1853CF]" />
-              04 — VERIFIABLE TRACTION & STUDIO ARCHIVE
+              VERIFIABLE TRACTION & STUDIO ARCHIVE
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-[#0B1420] tracking-tight">
               REAL WORK. REAL SETS.<br />
               <span className="text-[#1853CF]">MEASURABLE PROOF.</span>
             </h2>
           </div>
-          <p className="text-slate-600 text-sm max-w-md leading-relaxed">
-            From active film sets and sprint war rooms in Hyderabad to verified client ROI and high-converting commercial productions.
-          </p>
         </div>
 
         {/* Filter Pills */}

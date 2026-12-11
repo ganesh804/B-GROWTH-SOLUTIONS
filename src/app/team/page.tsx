@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles, CheckCircle2, Award, ShieldCheck, Mail, MessageSquare, Zap, Clock } from 'lucide-react';
@@ -224,10 +224,6 @@ export default function TeamPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    
-                    <span className="absolute top-3.5 right-3.5 bg-white/90 backdrop-blur-md text-[#1853CF] text-[10px] font-black uppercase px-2.5 py-1 rounded-md shadow-xs">
-                      {member.highlight}
-                    </span>
 
                     <div className="absolute bottom-4 left-4 right-4">
                       <span className="text-[10px] font-black uppercase tracking-widest text-blue-200 block mb-0.5">
@@ -273,42 +269,6 @@ export default function TeamPage() {
             ))}
           </div>
 
-        </div>
-      </section>
-
-      {/* ================================================================
-          COLLABORATION CTA — Radiant Royal Blue Card
-          ================================================================ */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="rounded-3xl bg-gradient-to-br from-[#1853CF] via-[#1A54CE] to-[#1242AF] p-10 sm:p-14 lg:p-16 text-white text-center shadow-2xl relative overflow-hidden">
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 text-blue-100 text-xs font-black uppercase tracking-widest border border-white/20">
-                Direct Senior Engineering
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight">
-                READY TO BUILD WITH OUR SENIOR TEAM?
-              </h2>
-              <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
-                Direct founder communication, transparent client portal tracking, daily sprint commits, and milestone delivery guarantees from day one.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link
-                  href="/quote"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#1853CF] hover:bg-blue-50 text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl transition-all duration-200 shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
-                >
-                  <span>CALCULATE PROJECT SCOPE</span>
-                  <ArrowRight className="w-4 h-4 text-[#1853CF]" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl border border-white/20 transition-all duration-200"
-                >
-                  <span>TALK TO FOUNDER</span>
-                </Link>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
