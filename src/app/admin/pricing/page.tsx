@@ -1,8 +1,9 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Tag, Plus, Edit2, Check, Trash2, Save, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
+import AdminIllustration from '@/components/admin/AdminIllustration';
 
 interface PricingPlan {
   id: string;
@@ -121,27 +122,27 @@ export default function AdminPricingPage() {
   };
 
   return (
-    <div className="p-6 sm:p-10 max-w-7xl mx-auto space-y-8">
+    <div className="max-w-[1440px] mx-auto space-y-6">
       
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#1853CF] mb-1">
-            <Tag className="w-4 h-4" /> Pricing & Retainer Architecture
+        <div className="flex items-center gap-3.5">
+          <AdminIllustration name="revenue" className="w-12 h-12" />
+          <div>
+            <h1 className="text-2xl font-semibold text-[#0B1420] tracking-tight">
+              Pricing &amp; Retainer Manager
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Control sprint package rates, deliverables, and add-on pricing across the website.
+            </p>
           </div>
-          <h1 className="text-3xl font-black uppercase text-[#0B1420] tracking-tight">
-            Flexible Pricing Manager.
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Control your agency's sprint package rates, deliverables, and a la carte add-on pricing across the website.
-          </p>
         </div>
 
         <div className="flex items-center gap-3">
           <Link
             href="/pricing"
             target="_blank"
-            className="px-4 py-2.5 rounded-xl border border-blue-200 text-[#1853CF] text-xs font-bold hover:bg-blue-50"
+            className="px-4 py-2.5 rounded-full bg-white border border-slate-200/80 hover:border-[#1853CF]/40 text-[#1853CF] text-xs font-semibold transition-all"
           >
             Preview Public /pricing
           </Link>

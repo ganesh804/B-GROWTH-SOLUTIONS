@@ -5,8 +5,8 @@ import prisma from '@/lib/prisma';
 import { ArrowRight, BookOpen, Clock, TrendingUp, Sparkles, User, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Blog & Insights — Digital Marketing Tips from B Growth Agency',
-  description: 'Marketing insights, web development tips, design strategies, and growth tactics from the B Growth Agency studio team.',
+  title: 'Blog & Insights — Digital Marketing Tips from B Growth Solutions',
+  description: 'Marketing insights, web development tips, design strategies, and growth tactics from the B Growth Solutions studio team.',
 };
 
 export const revalidate = 0;
@@ -40,7 +40,7 @@ export default async function BlogPage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-widest uppercase shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-blue-200" />
-                <span>B GROWTH AGENCY · STUDIO KNOWLEDGE HUB</span>
+                <span>B GROWTH SOLUTIONS · STUDIO KNOWLEDGE HUB</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] tracking-tight uppercase text-white">

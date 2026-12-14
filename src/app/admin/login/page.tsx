@@ -127,7 +127,7 @@ export default function AdminLoginPage() {
           <div className="relative h-12 w-48 mx-auto">
             <Image 
               src="/logo.png" 
-              alt="B Growth Agency Logo" 
+              alt="B Growth Solutions Logo" 
               fill 
               className="object-contain" 
               priority

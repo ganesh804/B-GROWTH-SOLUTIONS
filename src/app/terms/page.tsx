@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms of Service | B Growth Agency',
-  description: 'Terms of Service and client engagement agreements for B Growth Agency.',
+  title: 'Terms of Service | B Growth Solutions',
+  description: 'Terms of Service and client engagement agreements for B Growth Solutions.',
 };
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
 
         <div className="space-y-6 text-sm text-brand-navy dark:text-gray-300 leading-relaxed">
           <p>
-            Welcome to B Growth Agency. By accessing this website or contracting our design, engineering, or video editing services, you agree to comply with and be bound by the following terms.
+            Welcome to B Growth Solutions. By accessing this website or contracting our design, engineering, or video editing services, you agree to comply with and be bound by the following terms.
           </p>
 
           <h3 className="text-lg font-bold text-brand-navy dark:text-white">

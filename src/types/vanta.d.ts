@@ -1,7 +1,7 @@
 declare module 'three';
 
-declare module 'vanta/dist/vanta.net.min' {
-  export interface VantaNetOptions {
+declare module 'vanta/dist/vanta.waves.min' {
+  export interface VantaWavesOptions {
     el: HTMLElement;
     THREE?: unknown;
     mouseControls?: boolean;
@@ -12,17 +12,16 @@ declare module 'vanta/dist/vanta.net.min' {
     scale?: number;
     scaleMobile?: number;
     color?: number;
-    backgroundColor?: number;
-    backgroundAlpha?: number;
-    points?: number;
-    maxDistance?: number;
-    spacing?: number;
+    shininess?: number;
+    waveHeight?: number;
+    waveSpeed?: number;
+    zoom?: number;
   }
 
   export interface VantaEffect {
     destroy: () => void;
   }
 
-  const NET: (options: VantaNetOptions) => VantaEffect;
-  export default NET;
+  const WAVES: (options: VantaWavesOptions) => VantaEffect;
+  export default WAVES;
 }

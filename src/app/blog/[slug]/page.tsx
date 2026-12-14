@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!post) return { title: 'Article Not Found' };
 
   return {
-    title: post.seoTitle || `${post.title} | B Growth Agency Insights`,
+    title: post.seoTitle || `${post.title} | B Growth Solutions Insights`,
     description: post.seoDescription || post.excerpt,
   };
 }

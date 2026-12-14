@@ -178,7 +178,7 @@ export default function AdminTestimonialsClient({ initialItems }: { initialItems
                 rows={3}
                 value={form.content}
                 onChange={(e) => setForm({ ...form, content: e.target.value })}
-                placeholder="B Growth Agency delivered beyond our wildest expectations..."
+                placeholder="B Growth Solutions delivered beyond our wildest expectations..."
                 className="w-full text-xs p-2.5 rounded-xl border border-brand-border dark:border-slate-700 bg-brand-bg/40 dark:bg-slate-800"
               />
             </div>

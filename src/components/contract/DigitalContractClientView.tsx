@@ -60,7 +60,7 @@ export default function DigitalContractClientView({ contract: initialContract }:
         <div className="flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2">
             <div className="bg-[#1853CF] px-3.5 py-1.5 rounded-xl shadow-xs">
-              <img src="/nav-logo.png" alt="B Growth Agency" className="h-6 w-auto object-contain" />
+              <img src="/nav-logo.png" alt="B Growth Solutions" className="h-6 w-auto object-contain" />
             </div>
           </Link>
 
@@ -115,7 +115,7 @@ export default function DigitalContractClientView({ contract: initialContract }:
               <span className="text-[10px] font-black uppercase tracking-wider text-[#1853CF] block mb-2">
                 Service Provider (Agency)
               </span>
-              <div className="font-black text-sm text-[#0B1420]">B Growth Agency</div>
+              <div className="font-black text-sm text-[#0B1420]">B Growth Solutions</div>
               <div className="text-slate-600 mt-0.5">Represented by Adharsh Katari (Founder)</div>
               <div className="text-slate-500 mt-0.5">HITEC City, Hyderabad, TG, India — 500081</div>
               <div className="text-[#1853CF] font-bold mt-1">contact@bgrowthagency.com</div>
@@ -197,11 +197,11 @@ export default function DigitalContractClientView({ contract: initialContract }:
               {/* Agency Signature */}
               <div className="p-6 rounded-2xl bg-blue-50/40 border border-blue-100 space-y-3">
                 <span className="text-[10px] font-black uppercase tracking-wider text-[#1853CF] block">
-                  Executed for B Growth Agency
+                  Executed for B Growth Solutions
                 </span>
                 <div className="font-serif italic text-2xl text-[#1853CF]">Adharsh Katari</div>
                 <div className="text-xs font-bold text-[#0B1420]">Adharsh Katari</div>
-                <div className="text-[10px] text-slate-500 uppercase font-semibold">Founder & Principal Lead · B Growth Agency</div>
+                <div className="text-[10px] text-slate-500 uppercase font-semibold">Founder & Principal Lead · B Growth Solutions</div>
               </div>
 
               {/* Client Signature Box */}

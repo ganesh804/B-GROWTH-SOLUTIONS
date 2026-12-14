@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Sora } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import WhatsAppButton from '@/components/common/WhatsAppButton';
 import CookieBanner from '@/components/common/CookieBanner';
 import BackToTop from '@/components/common/BackToTop';
 import IntroAnimation from '@/components/common/IntroAnimation';
@@ -14,7 +13,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const sora = Sora({
   subsets: ['latin'],
   variable: '--font-heading',
   display: 'swap',
@@ -23,33 +22,33 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('http://localhost:3000'),
   title: {
-    default: 'B Growth Agency | We Build Brands That Grow',
-    template: '%s | B Growth Agency',
+    default: 'B Growth Solutions | We Build Brands That Grow',
+    template: '%s | B Growth Solutions',
   },
-  description: 'Premier digital growth agency delivering custom Next.js websites, high-converting poster & graphic designs, and cinematic video editing.',
-  keywords: ['Website Development', 'Poster Design', 'Graphic Design', 'Video Editing', 'Reels Editing', 'Branding', 'SEO Agency', 'B Growth'],
-  authors: [{ name: 'B Growth Agency Team' }],
-  creator: 'B Growth Agency',
+  description: 'Full-service digital solutions and technology company delivering Web & App Development, Branding, UI/UX, Video Production, SEO, AI Agents & n8n Automation.',
+  keywords: ['Web Development', 'App Development', 'UI/UX Design', 'Logo Design', 'Video Production', 'AI Agents', 'n8n Automation', 'Digital Marketing', 'SEO', 'B Growth Solutions'],
+  authors: [{ name: 'B Growth Solutions Team' }],
+  creator: 'B Growth Solutions',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'http://localhost:3000',
-    title: 'B Growth Agency | We Build Brands That Grow',
-    description: 'Transforming businesses with high-performance websites, scroll-stopping posters, and retention-focused video editing.',
-    siteName: 'B Growth Agency',
+    title: 'B Growth Solutions | We Build Brands That Grow',
+    description: 'Full-service digital solutions and technology company — Web & App Development, Branding, UI/UX, Video Production, AI Agents & n8n Automation.',
+    siteName: 'B Growth Solutions',
     images: [
       {
         url: '/logo.png',
         width: 1200,
         height: 630,
-        alt: 'B Growth Agency',
+        alt: 'B Growth Solutions',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'B Growth Agency | We Build Brands That Grow',
-    description: 'Premier digital agency for website development, graphic design and video editing.',
+    title: 'B Growth Solutions | We Build Brands That Grow',
+    description: 'Full-service digital solutions and technology company for Web & App Development, Branding, UI/UX, Video Production, AI Agents & n8n Automation.',
     images: ['/logo.png'],
   },
   icons: {
@@ -65,7 +64,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${sora.variable}`} suppressHydrationWarning>
       <head>
         {/*
           Inline sync script — runs before ANY paint.
@@ -83,7 +82,6 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
-        <WhatsAppButton />
         <BackToTop />
       </body>
     </html>

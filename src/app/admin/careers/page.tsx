@@ -190,7 +190,7 @@ export default function AdminCareersPage() {
 
                 <div className="flex items-center gap-2">
                   <a
-                    href={`https://wa.me/${selectedApp.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${selectedApp.fullName}, this is Adharsh from B Growth Agency regarding your ${selectedApp.roleTitle} application.`)}`}
+                    href={`https://wa.me/${selectedApp.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${selectedApp.fullName}, this is Adharsh from B Growth Solutions regarding your ${selectedApp.roleTitle} application.`)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-4 py-2 text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-all shadow-sm flex items-center gap-1.5"
@@ -198,7 +198,7 @@ export default function AdminCareersPage() {
                     <span>WhatsApp Candidate</span>
                   </a>
                   <a
-                    href={`mailto:${selectedApp.email}?subject=${encodeURIComponent(`B Growth Agency Application — ${selectedApp.roleTitle}`)}`}
+                    href={`mailto:${selectedApp.email}?subject=${encodeURIComponent(`B Growth Solutions Application — ${selectedApp.roleTitle}`)}`}
                     className="px-4 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors flex items-center gap-1.5"
                   >
                     <Mail className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export default function AdminCareersPage() {
 
                 <div className="flex items-center gap-2">
                   <a
-                    href={`https://wa.me/${selectedApp.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${selectedApp.fullName}, this is Adharsh Katari from B Growth Agency. We were impressed by your portfolio and would like to schedule a 30-min conversation for the ${selectedApp.roleTitle} role.`)}`}
+                    href={`https://wa.me/${selectedApp.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${selectedApp.fullName}, this is Adharsh Katari from B Growth Solutions. We were impressed by your portfolio and would like to schedule a 30-min conversation for the ${selectedApp.roleTitle} role.`)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-5 py-2.5 rounded-xl bg-[#1853CF] text-white text-xs font-black uppercase tracking-wider hover:bg-blue-700 transition-all shadow-sm flex items-center gap-1.5"

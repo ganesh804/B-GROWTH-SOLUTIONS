@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -31,15 +31,15 @@
   body {
     background-color: #FFFFFF;
     color: #0B1420;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-body), 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: var(--font-heading), 'Sora', system-ui, sans-serif;
     font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -141,7 +141,7 @@
   padding: 14px 28px;
   background: #FFFFFF;
   color: #1853CF;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-heading), 'Sora', sans-serif;
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -163,7 +163,7 @@
   padding: 14px 28px;
   background: transparent;
   color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-heading), 'Sora', sans-serif;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -186,7 +186,7 @@
   padding: 14px 28px;
   background: #1853CF;
   color: #FFFFFF;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-heading), 'Sora', sans-serif;
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.04em;

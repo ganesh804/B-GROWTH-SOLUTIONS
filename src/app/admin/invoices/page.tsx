@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -6,6 +6,7 @@ import {
   Receipt, Plus, Search, ExternalLink, Copy, Check, 
   Trash2, Printer, CheckCircle2, Clock, IndianRupee, FileText
 } from 'lucide-react';
+import AdminIllustration from '@/components/admin/AdminIllustration';
 
 interface InvoiceItem {
   description: string;
@@ -181,25 +182,25 @@ export default function AdminInvoicesPage() {
   );
 
   return (
-    <div className="p-6 sm:p-10 max-w-7xl mx-auto space-y-8">
+    <div className="max-w-[1440px] mx-auto space-y-6">
       
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#1853CF] mb-1">
-            <Receipt className="w-4 h-4" /> Agency Financial Suite
+        <div className="flex items-center gap-3.5">
+          <AdminIllustration name="revenue" className="w-12 h-12" />
+          <div>
+            <h1 className="text-2xl font-semibold text-[#0B1420] tracking-tight">
+              Invoices &amp; Billing
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Generate printable GST invoices, share digital payment links, and monitor receivables.
+            </p>
           </div>
-          <h1 className="text-3xl font-black uppercase text-[#0B1420] tracking-tight">
-            Invoices & Billing.
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Generate printable GST invoices, share digital payment links with clients, and monitor receivables.
-          </p>
         </div>
 
         <button
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-3 bg-[#1853CF] hover:bg-blue-700 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md hover:shadow-lg"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#2B68E8] hover:from-[#1447B3] hover:to-[#1E56D0] text-white text-xs font-semibold rounded-full transition-all shadow-[0_8px_20px_rgba(24,83,207,0.25)] w-fit"
         >
           <Plus className="w-4 h-4" />
           <span>Generate Invoice</span>
@@ -207,14 +208,14 @@ export default function AdminInvoicesPage() {
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-blue-100/80 shadow-xs flex items-center gap-3">
-        <Search className="w-4 h-4 text-slate-400 ml-2" />
+      <div className="bg-white px-5 py-3 rounded-full border border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.03)] flex items-center gap-3">
+        <Search className="w-4 h-4 text-[#1853CF]" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by invoice #, client name, or company..."
-          className="w-full text-xs sm:text-sm font-semibold text-[#0B1420] bg-transparent focus:outline-none"
+          className="w-full text-xs sm:text-sm font-medium text-[#0B1420] bg-transparent focus:outline-none"
         />
       </div>
 

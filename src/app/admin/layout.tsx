@@ -3,8 +3,8 @@ import { getAdminSession } from '@/lib/auth';
 import AdminShell from '@/components/admin/AdminShell';
 
 export const metadata = {
-  title: 'Admin Dashboard | B Growth Agency',
-  description: 'Enterprise Content Management & Lead CRM for B Growth Agency.',
+  title: 'Admin Dashboard | B Growth Solutions',
+  description: 'Enterprise Content Management & Lead CRM for B Growth Solutions.',
 };
 
 export default async function AdminLayout({

@@ -1,7 +1,7 @@
 import React from 'react';
 import prisma from '@/lib/prisma';
-import { UserCheck, Shield, Clock } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
+import AdminIllustration from '@/components/admin/AdminIllustration';
 
 export const revalidate = 0;
 
@@ -17,87 +17,87 @@ export default async function AdminUsersPage() {
   ]);
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-extrabold text-brand-navy dark:text-white">
-          Users, Roles & Audit Activity
-        </h1>
-        <p className="text-xs text-brand-muted dark:text-gray-400 mt-1">
-          Review authorized team members and system audit logs.
-        </p>
+    <div className="space-y-6 max-w-[1440px] mx-auto">
+      <div className="flex items-center gap-3.5">
+        <AdminIllustration name="portal" className="w-12 h-12" />
+        <div>
+          <h1 className="text-2xl font-semibold text-[#0B1420] tracking-tight">
+            Users, Roles &amp; Audit Activity
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Review authorized team members and system audit logs.
+          </p>
+        </div>
       </div>
 
       {/* Users table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-brand-border dark:border-slate-800 shadow-soft overflow-hidden">
-        <div className="p-4 border-b border-brand-border dark:border-slate-800">
-          <h3 className="font-bold text-xs uppercase tracking-wider text-brand-navy dark:text-white">
+      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_10px_30px_rgba(15,23,42,0.04)] overflow-hidden">
+        <div className="px-6 py-4 bg-[#F8FAFF] border-b border-slate-100">
+          <h3 className="font-semibold text-xs uppercase tracking-wider text-[#0B1420]">
             Authorized Admin Users
           </h3>
         </div>
-        <table className="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr className="bg-brand-bg/50 dark:bg-slate-800/50 border-b border-brand-border dark:border-slate-800 text-brand-muted uppercase text-[10px] font-bold">
-              <th className="p-3.5">Name</th>
-              <th className="p-3.5">Email</th>
-              <th className="p-3.5">Role</th>
-              <th className="p-3.5">Account Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-brand-border/60 dark:divide-slate-800">
-            {users.map((u) => (
-              <tr key={u.id}>
-                <td className="p-3.5 font-bold text-brand-navy dark:text-white">
-                  {u.name}
-                </td>
-                <td className="p-3.5 text-brand-muted">
-                  {u.email}
-                </td>
-                <td className="p-3.5">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary-tint dark:bg-primary/20 text-primary">
-                    {u.role}
-                  </span>
-                </td>
-                <td className="p-3.5">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700">
-                    Active
-                  </span>
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-[#F8FAFF]/60 border-b border-slate-100 text-slate-500 uppercase text-[10px] font-bold tracking-wider">
+                <th className="py-3.5 px-6">Name</th>
+                <th className="py-3.5 px-6">Email</th>
+                <th className="py-3.5 px-6">Role</th>
+                <th className="py-3.5 px-6">Account Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {users.map((u) => (
+                <tr key={u.id} className="hover:bg-[#F8FAFF] transition-colors">
+                  <td className="py-4 px-6 font-semibold text-[#0B1420]">{u.name}</td>
+                  <td className="py-4 px-6 text-slate-500">{u.email}</td>
+                  <td className="py-4 px-6">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#EEF4FF] text-[#1853CF]">
+                      {u.role}
+                    </span>
+                  </td>
+                  <td className="py-4 px-6">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">
+                      Active
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Audit Logs */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-brand-border dark:border-slate-800 shadow-soft overflow-hidden">
-        <div className="p-4 border-b border-brand-border dark:border-slate-800 flex items-center justify-between">
-          <h3 className="font-bold text-xs uppercase tracking-wider text-brand-navy dark:text-white">
+      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_10px_30px_rgba(15,23,42,0.04)] overflow-hidden">
+        <div className="px-6 py-4 bg-[#F8FAFF] border-b border-slate-100 flex items-center justify-between">
+          <h3 className="font-semibold text-xs uppercase tracking-wider text-[#0B1420]">
             Recent System Activity Logs
           </h3>
-          <span className="text-[11px] text-brand-muted">Last 15 actions</span>
+          <span className="text-[11px] text-slate-400">Last 15 actions</span>
         </div>
-        <div className="divide-y divide-brand-border/60 dark:divide-slate-800 text-xs">
-          {logs.map((log) => (
-            <div key={log.id} className="p-3.5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-bg dark:bg-slate-800 text-brand-navy dark:text-gray-300">
-                  {log.action}
-                </span>
-                <span className="font-semibold text-brand-navy dark:text-white">
-                  {log.details || `${log.action} on ${log.entityType}`}
-                </span>
-                <span className="text-[11px] text-brand-muted">
-                  by {log.userName}
-                </span>
+        <div className="divide-y divide-slate-100 text-xs">
+          {logs.length === 0 ? (
+            <div className="p-8 text-center text-slate-400">No system activity recorded yet.</div>
+          ) : (
+            logs.map((log) => (
+              <div key={log.id} className="px-6 py-4 flex items-center justify-between gap-4 hover:bg-[#F8FAFF] transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#EEF4FF] text-[#1853CF] flex-shrink-0">
+                    {log.action}
+                  </span>
+                  <span className="font-semibold text-[#0B1420] truncate">
+                    {log.details || `${log.action} on ${log.entityType}`}
+                  </span>
+                  <span className="text-[11px] text-slate-400 flex-shrink-0">by {log.userName}</span>
+                </div>
+                <span className="text-[11px] text-slate-400 flex-shrink-0">{formatDate(log.createdAt)}</span>
               </div>
-              <span className="text-brand-muted text-[11px]">
-                {formatDate(log.createdAt)}
-              </span>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
-
     </div>
   );
 }

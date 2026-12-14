@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     const year = new Date().getFullYear();
     const contractNumber = `CTR-${year}-${String(count + 1).padStart(3, '0')}`;
 
-    const defaultTerms = terms || `1. SERVICES & EXECUTION: B Growth Agency ("Agency") agrees to provide the specified services to ${clientCompany} ("Client") in accordance with industry best standards.
+    const defaultTerms = terms || `1. SERVICES & EXECUTION: B Growth Solutions ("Agency") agrees to provide the specified services to ${clientCompany} ("Client") in accordance with industry best standards.
 2. TIMELINE & DELIVERABLES: Delivery milestones will be tracked via the dedicated Client Tracking Portal. Delays caused by pending Client assets will extend delivery dates accordingly.
 3. PAYMENT TERMS: Payments are non-refundable once sprint kickoff begins. Late payments past 7 business days incur a 2% monthly interest.
 4. REVISIONS: Includes up to two (2) comprehensive revision rounds within 14 days of deliverable submission.

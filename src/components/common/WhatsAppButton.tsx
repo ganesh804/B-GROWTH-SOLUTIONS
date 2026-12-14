@@ -22,7 +22,7 @@ export default function WhatsAppButton() {
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     const encoded = encodeURIComponent(
-      message || 'Hi B Growth Agency, I want to discuss a project with your team!'
+      message || 'Hi B Growth Solutions, I want to discuss a project with your team!'
     );
     window.open(`https://wa.me/${phoneNumber}?text=${encoded}`, '_blank');
     setIsOpen(false);
@@ -39,7 +39,7 @@ export default function WhatsAppButton() {
                 B
               </div>
               <div>
-                <h4 className="font-semibold text-sm">B Growth Agency</h4>
+                <h4 className="font-semibold text-sm">B Growth Solutions</h4>
                 <p className="text-xs text-green-100 flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-green-200 animate-pulse" />
                   Typically replies within 15 mins

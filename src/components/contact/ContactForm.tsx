@@ -8,7 +8,7 @@ export default function ContactForm() {
     name: '',
     email: '',
     phone: '',
-    serviceInterest: 'Custom Website Development',
+    serviceInterest: 'Web Development',
     budget: '₹25,000 - ₹50,000',
     timeline: 'Within 1 Month',
     message: '',
@@ -64,7 +64,7 @@ export default function ContactForm() {
           Inquiry Successfully Sent!
         </h4>
         <p className="text-sm text-brand-muted dark:text-gray-300 max-w-md mx-auto leading-relaxed">
-          Thank you for reaching out to B Growth Agency. Our senior team has received your message and will reply via email or WhatsApp within 24 hours.
+          Thank you for reaching out to B Growth Solutions. Our senior team has received your message and will reply via email or WhatsApp within 24 hours.
         </p>
         <button
           onClick={() => {
@@ -73,7 +73,7 @@ export default function ContactForm() {
               name: '',
               email: '',
               phone: '',
-              serviceInterest: 'Custom Website Development',
+              serviceInterest: 'Web Development',
               budget: '₹25,000 - ₹50,000',
               timeline: 'Within 1 Month',
               message: '',
@@ -148,12 +148,15 @@ export default function ContactForm() {
             onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
             className="w-full text-sm p-3.5 rounded-xl border border-brand-border dark:border-slate-700 bg-brand-bg/40 dark:bg-slate-800 text-brand-navy dark:text-white focus:outline-none focus:border-primary"
           >
-            <option value="Custom Website Development">Custom Website Development</option>
-            <option value="Poster & Graphic Design">Poster & Graphic Design</option>
-            <option value="Cinematic Video Editing">Cinematic Video Editing</option>
-            <option value="Brand Identity & Strategy">Brand Identity & Strategy</option>
-            <option value="Social Media Growth">Social Media Growth</option>
-            <option value="Search Engine Optimization">Search Engine Optimization</option>
+            <option value="Web Development">Web Development</option>
+            <option value="App Development">App Development</option>
+            <option value="Graphic Design">Graphic Design</option>
+            <option value="Video Editing">Video Editing</option>
+            <option value="Commercial Film Shoot">Commercial Film Shoot</option>
+            <option value="n8n Automation">n8n Automation</option>
+            <option value="UGC Content Creation">UGC Content Creation</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Logo Design">Logo Design</option>
             <option value="Custom Agency Retainer">Custom Agency Retainer</option>
           </select>
         </div>

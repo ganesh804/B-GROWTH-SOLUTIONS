@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Privacy Policy | B Growth Agency',
-  description: 'Privacy Policy and data protection terms for B Growth Agency clients and website visitors.',
+  title: 'Privacy Policy | B Growth Solutions',
+  description: 'Privacy Policy and data protection terms for B Growth Solutions clients and website visitors.',
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 
         <div className="space-y-6 text-sm text-brand-navy dark:text-gray-300 leading-relaxed">
           <p>
-            At B Growth Agency, we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy outlines how we collect, store, and utilize data when you browse our website or engage our digital agency services.
+            At B Growth Solutions, we respect your privacy and are committed to protecting the personal information you share with us. This Privacy Policy outlines how we collect, store, and utilize data when you browse our website or engage our digital agency services.
           </p>
 
           <h3 className="text-lg font-bold text-brand-navy dark:text-white">

@@ -58,7 +58,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     client: 'Vikram Malhotra',
     role: 'Managing Partner, Apex Wealth',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1000&q=80',
-    quote: 'B Growth Agency delivered our Next.js portal in 12 days flat. Conversion jumped from 1.4% to 4.8% in week two.',
+    quote: 'B Growth Solutions delivered our Next.js portal in 12 days flat. Conversion jumped from 1.4% to 4.8% in week two.',
     metric: '5.0 ★',
     metricLabel: 'Verified Review',
     tags: ['Video Review', 'Enterprise FinTech', 'Next.js'],
@@ -303,7 +303,7 @@ export default function HomeShowcaseGallery() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-400">B Growth Agency · Verified Production Archive</span>
+                  <span className="text-xs font-bold text-slate-400">B Growth Solutions · Verified Production Archive</span>
                   <button
                     onClick={() => setActiveItem(null)}
                     className="px-5 py-2 rounded-xl bg-[#1853CF] text-white text-xs font-black uppercase tracking-wider hover:bg-blue-700 transition-colors"

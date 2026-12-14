@@ -30,7 +30,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ['var(--font-heading)', 'Plus Jakarta Sans', 'Sora', 'sans-serif'],
+        heading: ['var(--font-heading)', 'Sora', 'sans-serif'],
         sans: ['var(--font-body)', 'Inter', 'sans-serif'],
       },
       borderRadius: {

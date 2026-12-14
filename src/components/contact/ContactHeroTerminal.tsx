@@ -9,7 +9,7 @@ export default function ContactHeroTerminal() {
 
   const getWhatsAppUrl = () => {
     const text = encodeURIComponent(
-      `Hi Adharsh, I am interested in partnering with B Growth Agency.\nService: ${service}\nTimeline: ${timeline}`
+      `Hi Adharsh, I am interested in partnering with B Growth Solutions.\nService: ${service}\nTimeline: ${timeline}`
     );
     return `https://wa.me/919392241180?text=${text}`;
   };

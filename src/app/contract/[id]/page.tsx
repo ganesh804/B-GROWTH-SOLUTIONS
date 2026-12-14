@@ -10,10 +10,10 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
     where: { id: params.id },
   });
 
-  if (!contract) return { title: 'Project Agreement | B Growth Agency' };
+  if (!contract) return { title: 'Project Agreement | B Growth Solutions' };
 
   return {
-    title: `${contract.title} — Digital Agreement | B Growth Agency`,
+    title: `${contract.title} — Digital Agreement | B Growth Solutions`,
     description: `Official digital services agreement for ${contract.clientName} (${contract.clientCompany}). Review scope deliverables and sign online.`,
   };
 }

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!service) return { title: 'Service Not Found' };
 
   return {
-    title: service.seoTitle || `${service.title} | B Growth Agency`,
+    title: service.seoTitle || `${service.title} | B Growth Solutions`,
     description: service.seoDescription || service.shortDescription,
   };
 }

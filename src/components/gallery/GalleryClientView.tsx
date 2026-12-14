@@ -75,7 +75,7 @@ const ALL_GALLERY_ITEMS: GalleryMedia[] = [
     client: 'Vikram Malhotra',
     role: 'Managing Partner, Apex Wealth',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1000&q=80',
-    quote: 'B Growth Agency delivered our Next.js portal in 12 days flat. Conversion jumped from 1.4% to 4.8% in week two.',
+    quote: 'B Growth Solutions delivered our Next.js portal in 12 days flat. Conversion jumped from 1.4% to 4.8% in week two.',
     metric: '5.0 ★',
     metricLabel: 'Verified Review',
     videoDuration: '1:45',
@@ -387,7 +387,7 @@ export default function GalleryClientView() {
 
                 <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-xs font-bold text-slate-400">
-                    📍 {activeItem.location || 'B Growth Agency Studio, Hyderabad'} · Verified Media Archive
+                    📍 {activeItem.location || 'B Growth Solutions Studio, Hyderabad'} · Verified Media Archive
                   </span>
                   <button
                     onClick={() => setActiveItem(null)}

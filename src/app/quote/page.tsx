@@ -1,29 +1,49 @@
-﻿import React from 'react';
+import React from 'react';
+import Link from 'next/link';
 import QuoteWizard from '@/components/quote/QuoteWizard';
-import { Sparkles, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Get an Instant Project Quote | B Growth Agency',
+  title: 'Get an Instant Project Quote | B Growth Solutions',
   description: 'Interactive multi-step quote calculator for website development, poster design, and video editing. Receive an itemized proposal.',
 };
 
 export default function QuotePage() {
   return (
-    <div className="min-h-screen bg-white">
-      
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] via-75% to-[#EDF3FF]">
+      {/* Ambient Sky Dots */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.35) 1.25px, transparent 1.25px)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+
       {/* ================================================================
-          HERO — Royal Blue
+          TOP BAR — B Growth Solutions Logo Only
           ================================================================ */}
-      <section className="hero-blue py-24 md:py-32">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-200/70 mb-4">
-            B GROWTH AGENCY · INSTANT QUOTE ESTIMATOR
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-black uppercase text-white mb-6 leading-tight">
-            CALCULATE YOUR<br />
-            <span className="text-blue-200">PROJECT SCOPE.</span>
+      <header className="relative z-20 w-full px-5 sm:px-8 lg:px-10 py-4 sm:py-5">
+        <Link href="/" className="inline-flex items-center group">
+          <img
+            src="/nav-logo.png"
+            alt="B Growth Solutions"
+            className="h-9 sm:h-10 lg:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+        </Link>
+      </header>
+
+      {/* ================================================================
+          HERO HEADER
+          ================================================================ */}
+      <section className="relative z-10 pt-8 sm:pt-10 pb-10 sm:pb-12">
+        <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 text-center space-y-5">
+          <h1 className="font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06] tracking-[-0.03em] text-white">
+            Calculate Your<br />
+            <span className="italic font-normal text-blue-100">Project Scope.</span>
           </h1>
-          <p className="text-blue-100 text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-white/90 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-normal">
             Answer a few quick questions to receive a tailored milestone breakdown and formal proposal within 24 hours.
           </p>
         </div>
@@ -32,10 +52,10 @@ export default function QuotePage() {
       {/* ================================================================
           WIZARD SECTION
           ================================================================ */}
-      <section className="py-16 -mt-10 relative z-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          
-          <div className="bg-white rounded-2xl shadow-xl border border-[#E0E2DA] p-6 sm:p-10">
+      <section className="relative z-10 pb-20 sm:pb-28">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+          <div className="bg-white rounded-3xl shadow-[0_20px_50px_rgba(24,83,207,0.09)] border border-blue-200/70 p-6 sm:p-10">
             <QuoteWizard />
           </div>
 
@@ -46,9 +66,12 @@ export default function QuotePage() {
               'Clear fixed-fee milestone pricing',
               'Full source code & asset ownership',
             ].map((text, i) => (
-              <div key={i} className="flex items-center gap-3 p-4 rounded-xl bg-white border border-[#E0E2DA]">
+              <div
+                key={i}
+                className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-blue-200/70 shadow-[0_8px_24px_rgba(24,83,207,0.05)]"
+              >
                 <CheckCircle className="w-5 h-5 text-[#1853CF] flex-shrink-0" />
-                <span className="text-xs font-bold text-[#0B1420]">
+                <span className="text-xs font-semibold text-[#0B1420]">
                   {text}
                 </span>
               </div>

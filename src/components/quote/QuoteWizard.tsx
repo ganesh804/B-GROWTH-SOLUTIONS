@@ -3,8 +3,14 @@
 import React, { useState } from 'react';
 import { 
   Code2, 
+  Smartphone,
   Palette, 
   Video, 
+  Film,
+  Workflow,
+  Megaphone,
+  Layers,
+  PenTool,
   Sparkles, 
   ArrowRight, 
   ArrowLeft, 
@@ -28,7 +34,7 @@ interface QuoteData {
 export default function QuoteWizard() {
   const [step, setStep] = useState<number>(1);
   const [data, setData] = useState<QuoteData>({
-    service: 'Custom Website Development',
+    service: 'Web Development',
     scope: ['Mobile-First Next.js Responsive', 'CMS Admin Access'],
     budget: '₹25,000 - ₹50,000',
     timeline: 'Within 3-4 Weeks',
@@ -43,10 +49,16 @@ export default function QuoteWizard() {
   const [error, setError] = useState('');
 
   const services = [
-    { id: 'Custom Website Development', icon: Code2, title: 'Web Development', desc: 'Bespoke Next.js apps, corporate portals & e-commerce' },
-    { id: 'Poster & Graphic Design', icon: Palette, title: 'Poster & Graphic Design', desc: 'Commercial flyers, billboard posters, social banners' },
-    { id: 'Cinematic Video Editing', icon: Video, title: 'Video Editing & Motion', desc: 'Viral Reels, YouTube long-form, corporate explainers' },
-    { id: 'Full Digital Growth Retainer', icon: Sparkles, title: 'All-In-One Retainer', desc: 'Combined web engineering, daily graphics & video' },
+    { id: 'Web Development', icon: Code2, title: 'Web Development', desc: 'Bespoke Next.js apps, corporate portals & e-commerce' },
+    { id: 'App Development', icon: Smartphone, title: 'App Development', desc: 'Cross-platform iOS & Android mobile applications' },
+    { id: 'Graphic Design', icon: Palette, title: 'Graphic Design', desc: 'Commercial flyers, billboard posters & social creatives' },
+    { id: 'Video Editing', icon: Video, title: 'Video Editing', desc: 'Viral Reels, YouTube long-form & retention cuts' },
+    { id: 'Commercial Film Shoot', icon: Film, title: 'Commercial Film Shoot', desc: '4K studio & on-location cinema ad production' },
+    { id: 'n8n Automation', icon: Workflow, title: 'n8n Automation', desc: 'AI agents, CRM sync & automated growth workflows' },
+    { id: 'UGC Content Creation', icon: Megaphone, title: 'UGC Content Creation', desc: 'Creator-led product ads & high-ROAS social reels' },
+    { id: 'UI/UX Design', icon: Layers, title: 'UI/UX Design', desc: 'Figma design systems, SaaS dashboards & prototypes' },
+    { id: 'Logo Design', icon: PenTool, title: 'Logo Design', desc: 'Custom brand marks, typography & identity systems' },
+    { id: 'Full Digital Growth Retainer', icon: Sparkles, title: 'All-In-One Retainer', desc: 'Combined web engineering, automation, design & video' },
   ];
 
   const toggleScope = (item: string) => {
@@ -251,11 +263,13 @@ export default function QuoteWizard() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               'Mobile-First Next.js Responsive',
+              'iOS & Android Mobile App Build',
+              'n8n AI Workflow & CRM Automation',
               'Self-Serve CMS Admin Access',
               'Payment Gateway Integration (UPI, Stripe, Cards)',
               'SEO Technical Audit & Schema Markup',
               'High-Resolution Print Posters (300 DPI CMYK)',
-              'Social Media Multi-Format Ad Variants',
+              '4K Commercial Film Shoot & UGC Production',
               'Viral Reels / TikTok Video Editing (9:16)',
               'DaVinci Resolve Color Grading & Sound FX',
               'Custom Logo & Full Brand Identity Guidelines',

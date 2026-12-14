@@ -1,16 +1,16 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight } from 'lucide-react';
 
 const navLinks = [
-  { label: 'HOME', href: '/' },
-  { label: 'SERVICES', href: '/services' },
-  { label: 'PRICING', href: '/pricing' },
-  { label: 'TEAM', href: '/team' },
-  { label: 'CONTACT', href: '/contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export default function Navbar() {
@@ -22,7 +22,8 @@ export default function Navbar() {
     pathname?.startsWith('/admin') ||
     pathname?.startsWith('/portal') ||
     pathname?.startsWith('/invoice') ||
-    pathname?.startsWith('/contract')
+    pathname?.startsWith('/contract') ||
+    pathname?.startsWith('/quote')
   ) {
     return null;
   }
@@ -30,32 +31,40 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 
-  return (
-    <header className="sticky top-0 z-50 w-full bg-[#1853CF] border-b border-white/10 py-4 sm:py-5 shadow-[0_8px_32px_rgba(24,83,207,0.45),0_2px_8px_rgba(0,0,0,0.25)]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="flex items-center justify-between">
+  const isHome = pathname === '/' || pathname === '/services' || pathname === '/pricing' || pathname === '/about' || pathname === '/contact' || pathname === '/quote' || pathname === '/portal';
 
-          {/* ── LOGO: Horizontal lockup merged directly into blue background ── */}
-          <Link href="/" className="flex-shrink-0 flex items-center group mr-3 lg:mr-4 xl:mr-8">
+  return (
+    <header
+      className={
+        isHome
+          ? 'absolute top-0 left-0 right-0 z-30 w-full bg-transparent py-4 sm:py-5'
+          : 'sticky top-0 z-50 w-full bg-[#1853CF] py-3.5 sm:py-4'
+      }
+    >
+      <div className="w-full px-5 sm:px-8 lg:px-10">
+        <div className="flex items-center justify-between gap-4">
+
+          {/* ── LEFT: B Growth Solutions Logo directly on brand blue ── */}
+          <Link href="/" className="flex-shrink-0 flex items-center group">
             <img
               src="/nav-logo.png"
-              alt="B Growth Agency"
-              className="h-9 sm:h-10 xl:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              alt="B Growth Solutions"
+              className="h-9 sm:h-10 lg:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
             />
           </Link>
 
-          {/* ── DESKTOP NAV: Perfectly balanced links fitting any desktop width ── */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
+          {/* ── CENTER: Compact Floating Pill Nav (shifted right ~1.5cm on desktop) ── */}
+          <nav className="hidden lg:flex items-center gap-1 lg:translate-x-6 xl:translate-x-14 bg-white/95 backdrop-blur-md p-1 rounded-full shadow-[0_8px_24px_rgba(11,20,32,0.12)] border border-white">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-xs font-black tracking-wider rounded-lg transition-all duration-200 whitespace-nowrap ${
+                  className={`rounded-full transition-all duration-200 whitespace-nowrap ${
                     active
-                      ? 'bg-white/25 text-white shadow-xs font-black'
-                      : 'text-white/85 hover:text-white hover:bg-white/10'
+                      ? 'px-6 py-2 text-[13px] bg-gradient-to-r from-[#1853CF] to-[#3B82F6] text-white font-bold shadow-[0_4px_14px_rgba(24,83,207,0.35)]'
+                      : 'px-4 py-2 text-[13px] font-semibold text-[#0B1420]/80 hover:text-[#1853CF] hover:bg-blue-50/70'
                   }`}
                 >
                   {link.label}
@@ -64,24 +73,30 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* ── RIGHT ACTIONS: Neumorphic Tactile Get Free Quote Button ── */}
-          <div className="hidden lg:flex items-center flex-shrink-0 ml-2 xl:ml-4">
+          {/* ── RIGHT: Compact Pill Action Container ── */}
+          <div className="hidden lg:flex items-center flex-shrink-0 bg-white/95 backdrop-blur-md p-1 rounded-full shadow-[0_8px_24px_rgba(11,20,32,0.12)] border border-white">
+            <Link
+              href="/portal"
+              className="px-4 py-2 text-[13px] font-semibold text-[#0B1420]/80 hover:text-[#1853CF] transition-colors whitespace-nowrap"
+            >
+              Portal
+            </Link>
             <Link
               href="/quote"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#1853CF] hover:text-[#1242AF] text-[11px] xl:text-xs font-black uppercase tracking-wider rounded-2xl transition-all duration-200 shadow-[3px_3px_10px_rgba(10,38,100,0.4),-2px_-2px_6px_rgba(255,255,255,0.45),inset_1px_1px_2px_rgba(255,255,255,0.9),inset_-1px_-1px_2px_rgba(24,83,207,0.15)] hover:shadow-[1px_1px_4px_rgba(10,38,100,0.5),-1px_-1px_3px_rgba(255,255,255,0.6),inset_2px_2px_4px_rgba(24,83,207,0.2)] active:scale-95 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-5 py-2 bg-[#0B1420] hover:bg-[#1853CF] text-white text-[13px] font-bold tracking-wide rounded-full transition-all duration-200 shadow-sm whitespace-nowrap"
             >
-              <span>GET FREE QUOTE</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#1853CF]" />
+              <span>Get Free Quote</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* ── MOBILE MENU BUTTON ── */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-lg text-white bg-white/10 hover:bg-white/20 transition-colors border border-white/20"
+            className="lg:hidden p-2.5 rounded-full text-[#0B1420] bg-white/95 hover:bg-white transition-colors shadow-md"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
         </div>
@@ -89,7 +104,7 @@ export default function Navbar() {
 
       {/* ── MOBILE MENU DRAWER ── */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#154BC0] border-t border-white/10 px-6 py-6 mt-4 space-y-2">
+        <div className="lg:hidden bg-white border-t border-slate-200/80 px-6 py-6 mt-3 space-y-2 shadow-xl">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
@@ -97,23 +112,30 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`block px-4 py-2.5 text-xs font-black tracking-wider rounded-lg uppercase ${
+                className={`block px-4 py-2.5 text-xs font-bold tracking-wider rounded-full uppercase ${
                   active
-                    ? 'bg-white/20 text-white'
-                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                    ? 'bg-gradient-to-r from-[#1853CF] to-[#3B82F6] text-white'
+                    : 'text-slate-700 hover:text-[#1853CF] hover:bg-blue-50'
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <div className="pt-4 border-t border-white/10 flex flex-col gap-2.5">
+          <div className="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
+            <Link
+              href="/portal"
+              onClick={() => setMobileOpen(false)}
+              className="w-full text-center py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 rounded-full border border-slate-200"
+            >
+              Client Portal
+            </Link>
             <Link
               href="/quote"
               onClick={() => setMobileOpen(false)}
-              className="w-full text-center py-3 bg-white text-[#1853CF] text-xs font-black uppercase tracking-wider rounded-xl shadow-md"
+              className="w-full text-center py-3 bg-[#1853CF] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-md"
             >
-              GET FREE QUOTE →
+              Get Free Quote →
             </Link>
           </div>
         </div>
@@ -121,4 +143,3 @@ export default function Navbar() {
     </header>
   );
 }
-

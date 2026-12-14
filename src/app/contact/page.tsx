@@ -1,12 +1,10 @@
-﻿import React from 'react';
-import Link from 'next/link';
-import { Mail, Phone, MapPin, MessageSquare, Clock, ArrowRight, Sparkles, ShieldCheck, Zap } from 'lucide-react';
+import React from 'react';
+import { Mail, Phone, MapPin, MessageSquare, Clock, ArrowRight } from 'lucide-react';
 import ContactForm from '@/components/contact/ContactForm';
-import ContactHeroTerminal from '@/components/contact/ContactHeroTerminal';
 
 export const metadata = {
-  title: 'Contact Us — Start a Project | B Growth Agency',
-  description: 'Get in touch with B Growth Agency in Hyderabad. Direct founder line, transparent pricing, and fast response times.',
+  title: 'Contact Us — Start a Project | B Growth Solutions',
+  description: 'Get in touch with B Growth Solutions in Hyderabad. Direct founder line, transparent pricing, and fast response times.',
 };
 
 const contactDetails = [
@@ -27,67 +25,52 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white">
 
       {/* ================================================================
-          2-COLUMN HERO — Balanced, High-Utility, Interactive Terminal
+          HERO — Cobalt-to-White Gradient, Ambient Sky Dots & Terminal
           ================================================================ */}
-      <section className="hero-blue pt-20 sm:pt-24 pb-20 sm:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] via-70% to-[#EDF3FF] pt-32 sm:pt-36 pb-24 sm:pb-32">
+        {/* Ambient Sky Dots */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.35) 1.25px, transparent 1.25px)',
+            backgroundSize: '28px 28px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#EDF3FF] to-transparent"
+        />
+
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <h1 className="font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06] tracking-[-0.03em] text-white">
+              Let&apos;s Build<br />
+              <span className="italic font-normal text-blue-100">Something Great.</span>
+            </h1>
 
-            {/* Left Column: Heading & Value Prop */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-widest uppercase shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-blue-200" />
-                <span>B GROWTH AGENCY · DIRECT FOUNDER LINE</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] tracking-tight uppercase text-white">
-                LET'S BUILD<br />
-                <span className="text-blue-200">SOMETHING</span><br />
-                GREAT.
-              </h1>
-
-              <p className="text-blue-100 text-base sm:text-lg leading-relaxed max-w-xl">
-                Direct communication, itemized proposals within 24 hours, and honest strategic advisory from Founder Adharsh Katari. Zero junior account managers.
-              </p>
-
-              {/* Verified Trust Badges */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 text-white border border-white/15">
-                  <Zap className="w-3.5 h-3.5 text-amber-300" /> &lt;15 Min WhatsApp Response
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 text-white border border-white/15">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" /> Guaranteed NDA & Confidentiality
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 text-white border border-white/15">
-                  <Clock className="w-3.5 h-3.5 text-blue-200" /> 24-Hr Itemized Proposal
-                </span>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive VIP Sprint Intake & WhatsApp Routing Terminal */}
-            <div className="lg:col-span-5">
-              <ContactHeroTerminal />
-            </div>
-
+            <p className="text-white/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
+              Direct communication, itemized proposals within 24 hours, and honest strategic advisory from Founder Adharsh Katari. Zero junior account managers.
+            </p>
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          CONTACT CHANNELS & FORM GRID — Crisp Pure White Section
+          CONTACT CHANNELS & FORM GRID — Soft Sky-Blue Backdrop
           ================================================================ */}
-      <section className="bg-white pt-16 sm:pt-20 pb-8 sm:pb-10 border-b border-blue-100/70">
+      <section className="bg-gradient-to-b from-[#EDF3FF] via-[#F4F8FF] to-[#F8FAFF] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
 
             {/* Left: Contact Channels */}
             <div className="lg:col-span-2 space-y-6">
               <div>
-                <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
+                <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#1853CF] mb-2">
                   DIRECT CHANNELS
                 </div>
-                <h2 className="text-3xl font-black uppercase text-[#0B1420] tracking-tight">
-                  REACH OUT DIRECTLY.
+                <h2 className="text-3xl sm:text-4xl font-semibold text-[#0B1420] tracking-[-0.025em]">
+                  Reach Out Directly.
                 </h2>
               </div>
 
@@ -98,30 +81,30 @@ export default function ContactPage() {
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
                     rel="noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#F8FAFF] border border-blue-100/90 hover:border-[#1853CF] hover:bg-white hover:shadow-lg transition-all group"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-blue-200/70 shadow-[0_6px_20px_rgba(24,83,207,0.05)] hover:border-[#1853CF]/50 hover:shadow-[0_12px_32px_rgba(24,83,207,0.1)] transition-all group"
                   >
                     <div className="w-11 h-11 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#1853CF] transition-colors">
                       <item.icon className="w-5 h-5 text-[#1853CF] group-hover:text-white transition-colors" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{item.label}</div>
-                      <div className="text-xs sm:text-sm font-black text-[#0B1420] truncate">{item.value}</div>
+                      <div className="text-xs sm:text-sm font-semibold text-[#0B1420] truncate">{item.value}</div>
                     </div>
                   </a>
                 ))}
               </div>
 
               {/* Working Hours */}
-              <div className="bg-[#F8FAFF] border border-blue-100/90 rounded-2xl p-6 space-y-3">
+              <div className="bg-white border border-blue-200/70 rounded-3xl p-6 space-y-3 shadow-[0_8px_28px_rgba(24,83,207,0.06)]">
                 <div className="flex items-center gap-2 mb-2">
                   <Clock className="w-4 h-4 text-[#1853CF]" />
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#0B1420]">Studio Working Hours</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B1420]">Studio Working Hours</span>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {hours.map((h, i) => (
                     <div key={i} className="flex justify-between text-xs">
-                      <span className="font-semibold text-slate-600">{h.day}</span>
-                      <span className="text-slate-800 font-bold">{h.time}</span>
+                      <span className="font-medium text-slate-600">{h.day}</span>
+                      <span className="text-[#0B1420] font-semibold">{h.time}</span>
                     </div>
                   ))}
                 </div>
@@ -130,13 +113,17 @@ export default function ContactPage() {
 
             {/* Right: Detailed Message Form */}
             <div className="lg:col-span-3">
-              <div className="bg-[#F8FAFF] border border-blue-100/90 rounded-3xl p-8 sm:p-10 shadow-xs">
+              <div className="bg-white border border-blue-200/70 rounded-3xl p-7 sm:p-10 shadow-[0_20px_50px_rgba(24,83,207,0.09)]">
                 <div className="mb-6">
-                  <span className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] block mb-1">
+                  <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#1853CF] block mb-1.5">
                     PROJECT INQUIRY FORM
                   </span>
-                  <h3 className="text-2xl font-black text-[#0B1420] uppercase">Send a Detailed Message</h3>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-1">Our team will review your requirements and respond within 24 hours.</p>
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-[#0B1420] tracking-[-0.02em]">
+                    Send a Detailed Message
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1.5">
+                    Our team will review your requirements and respond within 24 hours.
+                  </p>
                 </div>
                 <ContactForm />
               </div>
@@ -147,19 +134,19 @@ export default function ContactPage() {
       </section>
 
       {/* ================================================================
-          HQ LOCATION & INTERACTIVE GOOGLE MAP — Clean Light Section
+          HQ LOCATION & INTERACTIVE GOOGLE MAP — Soft Ice-Blue Section
           ================================================================ */}
-      <section className="bg-[#F8FAFF] pt-8 sm:pt-10 pb-16 sm:pb-20 border-b border-blue-100/70">
+      <section className="bg-[#F8FAFF] py-16 sm:py-24 border-t border-blue-100/60">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 space-y-6">
-          <div className="rounded-3xl bg-white border border-blue-100/90 p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-[0_12px_36px_rgba(15,23,42,0.04)] flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-5">
               <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0 text-[#1853CF]">
                 <MapPin className="w-7 h-7" />
               </div>
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#1853CF]">Studio Location</span>
-                <h3 className="text-xl sm:text-2xl font-black uppercase text-[#0B1420]">HITEC City, Hyderabad</h3>
-                <p className="text-xs sm:text-sm text-slate-500">Telangana, India — 500081 (Available for in-person strategic briefings)</p>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1853CF]">Studio Location</span>
+                <h3 className="text-xl sm:text-2xl font-semibold text-[#0B1420] tracking-tight">HITEC City, Hyderabad</h3>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Telangana, India — 500081 (Available for in-person strategic briefings)</p>
               </div>
             </div>
 
@@ -167,7 +154,7 @@ export default function ContactPage() {
               href="https://maps.google.com/?q=HITEC+City+Hyderabad"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#1853CF] text-white hover:bg-blue-700 text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#1853CF] text-white hover:bg-[#1447B3] text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-[0_6px_20px_rgba(24,83,207,0.28)]"
             >
               <span>Get Driving Directions</span>
               <ArrowRight className="w-4 h-4" />
@@ -175,9 +162,9 @@ export default function ContactPage() {
           </div>
 
           {/* Embedded Google Map */}
-          <div className="rounded-3xl overflow-hidden border-2 border-blue-100/90 shadow-xl h-80 sm:h-96 relative bg-slate-100">
+          <div className="rounded-3xl overflow-hidden border border-slate-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.06)] h-80 sm:h-96 relative bg-slate-100">
             <iframe
-              title="B Growth Agency Studio Location"
+              title="B Growth Solutions Studio Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.3079978648116!2d78.37877807516625!3d17.445209383452298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93dc8c5d69df%3A0x19688beb557fa0ee!2sHITEC%20City%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               width="100%"
               height="100%"

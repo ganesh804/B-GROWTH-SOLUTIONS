@@ -6,7 +6,7 @@ import { ArrowRight, Star } from 'lucide-react';
 
 export const metadata = {
   title: 'Our Clients — Trusted by Growing Brands',
-  description: 'Brands and businesses that trust B Growth Agency for their web development, design, and video editing.',
+  description: 'Brands and businesses that trust B Growth Solutions for their web development, design, and video editing.',
 };
 
 export const revalidate = 0;
@@ -26,7 +26,7 @@ export default async function ClientsPage() {
       <section className="hero-blue py-28 md:py-36">
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 text-center">
           <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-200/70 mb-6">
-            B GROWTH AGENCY · CLIENT RECORD
+            B GROWTH SOLUTIONS · CLIENT RECORD
           </div>
           <h1 className="text-[clamp(2.5rem,7vw,6rem)] font-black leading-[0.95] tracking-tight uppercase text-white mb-8 max-w-3xl mx-auto">
             TRUSTED BY<br />

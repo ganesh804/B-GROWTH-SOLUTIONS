@@ -223,6 +223,7 @@ model ClientPortal {
   updatedAt          DateTime              @updatedAt
   messages           ClientPortalMessage[]
   invoices           Invoice[]
+  accessLogs         PortalAccessLog[]
 }
 
 model ClientPortalMessage {
@@ -276,4 +277,54 @@ model Contract {
   signatureName   String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+}
+
+model Deal {
+  id            String   @id @default(uuid())
+  title         String
+  clientName    String
+  clientEmail   String?
+  company       String?
+  value         Float    @default(0)
+  stage         String   @default("Lead") // Lead, Qualified, Proposal, Negotiation, Won, Lost
+  source        String   @default("Website") // Website, WhatsApp, Referral, Direct
+  notes         String?
+  expectedClose String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Task {
+  id           String   @id @default(uuid())
+  title        String
+  description  String?
+  projectName  String?
+  assigneeName String   @default("Adharsh Katari")
+  priority     String   @default("Medium") // Low, Medium, High, Urgent
+  status       String   @default("Todo") // Todo, In Progress, Review, Done
+  dueDate      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Timesheet {
+  id          String   @id @default(uuid())
+  memberName  String
+  projectName String
+  taskTitle   String
+  hours       Float    @default(1.0)
+  date        String
+  billable    Boolean  @default(true)
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model PortalAccessLog {
+  id        String       @id @default(uuid())
+  portalId  String
+  token     String
+  visitorIp String?
+  userAgent String?
+  createdAt DateTime     @default(now())
+  portal    ClientPortal @relation(fields: [portalId], references: [id], onDelete: Cascade)
 }

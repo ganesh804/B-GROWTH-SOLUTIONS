@@ -1,16 +1,16 @@
 import React from 'react';
 import Link from 'next/link';
 import prisma from '@/lib/prisma';
+import PricingCardVisual from '@/components/pricing/PricingCardVisual';
 import {
-  ArrowRight, Check, Star, Zap, ShieldCheck, Clock, Sparkles,
+  ArrowRight, Check, Star,
   Code2, Palette, Video, Globe, Layers, Megaphone, Smartphone,
   ShoppingCart, Film, Workflow, Cpu, Layout, PenTool
 } from 'lucide-react';
-import PricingRoiCalculator from '@/components/pricing/PricingRoiCalculator';
 
 export const metadata = {
-  title: 'Pricing — Transparent, Fixed-Price Packages | B Growth Agency',
-  description: 'B Growth Agency pricing plans for website development, graphic design, and video editing. No hidden fees.',
+  title: 'Pricing — Transparent, Fixed-Price Packages | B Growth Solutions',
+  description: 'B Growth Solutions pricing plans for website development, graphic design, and video editing. No hidden fees.',
 };
 
 export const revalidate = 0;
@@ -76,33 +76,33 @@ function getIcon(name: string) {
   switch (name) {
     case 'Code':
     case 'Code2':
-      return <Code2 className="w-5 h-5 text-[#1853CF]" />;
+      return <Code2 className="w-5 h-5" />;
     case 'Palette':
-      return <Palette className="w-5 h-5 text-[#1853CF]" />;
+      return <Palette className="w-5 h-5" />;
     case 'Video':
-      return <Video className="w-5 h-5 text-[#1853CF]" />;
+      return <Video className="w-5 h-5" />;
     case 'Globe':
-      return <Globe className="w-5 h-5 text-[#1853CF]" />;
+      return <Globe className="w-5 h-5" />;
     case 'Layers':
-      return <Layers className="w-5 h-5 text-[#1853CF]" />;
+      return <Layers className="w-5 h-5" />;
     case 'Megaphone':
-      return <Megaphone className="w-5 h-5 text-[#1853CF]" />;
+      return <Megaphone className="w-5 h-5" />;
     case 'Smartphone':
-      return <Smartphone className="w-5 h-5 text-[#1853CF]" />;
+      return <Smartphone className="w-5 h-5" />;
     case 'ShoppingCart':
-      return <ShoppingCart className="w-5 h-5 text-[#1853CF]" />;
+      return <ShoppingCart className="w-5 h-5" />;
     case 'Film':
-      return <Film className="w-5 h-5 text-[#1853CF]" />;
+      return <Film className="w-5 h-5" />;
     case 'Workflow':
-      return <Workflow className="w-5 h-5 text-[#1853CF]" />;
+      return <Workflow className="w-5 h-5" />;
     case 'Cpu':
-      return <Cpu className="w-5 h-5 text-[#1853CF]" />;
+      return <Cpu className="w-5 h-5" />;
     case 'Layout':
-      return <Layout className="w-5 h-5 text-[#1853CF]" />;
+      return <Layout className="w-5 h-5" />;
     case 'PenTool':
-      return <PenTool className="w-5 h-5 text-[#1853CF]" />;
+      return <PenTool className="w-5 h-5" />;
     default:
-      return <Code2 className="w-5 h-5 text-[#1853CF]" />;
+      return <Code2 className="w-5 h-5" />;
   }
 }
 
@@ -128,92 +128,105 @@ export default async function PricingPage() {
     <div className="min-h-screen bg-white">
 
       {/* ================================================================
-          2-COLUMN HERO — Balanced, Rich, Responsive, No Empty Right Void
+          HERO — Brand Blue (#1853CF) to White (Matches Home & Services)
           ================================================================ */}
-      <section className="hero-blue pt-20 sm:pt-24 pb-20 sm:pb-28">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] to-white pt-24 sm:pt-28 pb-6 sm:pb-8">
+        {/* Soft Atmospheric Glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(147,197,253,0.22),transparent_70%)]"
+        />
 
-            {/* Left Column: Heading & Value Prop */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-bold tracking-widest uppercase shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-blue-200" />
-                <span>B GROWTH AGENCY · TRANSPARENT INVESTMENT</span>
-              </div>
+        {/* Ambient Sky Dots */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
+          {[
+            { top: '16%', left: '12%', size: 'w-1 h-1', op: 'bg-white/60' },
+            { top: '24%', left: '22%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/70' },
+            { top: '19%', left: '38%', size: 'w-1 h-1', op: 'bg-white/45' },
+            { top: '14%', left: '64%', size: 'w-1 h-1', op: 'bg-white/65' },
+            { top: '27%', left: '78%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/65' },
+            { top: '21%', left: '89%', size: 'w-1 h-1', op: 'bg-white/50' },
+            { top: '38%', left: '8%', size: 'w-1.5 h-1.5', op: 'bg-white/55' },
+            { top: '44%', left: '19%', size: 'w-1 h-1', op: 'bg-blue-100/60' },
+            { top: '35%', left: '84%', size: 'w-1 h-1', op: 'bg-white/60' },
+            { top: '48%', left: '92%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/55' },
+          ].map((dot, idx) => (
+            <span
+              key={idx}
+              style={{ top: dot.top, left: dot.left }}
+              className={`absolute rounded-full ${dot.size} ${dot.op} shadow-[0_0_8px_rgba(255,255,255,0.65)]`}
+            />
+          ))}
+        </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] tracking-tight uppercase text-white">
-                FIXED PRICES.<br />
-                <span className="text-blue-200">ZERO SURPRISES.</span>
-              </h1>
+        {/* Bright Background Watermark */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-20 sm:-translate-y-28"
+        >
+          <span className="text-[clamp(2.2rem,7vw,7.2rem)] font-bold uppercase tracking-[-0.03em] text-white/30 whitespace-nowrap leading-none">
+            TRANSPARENT PRICING
+          </span>
+        </div>
 
-              <p className="text-blue-100 text-base sm:text-lg leading-relaxed max-w-xl">
-                Every sprint engagement is priced transparently upfront. No retainers you don't need, no scope creep, and zero hidden agency overhead.
-              </p>
+        <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
-              {/* Guarantees */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 text-white border border-white/15">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" /> Milestone-Based Payments
+          {/* Centered Hero Copy */}
+          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-6 sm:translate-y-10">
+            <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
+              Fixed Prices.{' '}
+              <span className="relative inline-block italic font-semibold text-blue-100">
+                Zero
+                <span className="block sm:absolute sm:left-0 sm:top-full sm:mt-1 not-italic font-semibold whitespace-nowrap text-white">
+                  Surprises<span className="font-normal text-blue-100">.</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 text-white border border-white/15">
-                  <Clock className="w-3.5 h-3.5 text-blue-200" /> 7–14 Day Delivery Guarantees
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/15 text-white border border-white/15">
-                  <Zap className="w-3.5 h-3.5 text-amber-300" /> 100% Code & Asset Ownership
-                </span>
-              </div>
-
-              <div className="pt-2 flex flex-wrap gap-4">
-                <Link
-                  href="/quote"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#1853CF] hover:bg-blue-50 text-xs font-black uppercase tracking-wider rounded-xl transition-all duration-200 shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
-                >
-                  <span>CALCULATE CUSTOM ESTIMATE</span>
-                  <ArrowRight className="w-4 h-4 text-[#1853CF]" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white text-xs font-black uppercase tracking-wider rounded-xl border border-white/20 transition-all duration-200"
-                >
-                  <span>TALK TO ADHARSH</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column: Live Agency ROI & Budget Calculator (Unique Interactive Component) */}
-            <div className="lg:col-span-5">
-              <PricingRoiCalculator />
-            </div>
-
+              </span>
+            </h1>
           </div>
+
+          {/* Bottom-Left Corner: Description + CTA */}
+          <div className="pt-6 max-w-lg space-y-4">
+            <p className="text-xs sm:text-[13px] text-[#0B1420] font-medium leading-relaxed">
+              Every sprint engagement is priced transparently upfront. No retainers you don&apos;t need, no scope creep, and zero hidden agency overhead.
+            </p>
+            <Link
+              href="/quote"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-xs sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(24,83,207,0.35)] hover:-translate-y-0.5"
+            >
+              <span>CALCULATE CUSTOM ESTIMATE</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
         </div>
       </section>
 
       {/* ================================================================
           PRICING TIERS — Crisp Pure White Section (#FFFFFF)
           ================================================================ */}
-      <section className="bg-white py-20 sm:py-24 border-b border-blue-100/70">
+      <section className="bg-white py-20 sm:py-24 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
           <div className="mb-14 text-center">
-            <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
-              FIXED-SCOPE SPRINT PACKAGES
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase text-[#0B1420] tracking-tight">
-              CHOOSE YOUR WEB PACKAGE.
+            <h2 className="text-3xl sm:text-5xl font-extrabold uppercase text-[#0B1420] tracking-tight">
+              CHOOSE YOUR <span className="text-slate-400">WEB PACKAGE.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto">
             {plans.map((plan) => (
               <div
                 key={plan.name}
-                className={`bg-white rounded-2xl border-2 p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${plan.color}`}
+                className={`rounded-3xl border p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                  plan.badge
+                    ? 'bg-gradient-to-b from-[#EFF5FF] via-[#F8FAFF] to-white border-[#1853CF]/40 shadow-[0_18px_42px_rgba(24,83,207,0.12)]'
+                    : 'bg-white border-slate-200/80 shadow-[0_8px_28px_rgba(15,23,42,0.04)] hover:border-[#1853CF]/40 hover:shadow-[0_16px_36px_rgba(24,83,207,0.10)]'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <h3 className="text-xl font-black uppercase text-[#0B1420]">{plan.name}</h3>
+                    <h3 className="text-xl font-extrabold uppercase text-[#0B1420]">{plan.name}</h3>
                     {plan.badge && (
-                      <span className="px-3 py-1 rounded-full bg-blue-100 text-[#1853CF] text-[10px] font-black uppercase tracking-wider">
+                      <span className="px-3 py-1 rounded-full bg-[#1853CF] text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
                         {plan.badge}
                       </span>
                     )}
@@ -225,14 +238,14 @@ export default async function PricingPage() {
 
                   <div className="mb-6 pb-6 border-b border-slate-100">
                     <div className="flex items-baseline gap-1">
-                      <span className="text-sm font-black text-slate-500">₹</span>
-                      <span className="text-4xl font-black text-[#0B1420] tracking-tight">{plan.price}</span>
+                      <span className="text-sm font-bold text-slate-500">₹</span>
+                      <span className="text-4xl font-extrabold text-[#0B1420] tracking-tight">{plan.price}</span>
                     </div>
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{plan.period}</span>
+                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{plan.period}</span>
                   </div>
 
                   <div className="space-y-3 mb-8">
-                    <div className="text-[10px] font-black uppercase tracking-wider text-slate-400">Included Deliverables</div>
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Included Deliverables</div>
                     {plan.features.map((f, fi) => (
                       <div key={fi} className="flex items-start gap-2.5 text-xs text-slate-700">
                         <Check className="w-4 h-4 text-[#1853CF] flex-shrink-0 mt-0.5" />
@@ -244,7 +257,11 @@ export default async function PricingPage() {
 
                 <Link
                   href={`/quote?package=${encodeURIComponent(plan.name)}`}
-                  className={`w-full py-3.5 rounded-xl text-center text-xs font-black uppercase tracking-wider transition-all block ${plan.cta}`}
+                  className={`w-full py-3.5 rounded-full text-center text-xs font-bold uppercase tracking-wider transition-all block ${
+                    plan.badge
+                      ? 'bg-gradient-to-r from-[#1853CF] to-[#3B82F6] text-white shadow-[0_10px_24px_rgba(24,83,207,0.28)] hover:from-[#1446B0] hover:to-[#2563EB]'
+                      : 'bg-slate-100 text-[#0B1420] hover:bg-[#1853CF] hover:text-white'
+                  }`}
                 >
                   Select Package →
                 </Link>
@@ -257,136 +274,144 @@ export default async function PricingPage() {
       {/* ================================================================
           ALL SERVICES & CAPABILITIES PRICING GRID
           ================================================================ */}
-      <section className="bg-white py-20 sm:py-24 border-b border-blue-100/70">
+      <section className="bg-white py-20 sm:py-24 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
-            <div>
-              <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
-                ALL CAPABILITIES ({services.length})
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#0B1420] tracking-tight">
-                CHOOSE YOUR ENGAGEMENT.
-              </h2>
-            </div>
-            <p className="text-slate-500 text-xs sm:text-sm font-semibold max-w-sm">
-              Custom-scoped retainers or fixed-price sprints. Transparent deliverables with zero hidden costs.
-            </p>
+          <div className="mb-14 text-center">
+            <h2 className="text-3xl sm:text-5xl font-extrabold uppercase text-[#0B1420] tracking-tight">
+              CHOOSE YOUR <span className="text-slate-400">ENGAGEMENT.</span>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {services.map((service, idx) => {
               const features = service.features ? JSON.parse(service.features) : [];
               const pricing = service.pricingTiers ? JSON.parse(service.pricingTiers) : [];
               const starterPrice = pricing[0]?.price || service.startingPrice;
+              const themes = [
+                {
+                  gradient: 'from-[#1853CF] via-[#6095F8] to-white',
+                  accentHex: '#1853CF',
+                  softBgHex: '#DBEAFE',
+                  pillText: 'text-blue-100',
+                },
+                {
+                  gradient: 'from-[#1D4ED8] via-[#6DA5FA] to-white',
+                  accentHex: '#0284C7',
+                  softBgHex: '#E0F2FE',
+                  pillText: 'text-blue-100',
+                },
+                {
+                  gradient: 'from-[#2563EB] via-[#78AEFB] to-white',
+                  accentHex: '#2563EB',
+                  softBgHex: '#EFF6FF',
+                  pillText: 'text-blue-100',
+                },
+                {
+                  gradient: 'from-[#1E40AF] via-[#5988EF] to-white',
+                  accentHex: '#1D4ED8',
+                  softBgHex: '#DBEAFE',
+                  pillText: 'text-blue-100',
+                },
+                {
+                  gradient: 'from-[#1853CF] via-[#6095F8] to-white',
+                  accentHex: '#0369A1',
+                  softBgHex: '#E0F2FE',
+                  pillText: 'text-blue-100',
+                },
+                {
+                  gradient: 'from-[#1D4ED8] via-[#6DA5FA] to-white',
+                  accentHex: '#1E40AF',
+                  softBgHex: '#EFF6FF',
+                  pillText: 'text-blue-100',
+                },
+              ];
+              const theme = themes[idx % themes.length];
 
               return (
                 <div
                   key={service.id}
-                  className="bg-white border border-blue-100/90 rounded-2xl overflow-hidden hover:border-[#1853CF] hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col group"
+                  className={`group relative rounded-3xl bg-gradient-to-b ${theme.gradient} p-7 border border-slate-200/70 shadow-[0_12px_34px_rgba(15,23,42,0.07)] hover:-translate-y-1.5 hover:shadow-[0_22px_48px_rgba(15,23,42,0.14)] transition-all duration-300 flex flex-col justify-between overflow-hidden`}
                 >
-                  <div className="relative h-56 overflow-hidden bg-slate-100">
-                    <img
-                      src={service.coverImage}
-                      alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                    <div className="absolute top-3.5 left-3.5 bg-[#1853CF] text-white text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-sm">
-                      {service.category}
+                  {/* Top Header: Category, Popular & Title + Price */}
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="px-3 py-1 rounded-full bg-white/25 backdrop-blur-sm border border-white/30 text-white text-[10px] font-bold uppercase tracking-wider">
+                        {service.category}
+                      </span>
+                      {service.isFeatured && (
+                        <span className="px-2.5 py-1 rounded-full bg-white text-[#0B1420] text-[10px] font-extrabold uppercase flex items-center gap-1 shadow-xs">
+                          <Star className="w-2.5 h-2.5 text-amber-500" fill="currentColor" /> Popular
+                        </span>
+                      )}
                     </div>
 
-                    {service.isFeatured && (
-                      <div className="absolute top-3.5 right-3.5 bg-amber-400 text-black text-[10px] font-black px-2.5 py-1 rounded uppercase flex items-center gap-1 shadow-sm">
-                        <Star className="w-2.5 h-2.5" fill="black" /> Popular
-                      </div>
-                    )}
+                    <h3 className="text-xl font-extrabold text-white leading-snug tracking-tight mb-1.5 drop-shadow-[0_1px_8px_rgba(11,20,32,0.18)]">
+                      <Link href={`/services/${service.slug}`} className="hover:underline">
+                        {service.title}
+                      </Link>
+                    </h3>
 
-                    <div className="absolute bottom-3.5 left-4 text-white">
-                      <div className="text-[10px] text-white/70 uppercase tracking-wider">Starting at</div>
-                      <div className="text-2xl font-black tracking-tight">₹{starterPrice.toLocaleString()}</div>
+                    <div className={`flex items-baseline gap-1.5 ${theme.pillText}`}>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider">Starting at</span>
+                      <span className="text-lg font-extrabold text-white">₹{starterPrice.toLocaleString()}</span>
                     </div>
                   </div>
 
-                  <div className="p-6 flex flex-col flex-1">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="p-2.5 bg-blue-50 border border-blue-100 rounded-xl text-[#1853CF]">
+                  {/* Middle Sculptural Studio Visual Cutout */}
+                  <div className="relative my-6 flex items-center justify-center">
+                    <div className="relative w-full max-w-[240px] h-36 rounded-[2rem] bg-white/35 backdrop-blur-sm p-2 shadow-inner transition-transform duration-500 group-hover:scale-105">
+                      <div className="w-full h-full rounded-[1.5rem] overflow-hidden bg-white shadow-[0_12px_28px_rgba(11,20,32,0.12)]">
+                        <PricingCardVisual
+                          title={service.title}
+                          category={service.category}
+                          accentHex={theme.accentHex}
+                          softBgHex={theme.softBgHex}
+                        />
+                      </div>
+                      <div
+                        className="absolute -bottom-2.5 -right-2.5 w-10 h-10 rounded-xl bg-white shadow-md border border-slate-100 flex items-center justify-center"
+                        style={{ color: theme.accentHex }}
+                      >
                         {getIcon(service.icon)}
                       </div>
-                      <h3 className="text-lg font-black text-[#0B1420] group-hover:text-[#1853CF] transition-colors leading-tight">
-                        <Link href={`/services/${service.slug}`}>{service.title}</Link>
-                      </h3>
                     </div>
+                  </div>
 
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1 line-clamp-3">
+                  {/* Bottom Details + Features + Actions */}
+                  <div className="pt-1 flex flex-col">
+                    <p className="text-xs sm:text-[13px] text-[#0B1420]/80 font-medium leading-relaxed mb-4 line-clamp-2">
                       {service.shortDescription}
                     </p>
 
-                    <div className="space-y-2 mb-6 border-t border-slate-100 pt-4">
-                      {features.slice(0, 4).map((f: string, i: number) => (
-                        <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                          <Check className="w-3.5 h-3.5 text-[#1853CF] flex-shrink-0 mt-0.5" />
+                    <div className="space-y-1.5 mb-5">
+                      {features.slice(0, 3).map((f: string, i: number) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-slate-700 font-medium">
+                          <Check className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" style={{ color: theme.accentHex }} />
                           <span>{f}</span>
                         </div>
                       ))}
                     </div>
 
-                    <div className="flex gap-2.5 mt-auto pt-2">
+                    <div className="flex items-center justify-between gap-2.5 pt-2 border-t border-slate-200/70">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="flex-1 text-center py-2.5 border border-blue-200 text-[#1853CF] text-xs font-black uppercase tracking-wider rounded-xl hover:bg-blue-50 transition-all"
+                        className="px-4 py-2 bg-white border border-slate-200 text-[#0B1420] hover:border-[#1853CF] hover:text-[#1853CF] text-xs font-bold uppercase tracking-wider rounded-full transition-all"
                       >
                         Details
                       </Link>
                       <Link
                         href={`/quote?service=${encodeURIComponent(service.title)}`}
-                        className="flex-1 text-center py-2.5 bg-[#1853CF] text-white text-xs font-black uppercase tracking-wider rounded-xl hover:bg-blue-700 transition-colors shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-5 py-2 bg-[#0B1420] hover:bg-[#1853CF] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-sm"
                       >
-                        Get Quote
+                        <span>Get Quote</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   </div>
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          CTA — Floating Radiant Royal Blue Card Floating on White
-          ================================================================ */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="rounded-3xl bg-gradient-to-br from-[#1853CF] via-[#1A54CE] to-[#1242AF] p-10 sm:p-14 lg:p-16 text-white text-center shadow-2xl relative overflow-hidden">
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 text-blue-100 text-xs font-black uppercase tracking-widest border border-white/20">
-                Custom Scope Consultation
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight">
-                NEED A CUSTOM SPRINT ARCHITECTURE?
-              </h2>
-              <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
-                If your project spans multi-platform apps, cinema advertising film sets, or dedicated engineering retainers, let&apos;s architect a custom scope.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link
-                  href="/quote"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#1853CF] hover:bg-blue-50 text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl transition-all duration-200 shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
-                >
-                  <span>REQUEST ITEMIZED ESTIMATE</span>
-                  <ArrowRight className="w-4 h-4 text-[#1853CF]" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl border border-white/20 transition-all duration-200"
-                >
-                  <span>TALK WITH FOUNDER</span>
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>

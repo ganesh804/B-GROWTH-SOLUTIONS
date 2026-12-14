@@ -1,16 +1,14 @@
-﻿'use client';
+'use client';
 
-import React from 'react';
-import { 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  Tooltip, 
-  ResponsiveContainer, 
-  PieChart, 
-  Pie, 
-  Cell 
+import React, { useState, useEffect } from 'react';
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
 } from 'recharts';
 
 interface Props {
@@ -21,41 +19,59 @@ interface Props {
   };
   totalInquiries: number;
   newInquiries: number;
+  activePortals: number;
+  dealsCount: number;
 }
 
-const COLORS = ['#1853CF', '#16A34A', '#F59E0B'];
+export default function AdminDashboardCharts({
+  worksByType,
+  totalInquiries,
+  newInquiries,
+  activePortals,
+  dealsCount,
+}: Props) {
+  const [mounted, setMounted] = useState(false);
+  const [range, setRange] = useState<'6m' | '12m'>('6m');
 
-export default function AdminDashboardCharts({ worksByType, totalInquiries, newInquiries }: Props) {
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
+  useEffect(() => {
     setMounted(true);
   }, []);
 
-  const portfolioDistribution = [
-    { name: 'Websites', count: worksByType.Websites },
-    { name: 'Poster Designs', count: worksByType.Posters },
-    { name: 'Edited Videos', count: worksByType.Videos },
-  ];
+  const growthSeries =
+    range === '6m'
+      ? [
+          { month: 'Jul', projects: 12, revenue: 4.8 },
+          { month: 'Aug', projects: 15, revenue: 6.2 },
+          { month: 'Sep', projects: 14, revenue: 5.9 },
+          { month: 'Oct', projects: 19, revenue: 8.4 },
+          { month: 'Nov', projects: 22, revenue: 10.6 },
+          { month: 'Dec', projects: 26, revenue: 12.5 },
+        ]
+      : [
+          { month: 'Jan', projects: 6, revenue: 2.1 },
+          { month: 'Mar', projects: 9, revenue: 3.4 },
+          { month: 'May', projects: 11, revenue: 4.2 },
+          { month: 'Jul', projects: 12, revenue: 4.8 },
+          { month: 'Sep', projects: 14, revenue: 5.9 },
+          { month: 'Nov', projects: 22, revenue: 10.6 },
+          { month: 'Dec', projects: 26, revenue: 12.5 },
+        ];
 
-  // Monthly inquiry velocity data
-  const inquiryVelocity = [
-    { month: 'Jun', leads: 8 },
-    { month: 'Jul', leads: 14 },
-    { month: 'Aug', leads: 22 },
-    { month: 'Sep', leads: 31 },
-    { month: 'Oct', leads: 45 },
-    { month: 'Nov', leads: 58 },
+  const totalWorks = worksByType.Websites + worksByType.Posters + worksByType.Videos || 1;
+  const breakdown = [
+    { label: 'Web & App Builds', count: worksByType.Websites, pct: Math.round((worksByType.Websites / totalWorks) * 100), color: 'bg-[#1853CF]' },
+    { label: 'Design & Branding', count: worksByType.Posters, pct: Math.round((worksByType.Posters / totalWorks) * 100), color: 'bg-[#3B76EA]' },
+    { label: 'Cinema & Video', count: worksByType.Videos, pct: Math.round((worksByType.Videos / totalWorks) * 100), color: 'bg-sky-400' },
   ];
 
   if (!mounted) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-brand-border dark:border-slate-800 h-80 flex items-center justify-center text-xs text-brand-muted">
+        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200/80 h-80 flex items-center justify-center text-xs text-slate-400">
           Loading analytics...
         </div>
-        <div className="lg:col-span-1 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-brand-border dark:border-slate-800 h-80 flex items-center justify-center text-xs text-brand-muted">
-          Loading distribution...
+        <div className="lg:col-span-1 bg-white p-6 rounded-3xl border border-slate-200/80 h-80 flex items-center justify-center text-xs text-slate-400">
+          Loading breakdown...
         </div>
       </div>
     );
@@ -63,89 +79,124 @@ export default function AdminDashboardCharts({ worksByType, totalInquiries, newI
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      
-      {/* Monthly Inquiries Velocity Chart */}
-      <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-brand-border dark:border-slate-800 shadow-soft space-y-4">
-        <div className="flex items-center justify-between">
+      {/* Left 2 Cols: Smooth Cobalt Area Analytics (Salesly Style) */}
+      <div className="lg:col-span-2 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200/80 shadow-[0_10px_30px_rgba(15,23,42,0.04)] flex flex-col justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <h3 className="text-sm font-bold text-brand-navy dark:text-white">
-              Lead Velocity & Monthly Inquiries
+            <h3 className="text-base font-semibold text-[#0B1420] tracking-tight">
+              Agency Growth &amp; Delivery Analytics
             </h3>
-            <p className="text-xs text-brand-muted dark:text-gray-400">
-              Inbound client consultation and quote submissions
+            <p className="text-xs text-slate-500 mt-0.5">
+              Monthly project velocity &amp; revenue trajectory (in ₹ Lakhs)
             </p>
           </div>
-          <span className="text-xs font-bold text-status-success bg-status-success/15 px-2.5 py-1 rounded-full">
-            +38% vs prev quarter
-          </span>
+          <div className="inline-flex items-center p-1 rounded-full bg-[#F4F8FF] border border-blue-100">
+            <button
+              type="button"
+              onClick={() => setRange('6m')}
+              className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                range === '6m' ? 'bg-white text-[#1853CF] shadow-xs' : 'text-slate-500'
+              }`}
+            >
+              6 Months
+            </button>
+            <button
+              type="button"
+              onClick={() => setRange('12m')}
+              className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+                range === '12m' ? 'bg-white text-[#1853CF] shadow-xs' : 'text-slate-500'
+              }`}
+            >
+              12 Months
+            </button>
+          </div>
         </div>
 
-        <div className="h-64 w-full pt-4">
+        <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={inquiryVelocity}>
-              <XAxis dataKey="month" stroke="#94A3B8" fontSize={11} tickLine={false} />
-              <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: '#0B1B3A', 
-                  borderRadius: '12px', 
-                  color: '#fff', 
-                  border: 'none', 
-                  fontSize: '12px' 
-                }} 
+            <AreaChart data={growthSeries} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id="cobaltArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#1853CF" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="#1853CF" stopOpacity={0.01} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E2E8F0" />
+              <XAxis dataKey="month" fontSize={11} tickLine={false} axisLine={false} stroke="#94A3B8" />
+              <YAxis fontSize={11} tickLine={false} axisLine={false} stroke="#94A3B8" />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '16px',
+                  boxShadow: '0 12px 30px rgba(15,23,42,0.08)',
+                  fontSize: '12px',
+                }}
               />
-              <Bar dataKey="leads" fill="#1853CF" radius={[6, 6, 0, 0]} />
-            </BarChart>
+              <Area
+                type="monotone"
+                dataKey="revenue"
+                name="Revenue (₹L)"
+                stroke="#1853CF"
+                strokeWidth={2.5}
+                fillOpacity={1}
+                fill="url(#cobaltArea)"
+              />
+            </AreaChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      {/* Portfolio Distribution Pie */}
-      <div className="lg:col-span-1 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-brand-border dark:border-slate-800 shadow-soft space-y-4 flex flex-col justify-between">
+      {/* Right 1 Col: Website & CRM Breakdown */}
+      <div className="lg:col-span-1 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200/80 shadow-[0_10px_30px_rgba(15,23,42,0.04)] flex flex-col justify-between space-y-6">
         <div>
-          <h3 className="text-sm font-bold text-brand-navy dark:text-white">
-            Portfolio by Category
+          <h3 className="text-base font-semibold text-[#0B1420] tracking-tight">
+            Studio Pipeline Mix
           </h3>
-          <p className="text-xs text-brand-muted dark:text-gray-400">
-            Active showcased deliverables
+          <p className="text-xs text-slate-500 mt-0.5">
+            Live portfolio &amp; CRM distribution
           </p>
         </div>
 
-        <div className="h-44 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={portfolioDistribution}
-                cx="50%"
-                cy="50%"
-                innerRadius={45}
-                outerRadius={65}
-                paddingAngle={4}
-                dataKey="count"
-              >
-                {portfolioDistribution.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                ))}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="space-y-1.5 pt-2 border-t border-brand-border dark:border-slate-800 text-xs">
-          {portfolioDistribution.map((item, idx) => (
-            <div key={idx} className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[idx] }} />
-                <span className="text-brand-muted dark:text-gray-300">{item.name}</span>
+        <div className="space-y-4">
+          {breakdown.map((item) => (
+            <div key={item.label} className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-slate-700">{item.label}</span>
+                <span className="font-semibold text-[#0B1420]">
+                  {item.count} <span className="text-slate-400 font-normal">({item.pct}%)</span>
+                </span>
               </div>
-              <span className="font-bold text-brand-navy dark:text-white">{item.count}</span>
+              <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  className={`h-full rounded-full ${item.color} transition-all duration-500`}
+                  style={{ width: `${Math.max(item.pct, 8)}%` }}
+                />
+              </div>
             </div>
           ))}
         </div>
-      </div>
 
+        <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-slate-100">
+          <div className="p-3 rounded-2xl bg-[#F4F8FF] text-center">
+            <div className="text-base font-bold text-[#1853CF]">{newInquiries}</div>
+            <div className="text-[10px] font-medium text-slate-500">New Leads</div>
+          </div>
+          <div className="p-3 rounded-2xl bg-[#F4F8FF] text-center">
+            <div className="text-base font-bold text-[#1853CF]">{dealsCount}</div>
+            <div className="text-[10px] font-medium text-slate-500">CRM Deals</div>
+          </div>
+          <div className="p-3 rounded-2xl bg-[#F4F8FF] text-center">
+            <div className="text-base font-bold text-[#1853CF]">{activePortals}</div>
+            <div className="text-[10px] font-medium text-slate-500">Portals</div>
+          </div>
+        </div>
+
+        <div className="text-[11px] text-slate-400 flex items-center justify-between">
+          <span>Total Inquiries Tracked</span>
+          <span className="font-semibold text-[#0B1420]">{totalInquiries}</span>
+        </div>
+      </div>
     </div>
   );
 }
-

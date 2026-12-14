@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
@@ -14,38 +14,44 @@ export default function HomeFaqAccordion({ faqs }: { faqs: FAQ[] }) {
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id || null);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {faqs.map((faq, idx) => {
         const isOpen = openId === faq.id;
         return (
           <div
             key={faq.id}
-            className={`border rounded-xl overflow-hidden transition-all duration-300 ${
+            className={`rounded-2xl border overflow-hidden transition-all duration-300 ${
               isOpen
-                ? 'border-[#1853CF] shadow-md shadow-blue-100'
-                : 'border-[#E0E2DA] hover:border-[#C7D7F8]'
+                ? 'bg-white border-[#1853CF]/40 shadow-[0_14px_34px_rgba(24,83,207,0.10)]'
+                : 'bg-slate-50/90 border-slate-200/80 hover:bg-slate-100/70 hover:border-slate-300/80'
             }`}
           >
             <button
               onClick={() => setOpenId(isOpen ? null : faq.id)}
-              className="w-full px-6 py-5 flex items-center justify-between text-left gap-4 bg-white hover:bg-[#FAFBFF] transition-colors"
+              className="w-full px-6 py-5 flex items-center justify-between text-left gap-4 bg-transparent transition-colors"
               aria-expanded={isOpen}
             >
               <div className="flex items-center gap-4">
-                <span className={`text-[12px] font-black flex-shrink-0 tabular-nums ${
-                  isOpen ? 'text-[#1853CF]' : 'text-[#C7D7F8]'
-                }`}>
+                <span
+                  className={`w-8 h-8 rounded-xl text-[11px] font-extrabold flex items-center justify-center flex-shrink-0 tabular-nums transition-all duration-300 ${
+                    isOpen
+                      ? 'bg-gradient-to-br from-[#1853CF] to-[#3B82F6] text-white shadow-sm shadow-[#1853CF]/25'
+                      : 'bg-white border border-slate-200/80 text-[#1853CF]/75'
+                  }`}
+                >
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="font-bold text-sm sm:text-base text-[#0B1420]">
+                <span className="font-bold text-sm sm:text-base text-[#0B1420] leading-snug">
                   {faq.question}
                 </span>
               </div>
-              <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                isOpen
-                  ? 'bg-[#1853CF] text-white'
-                  : 'bg-[#F4F5F0] text-[#6B7384]'
-              }`}>
+              <div
+                className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  isOpen
+                    ? 'bg-[#1853CF] text-white shadow-sm shadow-[#1853CF]/25'
+                    : 'bg-white border border-slate-200/80 text-slate-400'
+                }`}
+              >
                 {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
               </div>
             </button>
@@ -55,9 +61,9 @@ export default function HomeFaqAccordion({ faqs }: { faqs: FAQ[] }) {
                 isOpen ? 'max-h-96' : 'max-h-0'
               }`}
             >
-              <div className="px-6 pb-6 pt-0 bg-white border-t border-[#F0F1EC]">
-                <div className="pl-9 pt-4">
-                  <p className="text-sm text-[#6B7384] leading-relaxed">{faq.answer}</p>
+              <div className="px-6 pb-6 pt-0 bg-white">
+                <div className="pl-12">
+                  <p className="text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
                 </div>
               </div>
             </div>

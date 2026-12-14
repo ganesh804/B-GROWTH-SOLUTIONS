@@ -145,8 +145,8 @@ export default function DigitalInvoicePage() {
         <div className="bg-[#1F5FE6] text-white p-8 sm:p-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
-              <img src="/nav-logo.png" alt="B Growth Agency" className="h-10 w-auto object-contain mb-3" />
-              <p className="text-xs text-blue-100 font-medium">B Growth Agency · Growth, Web & Creative Studio</p>
+              <img src="/nav-logo.png" alt="B Growth Solutions" className="h-10 w-auto object-contain mb-3" />
+              <p className="text-xs text-blue-100 font-medium">B Growth Solutions · Growth, Web & Creative Studio</p>
               <p className="text-[11px] text-blue-200/80">Hyderabad, Telangana · contact@bgrowth.agency</p>
             </div>
 
@@ -280,14 +280,14 @@ export default function DigitalInvoicePage() {
             <div className="text-right flex-shrink-0">
               <div className="px-4 py-2 bg-white rounded-xl border border-blue-200 shadow-xs text-center">
                 <p className="text-[10px] uppercase font-bold text-slate-400">Verified Account</p>
-                <p className="text-xs font-bold text-emerald-600">B Growth Agency Private Ltd</p>
+                <p className="text-xs font-bold text-emerald-600">B Growth Solutions Private Ltd</p>
               </div>
             </div>
           </div>
 
           {/* Bottom signoff note */}
           <div className="mt-10 text-center text-[11px] text-slate-400 border-t border-slate-100 pt-6">
-            <p>Thank you for partnering with B Growth Agency. For inquiries regarding this invoice, contact accounts@bgrowth.agency or Adharsh Katari (+91 98765 43210).</p>
+            <p>Thank you for partnering with B Growth Solutions. For inquiries regarding this invoice, contact accounts@bgrowth.agency or Adharsh Katari (+91 98765 43210).</p>
           </div>
 
         </div>

@@ -1,495 +1,485 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import prisma from '@/lib/prisma';
-import { ArrowRight, ArrowDown, Check, Star, Zap, Globe, Layers, Video } from 'lucide-react';
-import HomeFeaturedWork from '@/components/home/HomeFeaturedWork';
+import { ArrowRight, ArrowUpRight, Star, Zap, Globe, Layers, Search, Compass, PenTool, Code2, Gauge, TrendingUp } from 'lucide-react';
 import HomeFaqAccordion from '@/components/home/HomeFaqAccordion';
+import HeroPointSphere from '@/components/home/HeroPointSphere';
+import SectionReveal from '@/components/home/SectionReveal';
 
 export const revalidate = 0;
 
 export const metadata = {
-  title: 'B Growth Agency — Premium Web, Design & Video Studio',
-  description: 'B Growth Agency builds high-performance Next.js websites, commercial poster designs, and cinematic video editing for brands that want to dominate their market.',
+  title: 'B Growth Solutions — Digital Solutions, Engineering & Creative Studio',
+  description:
+    'B Growth Solutions is a full-service digital solutions and technology company delivering Web & App Development, Branding, UI/UX, Video Production, SEO, AI Agents & n8n Automation.',
 };
 
 export default async function HomePage() {
-  let services: any[] = [];
   let testimonials: any[] = [];
   let faqs: any[] = [];
 
   try {
-    [services, testimonials, faqs] = await Promise.all([
-      prisma.service.findMany({ where: { status: 'published' }, orderBy: { order: 'asc' } }),
-      prisma.testimonial.findMany({ where: { isFeatured: true }, orderBy: { order: 'asc' }, take: 3 }),
+    [testimonials, faqs] = await Promise.all([
+      prisma.testimonial.findMany({ where: { isFeatured: true }, orderBy: { order: 'asc' }, take: 6 }),
       prisma.fAQ.findMany({ orderBy: { order: 'asc' }, take: 6 }),
     ]);
   } catch (err) {
     console.error('HomePage database query error:', err);
   }
 
+  const fallbackReviews = [
+    {
+      id: 'fallback-1',
+      clientName: 'Rajesh Varma',
+      role: 'Managing Partner',
+      company: 'Apex Wealth Partners',
+      content:
+        'B Growth Solutions delivered beyond our wildest expectations. Our new Next.js platform is blazing fast, and the credibility boost directly helped us sign institutional accounts.',
+    },
+    {
+      id: 'fallback-2',
+      clientName: 'Priya Sundaram',
+      role: 'Founder',
+      company: 'FitVerse Technologies',
+      content:
+        'Their video editing team is unmatched in retention engineering. The Reels they produced for our fitness app went viral repeatedly, bringing tens of thousands of organic downloads.',
+    },
+    {
+      id: 'fallback-3',
+      clientName: 'Alexander Hayes',
+      role: 'Creative Director',
+      company: 'Solaria Festival Collective',
+      content:
+        'The campaign visuals and brand system created by B Growth Solutions turned heads everywhere. The typography, color treatment, and execution helped us sell out in 48 hours.',
+    },
+    {
+      id: 'fallback-4',
+      clientName: 'Meera Krishnan',
+      role: 'Head of Growth',
+      company: 'Zenith AI Labs',
+      content:
+        'Their n8n workflow automation and AI agent pipeline cut our manual lead qualification time by 80%. Every sprint shipped on schedule with crystal-clear communication.',
+    },
+    {
+      id: 'fallback-5',
+      clientName: 'Daniel Brooks',
+      role: 'VP of Product',
+      company: 'Vanguard Cloud',
+      content:
+        'From Figma prototypes to a Lighthouse 99 production web app, the engineering discipline at B Growth Solutions feels like having a world-class internal product team.',
+    },
+    {
+      id: 'fallback-6',
+      clientName: 'Ananya Rao',
+      role: 'Co-Founder',
+      company: 'Pulse Organics',
+      content:
+        'Our D2C conversion rate jumped 42% within weeks of launching the redesigned storefront and UGC ad creatives. Truly full-stack execution under one roof.',
+    },
+  ];
+
+  const displayedTestimonials = [
+    ...testimonials.map((t) => ({
+      ...t,
+      content: String(t.content || '').replace(/B Growth Agency/gi, 'B Growth Solutions'),
+    })),
+    ...fallbackReviews.slice(0, Math.max(0, 6 - testimonials.length)),
+  ].slice(0, 6);
+
   const stats = [
     { num: '150+', label: 'Projects Delivered' },
     { num: '98%', label: 'Client Satisfaction' },
-    { num: '12+', label: 'Industries Served' },
-    { num: '4yr', label: 'Studio Experience' },
+    { num: '24/7', label: 'Support Available' },
   ];
 
   const whyUs = [
-    { icon: Zap, title: 'Speed to Market', desc: 'Most projects delivered in 2–4 weeks, not months. Agile sprints with daily updates.' },
-    { icon: Globe, title: 'Global Standards', desc: 'Next.js, Lighthouse 95+, WCAG AA — built to international engineering benchmarks.' },
-    { icon: Layers, title: 'Full-Stack Creative', desc: 'Design, code, and motion all under one roof. No handoff chaos, pure execution.' },
-    { icon: Star, title: 'Fixed-Price Clarity', desc: 'No hidden retainer fees. Clear milestones, deliverables agreed before work begins.' },
+    {
+      icon: Zap,
+      title: 'Speed to Market',
+      desc: 'Most projects delivered in 2–4 weeks, not months. Agile sprints with daily updates.',
+      gradient: 'from-[#1853CF] via-[#6095F8] to-white',
+    },
+    {
+      icon: Globe,
+      title: 'Global Standards',
+      desc: 'Next.js, Lighthouse 95+, WCAG AA — built to international engineering benchmarks.',
+      gradient: 'from-[#1D4ED8] via-[#6DA5FA] to-white',
+    },
+    {
+      icon: Layers,
+      title: 'Full-Stack Creative',
+      desc: 'Web, apps, branding, video, AI agents, and n8n automation all under one roof.',
+      gradient: 'from-[#2563EB] via-[#78AEFB] to-white',
+    },
+    {
+      icon: Star,
+      title: 'Fixed-Price Clarity',
+      desc: 'No hidden retainer fees. Clear milestones, deliverables agreed before work begins.',
+      gradient: 'from-[#1E40AF] via-[#5988EF] to-white',
+    },
   ];
 
-  const process = [
-    { n: '01', title: 'Diagnose (The Hospital Audit)', desc: 'Deep anatomical business audit. We pinpoint exactly where your conversion funnel or brand leaks before prescribing any solution.' },
-    { n: '02', title: 'Prescribe (Growth Architecture)', desc: 'Custom Next.js technical blueprint, cinema ad script, or design system — engineered for compounding ROI with zero fluff.' },
-    { n: '03', title: 'Prototype (Figma UI & Motion)', desc: 'Pixel-perfect UI design systems, commercial poster visuals, and camera storyboards approved before code or film rolls.' },
-    { n: '04', title: 'Engineer & Shoot (Next.js & 4K Film)', desc: 'Next.js 14 App Router, TypeScript, RED/ARRI 4K camera production, and DaVinci Resolve color grading in our studio.' },
-    { n: '05', title: 'Validate (Lighthouse 98+ & CRO)', desc: 'Sub-second speed optimization, JSON-LD Schema, WCAG accessibility, and behavioral conversion rate testing.' },
-    { n: '06', title: 'Scale & Operate (Live Client Portal)', desc: 'Transparent client portal tracking, daily sprint updates, and compounding growth systems that build an unfair market moat.' },
+  const steps = [
+    {
+      n: '01',
+      icon: Search,
+      title: 'Diagnose',
+      subtitle: 'Growth Audit & Leaks',
+      gradient: 'from-[#4E8BFF] via-[#C3DBFF] to-white',
+      iconColor: 'text-[#1853CF]',
+    },
+    {
+      n: '02',
+      icon: Compass,
+      title: 'Prescribe',
+      subtitle: 'AI & Tech Blueprint',
+      gradient: 'from-[#5B94FF] via-[#CBE0FF] to-white',
+      iconColor: 'text-[#1853CF]',
+    },
+    {
+      n: '03',
+      icon: PenTool,
+      title: 'Prototype',
+      subtitle: 'Figma UI & Motion',
+      gradient: 'from-[#4583FD] via-[#BBD6FF] to-white',
+      iconColor: 'text-[#1853CF]',
+    },
+    {
+      n: '04',
+      icon: Code2,
+      title: 'Engineer',
+      subtitle: 'Full-Stack & 4K Shoot',
+      gradient: 'from-[#4E8BFF] via-[#C3DBFF] to-white',
+      iconColor: 'text-[#1853CF]',
+    },
+    {
+      n: '05',
+      icon: Gauge,
+      title: 'Validate',
+      subtitle: 'Lighthouse 98+ & CRO',
+      gradient: 'from-[#5B94FF] via-[#CBE0FF] to-white',
+      iconColor: 'text-[#1853CF]',
+    },
+    {
+      n: '06',
+      icon: TrendingUp,
+      title: 'Scale',
+      subtitle: 'Live Client Portal',
+      gradient: 'from-[#4583FD] via-[#BBD6FF] to-white',
+      iconColor: 'text-[#1853CF]',
+    },
+  ];
+
+  const marqueeBrands = [
+    { name: 'APEX WEALTH', sector: 'FINANCE & WEALTH', iconPath: 'M3 17l6-6 4 4 8-8M17 7h4v4' },
+    { name: 'ZENITH AI', sector: 'ENTERPRISE TECH', iconPath: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
+    { name: 'SOLARIA FESTIVAL', sector: 'GLOBAL EVENTS', iconPath: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M12 7a5 5 0 100 10 5 5 0 000-10z' },
+    { name: 'PULSE ORGANICS', sector: 'D2C COMMERCE', iconPath: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+    { name: 'LUMINA STUDIOS', sector: 'CINEMA & VFX', iconPath: 'M15 10l4.55-2.27A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.89L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z' },
+    { name: 'FITVERSE', sector: 'HEALTH & ATHLETICS', iconPath: 'M14.4 14.4L9.6 9.6M18.65 7.35a2 2 0 112.83 2.83L9.83 21.83a2 2 0 11-2.83-2.83l11.65-11.65zM5.35 16.65a2 2 0 11-2.83-2.83L14.17 2.17a2 2 0 112.83 2.83L5.35 16.65z' },
+    { name: 'HYPERDRIVE', sector: 'AUTO & PERFORMANCE', iconPath: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
+    { name: 'URBAN KICKZ', sector: 'STREETWEAR RETAIL', iconPath: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7' },
+    { name: 'VANGUARD CLOUD', sector: 'INFRASTRUCTURE', iconPath: 'M17.5 19H9a7 7 0 116.71-9h1.79a4.5 4.5 0 110 9z' },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white text-[#0B1420]">
 
       {/* ================================================================
-          HERO — Full-bleed Royal Blue, covering all the way to the top edge
+          1. HERO — Full-Screen Logo-Blue (#1853CF) to White + Corner Bar
           ================================================================ */}
-      <section className="hero-blue pt-8 sm:pt-12 pb-16 sm:pb-20">
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-16">
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] to-white pt-24 sm:pt-28 pb-6 sm:pb-8">
+        {/* Soft Atmospheric Glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(147,197,253,0.22),transparent_70%)]"
+        />
 
-          {/* Top micro-label */}
-          <div className="pt-2 pb-6">
-            <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-200/80">
-              B GROWTH AGENCY · DESIGN & ENGINEERING STUDIO · HYDERABAD
-            </span>
-          </div>
+        {/* Ambient Sky Stars & Sparkles */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
+          {[
+            { top: '12%', left: '8%', size: 'w-1.5 h-1.5', op: 'bg-white/80' },
+            { top: '18%', left: '19%', size: 'w-1 h-1', op: 'bg-blue-100/70' },
+            { top: '9%', left: '34%', size: 'w-1 h-1', op: 'bg-white/65' },
+            { top: '11%', left: '68%', size: 'w-1 h-1', op: 'bg-white/70' },
+            { top: '17%', left: '82%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/80' },
+            { top: '13%', left: '92%', size: 'w-1 h-1', op: 'bg-white/65' },
+            { top: '31%', left: '6%', size: 'w-1 h-1', op: 'bg-white/60' },
+            { top: '42%', left: '14%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/70' },
+            { top: '54%', left: '9%', size: 'w-1 h-1', op: 'bg-white/55' },
+            { top: '29%', left: '90%', size: 'w-1.5 h-1.5', op: 'bg-white/75' },
+            { top: '44%', left: '86%', size: 'w-1 h-1', op: 'bg-blue-100/65' },
+            { top: '57%', left: '93%', size: 'w-1 h-1', op: 'bg-white/50' },
+            { top: '22%', left: '47%', size: 'w-1 h-1', op: 'bg-white/55' },
+            { top: '26%', left: '76%', size: 'w-1 h-1', op: 'bg-blue-100/60' },
+          ].map((dot, idx) => (
+            <span
+              key={idx}
+              style={{ top: dot.top, left: dot.left }}
+              className={`absolute rounded-full ${dot.size} ${dot.op} shadow-[0_0_10px_rgba(255,255,255,0.85)]`}
+            />
+          ))}
 
-          {/* Hero Content */}
-          <div className="max-w-3xl py-6 sm:py-8">
-
-            {/* Left Column — Brand Statement & Actions */}
-            <div className="space-y-6 sm:space-y-7 flex flex-col justify-start">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.8rem] xl:text-[4.4rem] font-black leading-[1.03] tracking-tight uppercase text-white">
-                WE BUILD<br />
-                <span className="text-blue-200">BRANDS</span><br />
-                THAT GROW.
-              </h1>
-
-              <p className="text-blue-100 text-base sm:text-lg lg:text-xl leading-relaxed font-normal max-w-lg">
-                High-performance Next.js websites, scroll-stopping commercial posters,
-                and retention-edited video post-production — engineered to convert audiences into revenue.
-              </p>
-
-              <div className="flex flex-wrap gap-4 items-center pt-1">
-                <Link href="/quote" className="btn-primary shadow-xl shadow-black/25">
-                  Get Free Proposal
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-
-              {/* Trust signals */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-blue-200 text-xs font-bold tracking-wider uppercase">
-                <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> Fixed-Price Packages</span>
-                <span className="text-blue-300/40">|</span>
-                <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> 2–4 Week Delivery</span>
-                <span className="text-blue-300/40">|</span>
-                <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> 100% Satisfaction</span>
-              </div>
-            </div>
-
-          </div>
-
+          {/* 4-Point Sparkle Stars */}
+          {[
+            { top: '15%', left: '13%', size: 'w-3.5 h-3.5', delay: '0s' },
+            { top: '20%', left: '87%', size: 'w-4 h-4', delay: '1.2s' },
+            { top: '37%', left: '18%', size: 'w-3 h-3', delay: '0.6s' },
+            { top: '35%', left: '81%', size: 'w-3.5 h-3.5', delay: '1.8s' },
+            { top: '10%', left: '53%', size: 'w-2.5 h-2.5', delay: '0.9s' },
+          ].map((star, idx) => (
+            <svg
+              key={`star-${idx}`}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              style={{ top: star.top, left: star.left, animationDelay: star.delay }}
+              className={`absolute ${star.size} text-white/80 drop-shadow-[0_0_8px_rgba(255,255,255,0.9)] animate-pulse`}
+            >
+              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+            </svg>
+          ))}
         </div>
-      </section>
 
-      {/* ================================================================
-          STATS STRIP — Floating Rounded Card Bridging Hero & Page
-          ================================================================ */}
-      <section id="stats" className="relative z-20 -mt-8 sm:-mt-12 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="bg-white rounded-3xl p-7 sm:p-10 shadow-[0_20px_60px_-15px_rgba(24,83,207,0.18)] border border-slate-200/80">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-            {stats.map((s) => (
-              <div key={s.num} className="text-center space-y-1.5 pt-4 md:pt-0">
-                <div className="text-4xl sm:text-5xl font-black text-[#1853CF] tracking-tight">{s.num}</div>
-                <div className="text-[11px] font-bold tracking-widest uppercase text-slate-500">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          02 — THE PROVEN METHODOLOGY (Placed directly second after Hero)
-          Incorporating the Hospital Diagnostic Model from Founder Deck
-          ================================================================ */}
-      <section id="methodology" className="bg-white py-20 sm:py-24 border-b border-blue-100">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="mb-14">
-            <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">
-              THE PROVEN METHODOLOGY
-            </div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <h2 className="text-3xl sm:text-5xl font-black uppercase text-[#0B1420] max-w-2xl tracking-tight leading-[1]">
-                FROM DIAGNOSIS<br />TO PRODUCTION.
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {process.map((step, i) => (
-              <div
-                key={i}
-                className="bg-[#F8FAFF] border border-blue-100 rounded-3xl p-7 hover:border-[#1853CF] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* High-Contrast Standout Number Badge */}
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="w-12 h-12 rounded-2xl bg-[#1853CF] text-white flex items-center justify-center font-black text-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform">
-                      {step.n}
-                    </span>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#1853CF] bg-blue-100/70 px-2.5 py-1 rounded-md">
-                      Phase {step.n}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-black uppercase text-[#0B1420] group-hover:text-[#1853CF] transition-colors mb-2 leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {step.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-5 border-t border-blue-100/70 flex items-center justify-between text-[11px] text-slate-400 font-bold uppercase tracking-wider">
-                  <span>Guaranteed SLA</span>
-                  <span className="text-[#1853CF] font-black inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Verified Milestone</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          CLIENT LOGOS MARQUEE — Infinite Smooth Scroll with Real Brand Logos & Larger Cards
-          ================================================================ */}
-      <section className="bg-[#F8FAFF] pt-20 pb-16 border-b border-blue-100/80 overflow-hidden relative">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-8 text-center">
-          <span className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] bg-blue-100/70 border border-blue-200/60 px-5 py-2 rounded-full inline-flex items-center gap-2 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#1853CF] animate-pulse" />
-            TRUSTED BY HIGH-GROWTH BRANDS & CREATORS
+        {/* Giant Background Brand Watermark (masked softly at sphere center, shifted up) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-2 z-0 -translate-y-24 sm:-translate-y-32"
+          style={{
+            maskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
+            WebkitMaskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
+          }}
+        >
+          <span className="text-[clamp(3.1rem,9.4vw,9.6rem)] font-bold uppercase tracking-[-0.03em] text-white/[0.12] whitespace-nowrap leading-none">
+            B GROWTH SOLUTIONS
           </span>
         </div>
 
-        {/* Gradient edge masks for graceful fade */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-[#F8FAFF] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-[#F8FAFF] to-transparent z-10 pointer-events-none" />
+        {/* Interactive 3D Particle Point Sphere */}
+        <HeroPointSphere />
 
-        {/* Continuous Smooth Infinite Marquee */}
-        <div className="flex animate-marquee gap-6 sm:gap-8 items-stretch">
-          {[
-            {
-              name: 'APEX WEALTH',
-              tag: 'FINTECH LEADER',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="12 2 2 22 22 22" />
-                  <line x1="12" y1="9" x2="12" y2="15" />
-                </svg>
-              ),
-            },
-            {
-              name: 'ZENITH AI',
-              tag: 'ENTERPRISE TECH',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-              ),
-            },
-            {
-              name: 'SOLARIA FESTIVAL',
-              tag: 'GLOBAL MEDIA',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                </svg>
-              ),
-            },
-            {
-              name: 'PULSE ORGANICS',
-              tag: 'D2C COMMERCE',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                </svg>
-              ),
-            },
-            {
-              name: 'LUMINA STUDIOS',
-              tag: 'CINEMA & VFX',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <path d="m9 8 6 4-6 4Z" />
-                </svg>
-              ),
-            },
-            {
-              name: 'FITVERSE',
-              tag: 'HEALTH & ATHLETICS',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m13 2-2 2.5V8l3 3 5-5-2.5-2H13Z" />
-                  <path d="m11 22 2-2.5V16l-3-3-5 5 2.5 2H11Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              ),
-            },
-            {
-              name: 'HYPERDRIVE',
-              tag: 'AUTO & PERFORMANCE',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-              ),
-            },
-            {
-              name: 'URBAN KICKZ',
-              tag: 'STREETWEAR RETAIL',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-                  <line x1="4" y1="22" x2="4" y2="15" />
-                </svg>
-              ),
-            },
-            {
-              name: 'VANGUARD CLOUD',
-              tag: 'INFRASTRUCTURE',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-                </svg>
-              ),
-            },
-            // Duplicate array for seamless infinite looping
-            {
-              name: 'APEX WEALTH',
-              tag: 'FINTECH LEADER',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="12 2 2 22 22 22" />
-                  <line x1="12" y1="9" x2="12" y2="15" />
-                </svg>
-              ),
-            },
-            {
-              name: 'ZENITH AI',
-              tag: 'ENTERPRISE TECH',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-              ),
-            },
-            {
-              name: 'SOLARIA FESTIVAL',
-              tag: 'GLOBAL MEDIA',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5" />
-                  <line x1="12" y1="1" x2="12" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="23" />
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                </svg>
-              ),
-            },
-            {
-              name: 'PULSE ORGANICS',
-              tag: 'D2C COMMERCE',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                </svg>
-              ),
-            },
-            {
-              name: 'LUMINA STUDIOS',
-              tag: 'CINEMA & VFX',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <path d="m9 8 6 4-6 4Z" />
-                </svg>
-              ),
-            },
-            {
-              name: 'FITVERSE',
-              tag: 'HEALTH & ATHLETICS',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m13 2-2 2.5V8l3 3 5-5-2.5-2H13Z" />
-                  <path d="m11 22 2-2.5V16l-3-3-5 5 2.5 2H11Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              ),
-            },
-            {
-              name: 'HYPERDRIVE',
-              tag: 'AUTO & PERFORMANCE',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-              ),
-            },
-            {
-              name: 'URBAN KICKZ',
-              tag: 'STREETWEAR RETAIL',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-                  <line x1="4" y1="22" x2="4" y2="15" />
-                </svg>
-              ),
-            },
-            {
-              name: 'VANGUARD CLOUD',
-              tag: 'INFRASTRUCTURE',
-              svg: (
-                <svg className="w-6 h-6 text-[#1853CF] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-                </svg>
-              ),
-            },
-          ].map((b, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0 w-48 sm:w-52 h-48 sm:h-52 p-5 rounded-3xl bg-white border-2 border-slate-200/80 hover:border-[#1853CF] shadow-xs hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center justify-between text-center group cursor-pointer"
-            >
-              {/* Top accent bar */}
-              <div className="w-full h-1 rounded-full bg-slate-100 group-hover:bg-[#1853CF] transition-colors duration-300" />
-              {/* Icon */}
-              <div className="w-14 h-14 rounded-2xl bg-blue-50/80 border border-blue-100 flex items-center justify-center flex-shrink-0 group-hover:bg-[#1853CF] transition-colors duration-200 shadow-sm mt-1">
-                {b.svg}
-              </div>
-              {/* Text block */}
-              <div className="flex flex-col items-center gap-1 w-full">
-                <div className="text-sm font-black text-[#0B1420] group-hover:text-[#1853CF] tracking-tight transition-colors leading-tight line-clamp-2">
-                  {b.name}
-                </div>
-                <div className="text-[10px] font-bold text-slate-400 tracking-widest uppercase line-clamp-1">
-                  {b.tag}
-                </div>
-              </div>
-              {/* Bottom dot indicator */}
-              <div className="w-2 h-2 rounded-full bg-blue-100 group-hover:bg-[#1853CF] transition-colors duration-300" />
+        <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
+
+          {/* Centered Hero Copy */}
+          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-2 sm:translate-y-4">
+            <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
+              We Build{' '}
+              <span className="relative inline-block italic font-semibold text-blue-100">
+                Brands
+                <span className="block sm:absolute sm:left-0 sm:top-full sm:mt-1 not-italic font-semibold whitespace-nowrap text-white">
+                  That <span className="font-normal text-blue-100">Grow.</span>
+                </span>
+              </span>
+            </h1>
+          </div>
+
+          {/* Bottom Bar: Description + Start Your Project (Left Corner) + Compact Stats (Right Corner) */}
+          <div id="stats" className="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="max-w-lg space-y-4">
+              <p className="text-xs sm:text-[13px] text-[#0B1420] font-medium leading-relaxed">
+                An AI-powered technology company that transforms complex
+                <br className="hidden sm:inline" /> business challenges into intelligent practical solutions.
+              </p>
+              <Link
+                href="/quote"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-xs sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(24,83,207,0.35)] hover:-translate-y-0.5"
+              >
+                <span>Start Your Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
-          ))}
+
+            <div className="flex flex-wrap items-center justify-end gap-6 sm:gap-8 sm:ml-auto">
+              {stats.map((s, idx) => (
+                <div key={idx} className="flex items-center gap-2.5">
+                  <span className="text-[22px] sm:text-[26px] font-extrabold text-[#0B1420] tracking-tight font-heading">
+                    {s.num}
+                  </span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0B1420]/75 leading-tight max-w-[84px]">
+                    {s.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </section>
 
       {/* ================================================================
-          SERVICES — Pure White & Royal Blue World-Class Studio Showcase
+          6-PHASE WORKFLOW — Pastel-Fade Category Strip (Image 2 Concept)
           ================================================================ */}
-      <section id="services" className="py-24 bg-[#F8FAFF]">
+      <section className="bg-white py-16 sm:py-24 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-
-          {/* Section Header */}
-          <div className="mb-16">
-            <div className="section-label">Our Capabilities</div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase text-[#0B1420] max-w-2xl leading-[1]">
-                SERVICES BUILT<br />TO DOMINATE.
+          <SectionReveal>
+            <div className="mb-10">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1420] tracking-tight">
+                From Diagnosis <span className="text-slate-400">to Production</span>
               </h2>
-              <Link href="/services" className="btn-blue flex-shrink-0">
-                All Service Tiers
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
-          </div>
+          </SectionReveal>
 
-          {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => {
-              const pricing = service.pricingTiers ? JSON.parse(service.pricingTiers) : [];
-              const starterPrice = pricing[0]?.price || service.startingPrice;
-              const features = service.features ? JSON.parse(service.features) : [];
-
-              return (
-                <div key={service.id} className="bg-white border border-blue-100 rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(31,95,230,0.06)] hover:border-[#1853CF] hover:shadow-[0_20px_45px_rgba(31,95,230,0.12)] transition-all duration-300 group flex flex-col">
-
-                  {/* Image */}
-                  <div className="relative h-56 overflow-hidden bg-blue-50">
-                    <img
-                      src={service.coverImage}
-                      alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-
-                    {/* Category badge */}
-                    <div className="absolute top-4 left-4 bg-[#1853CF] text-white text-[10px] font-bold px-3 py-1.5 rounded-lg uppercase tracking-wider shadow-sm">
-                      {service.category}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {steps.map((step, i) => (
+              <SectionReveal key={step.n} delay={i * 0.04}>
+                <div
+                  className={`h-full rounded-2xl bg-gradient-to-b ${step.gradient} border border-blue-200/70 shadow-[0_12px_30px_rgba(24,83,207,0.09)] px-4 pt-8 pb-7 text-center flex flex-col items-center justify-between hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(24,83,207,0.16)] transition-all duration-300 group`}
+                >
+                  <div className="relative mb-6">
+                    <div className="w-16 h-16 rounded-2xl bg-white/90 shadow-[0_8px_20px_rgba(11,20,32,0.06)] flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <step.icon className={`w-7 h-7 ${step.iconColor}`} strokeWidth={1.8} />
                     </div>
-
-                    {/* Price badge */}
-                    <div className="absolute bottom-4 right-4 bg-white text-[#1853CF] text-[11px] font-black px-3.5 py-1.5 rounded-lg shadow-lg">
-                      FROM ₹{starterPrice.toLocaleString()}
-                    </div>
+                    <span className="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full bg-white text-[9px] font-extrabold text-slate-500 shadow-xs">
+                      {step.n}
+                    </span>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-7 flex flex-col flex-1">
-                    <h3 className="text-xl font-black text-[#0B1420] mb-2.5 group-hover:text-[#1853CF] transition-colors leading-tight">
-                      <Link href={`/services/${service.slug}`}>{service.title}</Link>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#0B1420] tracking-tight mb-1">
+                      {step.title}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
-                      {service.shortDescription}
+                    <p className="text-[11px] font-medium text-slate-500">
+                      {step.subtitle}
                     </p>
-
-                    {/* Features */}
-                    <div className="space-y-2.5 mb-6 border-t border-blue-50 pt-4">
-                      {features.slice(0, 3).map((f: string, i: number) => (
-                        <div key={i} className="flex items-center gap-2.5 text-xs text-slate-700 font-medium">
-                          <Check className="w-3.5 h-3.5 text-[#1853CF] flex-shrink-0" />
-                          <span>{f}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* CTA row */}
-                    <div className="flex gap-3 mt-auto">
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="flex-1 text-center py-2.5 border border-[#1853CF] text-[#1853CF] text-xs font-bold uppercase tracking-wide rounded-xl hover:bg-[#1853CF] hover:text-white transition-all"
-                      >
-                        View Details
-                      </Link>
-                      <Link
-                        href={`/quote?service=${encodeURIComponent(service.title)}`}
-                        className="flex-1 text-center py-2.5 bg-[#1853CF] text-white text-xs font-bold uppercase tracking-wide rounded-xl hover:bg-[#1749C0] transition-colors shadow-sm"
-                      >
-                        Get Quote
-                      </Link>
-                    </div>
                   </div>
                 </div>
+              </SectionReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          CLIENT LOGOS MARQUEE — Clean Editorial Wordmark Strip
+          ================================================================ */}
+      <section className="py-12 sm:py-16 bg-white border-b border-slate-100 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-8 text-center">
+          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-600">
+            Trusted by ambitious startups &amp; commercial brands
+          </p>
+        </div>
+
+        <div className="relative flex overflow-hidden group">
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-l from-white to-transparent z-10" />
+
+          <div className="flex items-center gap-12 sm:gap-16 animate-marquee whitespace-nowrap py-2 group-hover:[animation-play-state:paused]">
+            {[...marqueeBrands, ...marqueeBrands].map((brand, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-2.5 text-[#0B1420] hover:text-[#1853CF] transition-colors duration-300 group/logo flex-shrink-0 select-none"
+              >
+                <svg
+                  className="w-5 h-5 text-[#0B1420]/80 group-hover/logo:text-[#1853CF] transition-colors duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d={brand.iconPath} />
+                </svg>
+                <span className="text-base sm:text-lg font-bold tracking-[-0.02em]">
+                  {brand.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          WHY CHOOSE US — Editorial 4-Pillar Grid
+          ================================================================ */}
+      <section className="bg-white py-20 sm:py-28 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <SectionReveal>
+            <div className="mb-14 text-center max-w-3xl mx-auto">
+              <h2 className="text-4xl sm:text-5xl font-extrabold uppercase text-[#0B1420] leading-[1.04]">
+                THE STANDARD<br />
+                <span className="text-slate-400">WE HOLD OURSELVES TO.</span>
+              </h2>
+            </div>
+          </SectionReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {whyUs.map((w, i) => (
+              <SectionReveal key={i} delay={i * 0.06}>
+                <div
+                  className={`group relative h-full min-h-[370px] rounded-3xl bg-gradient-to-b ${w.gradient} p-7 flex flex-col justify-between overflow-hidden border border-blue-100/70 shadow-[0_10px_32px_rgba(24,83,207,0.08)] hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(24,83,207,0.16)] transition-all duration-300`}
+                >
+                  {/* Top Headline */}
+                  <div>
+                    <h3 className="text-xl sm:text-[22px] font-extrabold text-white leading-tight tracking-tight">
+                      {w.title}
+                    </h3>
+                  </div>
+
+                  {/* Center Sculptural Icon Cutout */}
+                  <div className="relative my-6 flex items-center justify-center">
+                    <div className="w-28 h-28 rounded-[2.25rem] bg-white/30 backdrop-blur-sm rotate-12 flex items-center justify-center shadow-inner transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105">
+                      <div className="w-20 h-20 rounded-2xl bg-white shadow-[0_12px_28px_rgba(24,83,207,0.18)] -rotate-12 flex items-center justify-center transition-transform duration-500 group-hover:-rotate-6">
+                        <w.icon className="w-9 h-9 text-[#1853CF]" strokeWidth={1.8} />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Description */}
+                  <div className="pt-2">
+                    <p className="text-xs sm:text-[13px] text-[#0B1420]/80 font-medium leading-relaxed">
+                      {w.desc}
+                    </p>
+                  </div>
+                </div>
+              </SectionReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          TESTIMONIALS — 6-Card Client Reviews Grid
+          ================================================================ */}
+      <section className="bg-[#F8FAFF] py-20 sm:py-28 border-b border-blue-100/70">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <SectionReveal>
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <h2 className="text-3xl sm:text-5xl font-extrabold uppercase text-[#0B1420] leading-[1.06] tracking-tight">
+                TRUSTED BY <span className="text-slate-400">GROWING BRANDS.</span>
+              </h2>
+            </div>
+          </SectionReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayedTestimonials.map((t, i) => {
+              const avatarSrc = `/images/clients/client-${(i % 6) + 1}.jpg`;
+
+              return (
+                <SectionReveal key={t.id} delay={i * 0.05}>
+                  <div className="h-full bg-white border border-slate-200/80 rounded-2xl p-7 shadow-[0_8px_28px_rgba(15,23,42,0.04)] hover:border-[#1853CF]/35 hover:shadow-[0_14px_34px_rgba(24,83,207,0.09)] transition-all duration-300 flex flex-col items-center justify-between text-center">
+                    <div className="flex flex-col items-center">
+                      <img
+                        src={avatarSrc}
+                        alt={t.clientName || 'Client portrait'}
+                        className="w-14 h-14 rounded-full object-cover object-top ring-2 ring-blue-100 mb-3.5 shadow-sm"
+                      />
+                      <div className="font-bold text-[15px] text-[#0B1420] leading-tight">
+                        {t.clientName}
+                      </div>
+                      <div className="text-xs text-[#1853CF]/80 font-medium mt-0.5 mb-4">
+                        {[t.role, t.company].filter(Boolean).join(' · ')}
+                      </div>
+                      <p className="text-[13px] sm:text-sm text-slate-600 leading-relaxed mb-6">
+                        {t.content}
+                      </p>
+                    </div>
+
+                    <div
+                      aria-hidden="true"
+                      className="w-9 h-9 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xl font-serif leading-none pt-1"
+                    >
+                      &ldquo;
+                    </div>
+                  </div>
+                </SectionReveal>
               );
             })}
           </div>
@@ -497,136 +487,27 @@ export default async function HomePage() {
       </section>
 
       {/* ================================================================
-          WHY CHOOSE US — Soft Ice-Blue with Pure White Luxury Cards
+          FAQ ACCORDION
           ================================================================ */}
-      <section className="bg-white py-24 border-t border-blue-100">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <div className="section-label text-center mx-auto">Why B Growth</div>
-            <h2 className="text-4xl sm:text-5xl font-black uppercase text-[#0B1420]">
-              THE STANDARD<br />WE HOLD OURSELVES TO.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyUs.map((w, i) => (
-              <div key={i} className="p-8 bg-white border border-blue-100 rounded-2xl hover:border-[#1853CF] hover:shadow-xl transition-all duration-300 group">
-                <div className="w-12 h-12 rounded-xl bg-[#1853CF] flex items-center justify-center mb-6 shadow-md shadow-blue-500/20 group-hover:scale-110 transition-transform">
-                  <w.icon className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-base font-black text-[#0B1420] mb-2 uppercase">{w.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{w.desc}</p>
+      {faqs.length > 0 && (
+        <section className="bg-white py-20 sm:py-28 border-b border-slate-100">
+          <div className="max-w-4xl mx-auto px-6 sm:px-10">
+            <SectionReveal>
+              <div className="mb-12 text-center">
+                <h2 className="text-3xl sm:text-5xl font-extrabold uppercase text-[#0B1420] leading-[1.06] tracking-tight">
+                  ANSWERS TO <span className="text-slate-400">EVERYTHING.</span>
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">
+                  Clear details on our delivery sprints, creative workflows, ownership, and transparent pricing.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </SectionReveal>
 
-
-      {/* ================================================================
-          TESTIMONIALS — Soft Ice Blue Background with Elevated Crisp White Cards
-          ================================================================ */}
-      {testimonials.length > 0 && (
-        <section className="bg-[#F8FAFF] py-20 sm:py-24 border-y border-blue-100/70">
-          <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-            <div className="mb-14 text-center">
-              <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">CLIENT FEEDBACK</div>
-              <h2 className="text-3xl sm:text-5xl font-black uppercase text-[#0B1420] tracking-tight">
-                WHAT OUR CLIENTS SAY.
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {testimonials.map((t, i) => (
-                <div key={t.id} className="bg-white text-[#0B1420] border border-blue-100/90 rounded-2xl p-8 shadow-xs hover:shadow-xl hover:border-[#1853CF] transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <div className="flex gap-1 mb-5">
-                      {[...Array(5)].map((_, si) => (
-                        <Star key={si} className="w-4 h-4 text-amber-400" fill="#f59e0b" />
-                      ))}
-                    </div>
-                    <p className="text-slate-700 text-sm leading-relaxed font-medium">
-                      &ldquo;{t.content}&rdquo;
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3.5">
-                    <div className="relative w-11 h-11 rounded-full overflow-hidden bg-blue-100 flex-shrink-0 border-2 border-[#1853CF]">
-                      <img
-                        src={t.avatar || `https://images.unsplash.com/photo-150700321116${i}-0a1dd7228f2d?w=200`}
-                        alt={t.clientName}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div>
-                      <div className="text-xs font-black text-[#0B1420] uppercase">{t.clientName}</div>
-                      <div className="text-[10px] text-[#1853CF] font-bold uppercase tracking-wider">{t.clientRole}, {t.company}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <HomeFaqAccordion faqs={faqs} />
           </div>
         </section>
       )}
 
-      {/* ================================================================
-          FAQ — Crisp Pure White Section
-          ================================================================ */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="mb-14 text-center">
-            <div className="text-xs font-black tracking-[0.2em] uppercase text-[#1853CF] mb-2">COMMON QUESTIONS</div>
-            <h2 className="text-3xl sm:text-5xl font-black uppercase text-[#0B1420] tracking-tight">
-              FREQUENTLY<br />ASKED QUESTIONS.
-            </h2>
-          </div>
-          <HomeFaqAccordion faqs={faqs} />
-          <div className="mt-10 text-center">
-            <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-[#1853CF] text-white hover:bg-blue-700 text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-md">
-              <span>Ask a Different Question</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          FINAL CTA — Floating Radiant Royal Blue Card inside Soft Ice Mist
-          Seamless continuous transition into the compact light footer
-          ================================================================ */}
-      <section className="bg-[#F8FAFF] py-20 sm:py-24 border-t border-blue-100/70">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="rounded-3xl bg-gradient-to-br from-[#1853CF] via-[#1A54CE] to-[#1242AF] p-10 sm:p-14 lg:p-16 text-white text-center shadow-2xl relative overflow-hidden">
-            <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 text-blue-100 text-xs font-black uppercase tracking-widest border border-white/20">
-                Start Your High-Impact Project
-              </span>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-white tracking-tight leading-[1]">
-                READY TO BUILD<br />SOMETHING EXCEPTIONAL?
-              </h2>
-              <p className="text-blue-100 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                Get an itemized sprint proposal within 24 hours. Fixed transparent pricing, zero hidden fees, and guaranteed milestone deliveries.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Link
-                  href="/quote"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-[#1853CF] hover:bg-blue-50 text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl transition-all duration-200 shadow-xl hover:shadow-2xl hover:-translate-y-0.5"
-                >
-                  <span>CALCULATE PROJECT QUOTE</span>
-                  <ArrowRight className="w-4 h-4 text-[#1853CF]" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl border border-white/20 transition-all duration-200"
-                >
-                  <span>SCHEDULE STRATEGY CALL</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }
-
