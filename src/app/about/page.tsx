@@ -100,7 +100,7 @@ export default function AboutPage() {
       {/* ================================================================
           HERO — Asymmetric 2-Column Editorial Studio Showcase
           ================================================================ */}
-      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#2B66DF] via-82% to-white pt-32 sm:pt-36 pb-24 sm:pb-32">
+      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#225FE0] to-[#2662E0] pt-32 sm:pt-36 pb-24 sm:pb-32">
         {/* Soft Atmospheric Glow */}
         <div
           aria-hidden="true"

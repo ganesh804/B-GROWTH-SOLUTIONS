@@ -25,7 +25,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white">
 
       {/* ================================================================
-          HERO — Cobalt-to-White Gradient, Ambient Sky Dots & Terminal
+          HERO — Cobalt-to-Ice-Blue Shaded Gradient & Ambient Sky Dots
           ================================================================ */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] via-70% to-[#EDF3FF] pt-32 sm:pt-36 pb-24 sm:pb-32">
         {/* Ambient Sky Dots */}

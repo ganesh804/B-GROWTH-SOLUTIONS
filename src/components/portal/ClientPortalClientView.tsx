@@ -247,7 +247,7 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
               className="w-9 h-9 rounded-xl object-cover shadow-[0_6px_14px_rgba(11,20,32,0.2)] flex-shrink-0"
             />
             <span className="text-[15px] font-bold tracking-tight text-white">
-              B Growth Solutions
+              B Growth
             </span>
           </Link>
           <div>
