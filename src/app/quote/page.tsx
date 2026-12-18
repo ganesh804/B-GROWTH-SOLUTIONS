@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function QuotePage() {
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#225FE0] to-[#2662E0]">
+    <div className="min-h-screen relative overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3380DA_45%,#3A90FD_100%)]">
       {/* Ambient Sky Dots */}
       <div
         aria-hidden="true"

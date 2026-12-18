@@ -20,7 +20,7 @@ export default function HeroPointSphere() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const POINT_COUNT = 1600;
+    const POINT_COUNT = 3600;
     const points: SpherePoint[] = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
@@ -112,9 +112,10 @@ export default function HeroPointSphere() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
+      const isMobile = width < 640;
       const cx = width * 0.5;
-      const cy = height * 0.50;
-      const sphereRadius = Math.min(width, height) * 0.345;
+      const cy = isMobile ? height * 0.39 : height * 0.50;
+      const sphereRadius = Math.min(width, height) * (isMobile ? 0.285 : 0.345);
       const perspective = sphereRadius * 3.1;
 
       // Soft ambient core glow behind the sphere

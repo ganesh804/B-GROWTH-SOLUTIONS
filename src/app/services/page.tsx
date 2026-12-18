@@ -70,15 +70,15 @@ export default function ServicesPage() {
       {/* ================================================================
           HERO — Full-Screen Brand Blue (#1853CF) to White + 3D Point Sphere
           ================================================================ */}
-      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] to-white pt-24 sm:pt-28 pb-6 sm:pb-8">
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3A90FD_40%,#7FBAFE_70%,#EDF7FF_100%)] pt-24 sm:pt-28 pb-6 sm:pb-8">
         {/* Soft Atmospheric Glow */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(147,197,253,0.22),transparent_70%)]"
         />
 
-        {/* UnitPay-Style Ambient Sky Dots */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
+        {/* UnitPay-Style Ambient Sky Dots (hidden on mobile) */}
+        <div aria-hidden="true" className="hidden sm:block absolute inset-0 pointer-events-none overflow-hidden z-[1]">
           {[
             { top: '16%', left: '12%', size: 'w-1 h-1', op: 'bg-white/60' },
             { top: '24%', left: '22%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/70' },
@@ -121,9 +121,9 @@ export default function ServicesPage() {
           <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-2 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               Services{' '}
-              <span className="relative inline-block italic font-semibold text-blue-100">
+              <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
                 Built To
-                <span className="block sm:absolute sm:left-0 sm:top-full sm:mt-1 not-italic font-semibold whitespace-nowrap text-white">
+                <span className="block mt-1 sm:absolute sm:left-0 sm:top-full not-italic font-semibold whitespace-nowrap text-white">
                   Dominate<span className="font-normal text-blue-100">.</span>
                 </span>
               </span>

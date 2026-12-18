@@ -38,7 +38,7 @@ export default function Navbar() {
       className={
         isHome
           ? 'absolute top-0 left-0 right-0 z-30 w-full bg-transparent py-4 sm:py-5'
-          : 'sticky top-0 z-50 w-full bg-[#1853CF] py-3.5 sm:py-4'
+          : 'sticky top-0 z-50 w-full bg-[#106CD9] py-3.5 sm:py-4'
       }
     >
       <div className="w-full px-5 sm:px-8 lg:px-10">

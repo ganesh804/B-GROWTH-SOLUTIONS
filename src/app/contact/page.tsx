@@ -27,7 +27,7 @@ export default function ContactPage() {
       {/* ================================================================
           HERO — Cobalt-to-Ice-Blue Shaded Gradient & Ambient Sky Dots
           ================================================================ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] via-70% to-[#EDF3FF] pt-32 sm:pt-36 pb-24 sm:pb-32">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3A90FD_40%,#7FBAFE_70%,#EDF7FF_100%)] pt-32 sm:pt-36 pb-24 sm:pb-32">
         {/* Ambient Sky Dots */}
         <div
           aria-hidden="true"

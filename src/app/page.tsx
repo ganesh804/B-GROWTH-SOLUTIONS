@@ -186,57 +186,43 @@ export default async function HomePage() {
     <div className="min-h-screen bg-white text-[#0B1420]">
 
       {/* ================================================================
-          1. HERO — Full-Screen Logo-Blue (#1853CF) to White + Corner Bar
+          1. HERO — Full-Screen Sky-Blue Gradient (#106CD9 -> #3A90FD -> #7FBAFE -> #EDF7FF)
           ================================================================ */}
-      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#1853CF] via-[#3B76EA] to-white pt-24 sm:pt-28 pb-6 sm:pb-8">
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3A90FD_40%,#7FBAFE_70%,#EDF7FF_100%)] pt-24 sm:pt-28 pb-6 sm:pb-8">
         {/* Soft Atmospheric Glow */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(147,197,253,0.22),transparent_70%)]"
+          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_80%_10%,rgba(51,128,218,0.45),transparent_70%)]"
         />
 
-        {/* Ambient Sky Stars & Sparkles */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
+        {/* Ambient Sky Dots (hidden on mobile) */}
+        <div aria-hidden="true" className="hidden sm:block absolute inset-0 pointer-events-none overflow-hidden z-[1]">
           {[
-            { top: '12%', left: '8%', size: 'w-1.5 h-1.5', op: 'bg-white/80' },
+            { top: '12%', left: '8%', size: 'w-1 h-1', op: 'bg-white/75' },
             { top: '18%', left: '19%', size: 'w-1 h-1', op: 'bg-blue-100/70' },
             { top: '9%', left: '34%', size: 'w-1 h-1', op: 'bg-white/65' },
             { top: '11%', left: '68%', size: 'w-1 h-1', op: 'bg-white/70' },
-            { top: '17%', left: '82%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/80' },
+            { top: '17%', left: '82%', size: 'w-1 h-1', op: 'bg-blue-100/75' },
             { top: '13%', left: '92%', size: 'w-1 h-1', op: 'bg-white/65' },
             { top: '31%', left: '6%', size: 'w-1 h-1', op: 'bg-white/60' },
-            { top: '42%', left: '14%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/70' },
+            { top: '42%', left: '14%', size: 'w-1 h-1', op: 'bg-blue-100/70' },
             { top: '54%', left: '9%', size: 'w-1 h-1', op: 'bg-white/55' },
-            { top: '29%', left: '90%', size: 'w-1.5 h-1.5', op: 'bg-white/75' },
+            { top: '29%', left: '90%', size: 'w-1 h-1', op: 'bg-white/70' },
             { top: '44%', left: '86%', size: 'w-1 h-1', op: 'bg-blue-100/65' },
             { top: '57%', left: '93%', size: 'w-1 h-1', op: 'bg-white/50' },
             { top: '22%', left: '47%', size: 'w-1 h-1', op: 'bg-white/55' },
             { top: '26%', left: '76%', size: 'w-1 h-1', op: 'bg-blue-100/60' },
+            { top: '15%', left: '13%', size: 'w-1 h-1', op: 'bg-white/70' },
+            { top: '20%', left: '87%', size: 'w-1 h-1', op: 'bg-white/70' },
+            { top: '37%', left: '18%', size: 'w-1 h-1', op: 'bg-blue-100/65' },
+            { top: '35%', left: '81%', size: 'w-1 h-1', op: 'bg-white/65' },
+            { top: '10%', left: '53%', size: 'w-1 h-1', op: 'bg-white/60' },
           ].map((dot, idx) => (
             <span
               key={idx}
               style={{ top: dot.top, left: dot.left }}
-              className={`absolute rounded-full ${dot.size} ${dot.op} shadow-[0_0_10px_rgba(255,255,255,0.85)]`}
+              className={`absolute rounded-full ${dot.size} ${dot.op}`}
             />
-          ))}
-
-          {/* 4-Point Sparkle Stars */}
-          {[
-            { top: '15%', left: '13%', size: 'w-3.5 h-3.5', delay: '0s' },
-            { top: '20%', left: '87%', size: 'w-4 h-4', delay: '1.2s' },
-            { top: '37%', left: '18%', size: 'w-3 h-3', delay: '0.6s' },
-            { top: '35%', left: '81%', size: 'w-3.5 h-3.5', delay: '1.8s' },
-            { top: '10%', left: '53%', size: 'w-2.5 h-2.5', delay: '0.9s' },
-          ].map((star, idx) => (
-            <svg
-              key={`star-${idx}`}
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              style={{ top: star.top, left: star.left, animationDelay: star.delay }}
-              className={`absolute ${star.size} text-white/80 drop-shadow-[0_0_8px_rgba(255,255,255,0.9)] animate-pulse`}
-            >
-              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-            </svg>
           ))}
         </div>
 
@@ -260,12 +246,12 @@ export default async function HomePage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-2 sm:translate-y-4">
+          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-12 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               We Build{' '}
-              <span className="relative inline-block italic font-semibold text-blue-100">
+              <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
                 Brands
-                <span className="block sm:absolute sm:left-0 sm:top-full sm:mt-1 not-italic font-semibold whitespace-nowrap text-white">
+                <span className="block mt-1 sm:mt-1 sm:absolute sm:left-0 sm:top-full not-italic font-semibold whitespace-nowrap text-white">
                   That <span className="font-normal text-blue-100">Grow.</span>
                 </span>
               </span>
@@ -288,13 +274,13 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-6 sm:gap-8 sm:ml-auto">
+            <div className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-end sm:gap-8 sm:ml-auto">
               {stats.map((s, idx) => (
-                <div key={idx} className="flex items-center gap-2.5">
-                  <span className="text-[22px] sm:text-[26px] font-extrabold text-[#0B1420] tracking-tight font-heading">
+                <div key={idx} className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5">
+                  <span className="text-xl sm:text-[26px] font-extrabold text-[#0B1420] tracking-tight font-heading">
                     {s.num}
                   </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0B1420]/75 leading-tight max-w-[84px]">
+                  <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#0B1420]/75 leading-tight sm:max-w-[84px]">
                     {s.label}
                   </span>
                 </div>

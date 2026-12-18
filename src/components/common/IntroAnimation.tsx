@@ -39,26 +39,8 @@ export default function IntroAnimation() {
         transition: split ? 'transform 0.72s cubic-bezier(0.76, 0, 0.24, 1)' : 'none',
       }}
     >
-      {/* Cobalt-to-Sky-Blue Atmospheric Backdrop */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1853CF] via-[#2662E0] to-[#3B76EA]" />
-
-      {/* Soft Radial Spotlight */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 65% 50% at 50% 45%, rgba(147, 197, 253, 0.26) 0%, transparent 72%)',
-        }}
-      />
-
-      {/* Ambient Sky Dots */}
-      <div
-        className="absolute inset-0 opacity-60"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.45) 1.25px, transparent 1.25px)',
-          backgroundSize: '30px 30px',
-        }}
-      />
+      {/* Clean Sky-Blue Gradient Backdrop */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#106CD9_0%,#3380DA_50%,#3A90FD_100%)]" />
 
       {/* Centre Lockup */}
       <div
@@ -95,7 +77,7 @@ export default function IntroAnimation() {
             transition: 'opacity 0.45s ease, transform 0.45s ease',
           }}
         >
-          <p className="font-sans text-xs sm:text-sm font-medium tracking-[0.16em] text-blue-100/90">
+          <p className="font-sans text-xs sm:text-sm font-medium tracking-[0.16em] text-white/90">
             We Decode. We Strategize. We Grow.
           </p>
         </div>

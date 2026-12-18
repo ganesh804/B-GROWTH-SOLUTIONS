@@ -84,10 +84,10 @@
    Sits flush against white navbar — no gap
    ============================================= */
 .hero-blue {
-  background-color: #1853CF;
+  background-color: #106CD9;
   position: relative;
   overflow: hidden;
-  /* Subtle noise texture */
+  /* Subtle noise texture + sky blue gradient */
   background-image:
     repeating-linear-gradient(
       to right,
@@ -96,8 +96,8 @@
       transparent 1px,
       transparent 8.333%
     ),
-    radial-gradient(ellipse at 80% -20%, rgba(100,160,255,0.25) 0%, transparent 55%),
-    radial-gradient(ellipse at 10% 100%, rgba(10,30,120,0.35) 0%, transparent 50%);
+    radial-gradient(ellipse at 85% 0%, rgba(51, 128, 218, 0.45) 0%, transparent 55%),
+    linear-gradient(180deg, #106CD9 0%, #3A90FD 60%, #7FBAFE 100%);
 }
 
 /* =============================================
