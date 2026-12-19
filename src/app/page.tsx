@@ -146,7 +146,7 @@ export default async function HomePage() {
       {/* ================================================================
           1. HERO — Full-Screen Rich Blue Gradient (#0F5BC2 -> #106CD9 -> #1A73E8)
           ================================================================ */}
-      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-24 sm:pt-28 pb-10 sm:pb-12">
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-20 sm:pt-28 pb-8 sm:pb-12">
         {/* Small bottom white fade after hero text */}
         <div
           aria-hidden="true"
@@ -187,7 +187,7 @@ export default async function HomePage() {
         {/* Giant Background Brand Watermark (masked softly at sphere center, shifted up) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-20 sm:-translate-y-32"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-28 sm:-translate-y-32"
           style={{
             maskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
             WebkitMaskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
@@ -204,7 +204,7 @@ export default async function HomePage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-2 sm:translate-y-4">
+          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-6 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               We Build{' '}
               <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
@@ -217,8 +217,8 @@ export default async function HomePage() {
           </div>
 
           {/* Bottom Bar: Description + Start Your Project (Left Corner) + Compact Stats (Right Corner) */}
-          <div id="stats" className="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="max-w-lg space-y-4">
+          <div id="stats" className="pt-4 sm:pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
+            <div className="max-w-lg space-y-3 sm:space-y-4">
               <p className="text-xs sm:text-[13px] text-white/95 font-medium leading-relaxed">
                 An AI-powered technology company that transforms complex
                 <br className="hidden sm:inline" /> business challenges into intelligent practical solutions.
