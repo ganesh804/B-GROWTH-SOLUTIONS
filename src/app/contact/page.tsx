@@ -25,9 +25,9 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white">
 
       {/* ================================================================
-          HERO — Cobalt-to-Ice-Blue Shaded Gradient & Ambient Sky Dots
+          HERO — Cobalt-to-Ice-Blue Shaded Gradient
           ================================================================ */}
-      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3A90FD_40%,#7FBAFE_70%,#EDF7FF_100%)] pt-32 sm:pt-36 pb-24 sm:pb-32">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-32 sm:pt-36 pb-24 sm:pb-32">
         {/* Ambient Sky Dots */}
         <div
           aria-hidden="true"
@@ -36,10 +36,6 @@ export default function ContactPage() {
             backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.35) 1.25px, transparent 1.25px)',
             backgroundSize: '28px 28px',
           }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#EDF3FF] to-transparent"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">

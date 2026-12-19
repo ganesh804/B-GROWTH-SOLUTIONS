@@ -20,7 +20,7 @@ export default async function HomePage() {
 
   try {
     [testimonials, faqs] = await Promise.all([
-      prisma.testimonial.findMany({ where: { isFeatured: true }, orderBy: { order: 'asc' }, take: 6 }),
+      prisma.testimonial.findMany({ where: { isFeatured: true }, orderBy: { order: 'asc' }, take: 2 }),
       prisma.fAQ.findMany({ orderBy: { order: 'asc' }, take: 6 }),
     ]);
   } catch (err) {
@@ -33,6 +33,7 @@ export default async function HomePage() {
       clientName: 'Rajesh Varma',
       role: 'Managing Partner',
       company: 'Apex Wealth Partners',
+      rating: 5,
       content:
         'B Growth Solutions delivered beyond our wildest expectations. Our new Next.js platform is blazing fast, and the credibility boost directly helped us sign institutional accounts.',
     },
@@ -41,40 +42,9 @@ export default async function HomePage() {
       clientName: 'Priya Sundaram',
       role: 'Founder',
       company: 'FitVerse Technologies',
+      rating: 5,
       content:
         'Their video editing team is unmatched in retention engineering. The Reels they produced for our fitness app went viral repeatedly, bringing tens of thousands of organic downloads.',
-    },
-    {
-      id: 'fallback-3',
-      clientName: 'Alexander Hayes',
-      role: 'Creative Director',
-      company: 'Solaria Festival Collective',
-      content:
-        'The campaign visuals and brand system created by B Growth Solutions turned heads everywhere. The typography, color treatment, and execution helped us sell out in 48 hours.',
-    },
-    {
-      id: 'fallback-4',
-      clientName: 'Meera Krishnan',
-      role: 'Head of Growth',
-      company: 'Zenith AI Labs',
-      content:
-        'Their n8n workflow automation and AI agent pipeline cut our manual lead qualification time by 80%. Every sprint shipped on schedule with crystal-clear communication.',
-    },
-    {
-      id: 'fallback-5',
-      clientName: 'Daniel Brooks',
-      role: 'VP of Product',
-      company: 'Vanguard Cloud',
-      content:
-        'From Figma prototypes to a Lighthouse 99 production web app, the engineering discipline at B Growth Solutions feels like having a world-class internal product team.',
-    },
-    {
-      id: 'fallback-6',
-      clientName: 'Ananya Rao',
-      role: 'Co-Founder',
-      company: 'Pulse Organics',
-      content:
-        'Our D2C conversion rate jumped 42% within weeks of launching the redesigned storefront and UGC ad creatives. Truly full-stack execution under one roof.',
     },
   ];
 
@@ -83,8 +53,8 @@ export default async function HomePage() {
       ...t,
       content: String(t.content || '').replace(/B Growth Agency/gi, 'B Growth Solutions'),
     })),
-    ...fallbackReviews.slice(0, Math.max(0, 6 - testimonials.length)),
-  ].slice(0, 6);
+    ...fallbackReviews.slice(0, Math.max(0, 2 - testimonials.length)),
+  ].slice(0, 2);
 
   const stats = [
     { num: '150+', label: 'Projects Delivered' },
@@ -170,29 +140,17 @@ export default async function HomePage() {
     },
   ];
 
-  const marqueeBrands = [
-    { name: 'APEX WEALTH', sector: 'FINANCE & WEALTH', iconPath: 'M3 17l6-6 4 4 8-8M17 7h4v4' },
-    { name: 'ZENITH AI', sector: 'ENTERPRISE TECH', iconPath: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
-    { name: 'SOLARIA FESTIVAL', sector: 'GLOBAL EVENTS', iconPath: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M12 7a5 5 0 100 10 5 5 0 000-10z' },
-    { name: 'PULSE ORGANICS', sector: 'D2C COMMERCE', iconPath: 'M22 12h-4l-3 9L9 3l-3 9H2' },
-    { name: 'LUMINA STUDIOS', sector: 'CINEMA & VFX', iconPath: 'M15 10l4.55-2.27A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.89L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z' },
-    { name: 'FITVERSE', sector: 'HEALTH & ATHLETICS', iconPath: 'M14.4 14.4L9.6 9.6M18.65 7.35a2 2 0 112.83 2.83L9.83 21.83a2 2 0 11-2.83-2.83l11.65-11.65zM5.35 16.65a2 2 0 11-2.83-2.83L14.17 2.17a2 2 0 112.83 2.83L5.35 16.65z' },
-    { name: 'HYPERDRIVE', sector: 'AUTO & PERFORMANCE', iconPath: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z' },
-    { name: 'URBAN KICKZ', sector: 'STREETWEAR RETAIL', iconPath: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7' },
-    { name: 'VANGUARD CLOUD', sector: 'INFRASTRUCTURE', iconPath: 'M17.5 19H9a7 7 0 116.71-9h1.79a4.5 4.5 0 110 9z' },
-  ];
-
   return (
     <div className="min-h-screen bg-white text-[#0B1420]">
 
       {/* ================================================================
-          1. HERO — Full-Screen Sky-Blue Gradient (#106CD9 -> #3A90FD -> #7FBAFE -> #EDF7FF)
+          1. HERO — Full-Screen Rich Blue Gradient (#0F5BC2 -> #106CD9 -> #1A73E8)
           ================================================================ */}
-      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3A90FD_40%,#7FBAFE_70%,#EDF7FF_100%)] pt-24 sm:pt-28 pb-6 sm:pb-8">
-        {/* Soft Atmospheric Glow */}
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-24 sm:pt-28 pb-10 sm:pb-12">
+        {/* Small bottom white fade after hero text */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_80%_10%,rgba(51,128,218,0.45),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-10 bg-gradient-to-t from-white via-white/60 to-transparent z-[5]"
         />
 
         {/* Ambient Sky Dots (hidden on mobile) */}
@@ -261,13 +219,13 @@ export default async function HomePage() {
           {/* Bottom Bar: Description + Start Your Project (Left Corner) + Compact Stats (Right Corner) */}
           <div id="stats" className="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="max-w-lg space-y-4">
-              <p className="text-xs sm:text-[13px] text-[#0B1420] font-medium leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-white/95 font-medium leading-relaxed">
                 An AI-powered technology company that transforms complex
                 <br className="hidden sm:inline" /> business challenges into intelligent practical solutions.
               </p>
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-xs sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(24,83,207,0.35)] hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-white hover:bg-blue-50 text-[#106CD9] text-xs sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(11,20,32,0.2)] hover:-translate-y-0.5"
               >
                 <span>Start Your Project</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -277,10 +235,10 @@ export default async function HomePage() {
             <div className="grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-end sm:gap-8 sm:ml-auto">
               {stats.map((s, idx) => (
                 <div key={idx} className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5">
-                  <span className="text-xl sm:text-[26px] font-extrabold text-[#0B1420] tracking-tight font-heading">
+                  <span className="text-xl sm:text-[26px] font-extrabold text-white tracking-tight font-heading">
                     {s.num}
                   </span>
-                  <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-[#0B1420]/75 leading-tight sm:max-w-[84px]">
+                  <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/85 leading-tight sm:max-w-[84px]">
                     {s.label}
                   </span>
                 </div>
@@ -329,44 +287,6 @@ export default async function HomePage() {
                   </div>
                 </div>
               </SectionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          CLIENT LOGOS MARQUEE — Clean Editorial Wordmark Strip
-          ================================================================ */}
-      <section className="py-12 sm:py-16 bg-white border-b border-slate-100 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 mb-8 text-center">
-          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-600">
-            Trusted by ambitious startups &amp; commercial brands
-          </p>
-        </div>
-
-        <div className="relative flex overflow-hidden group">
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-r from-white to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-48 bg-gradient-to-l from-white to-transparent z-10" />
-
-          <div className="flex items-center gap-12 sm:gap-16 animate-marquee whitespace-nowrap py-2 group-hover:[animation-play-state:paused]">
-            {[...marqueeBrands, ...marqueeBrands].map((brand, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-2.5 text-[#0B1420] hover:text-[#1853CF] transition-colors duration-300 group/logo flex-shrink-0 select-none"
-              >
-                <svg
-                  className="w-5 h-5 text-[#0B1420]/80 group-hover/logo:text-[#1853CF] transition-colors duration-300"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d={brand.iconPath} />
-                </svg>
-                <span className="text-base sm:text-lg font-bold tracking-[-0.02em]">
-                  {brand.name}
-                </span>
-              </div>
             ))}
           </div>
         </div>
@@ -422,7 +342,7 @@ export default async function HomePage() {
       </section>
 
       {/* ================================================================
-          TESTIMONIALS — 6-Card Client Reviews Grid
+          TESTIMONIALS — Client Reviews Grid
           ================================================================ */}
       <section className="bg-[#F8FAFF] py-20 sm:py-28 border-b border-blue-100/70">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
@@ -434,9 +354,10 @@ export default async function HomePage() {
             </div>
           </SectionReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6">
             {displayedTestimonials.map((t, i) => {
               const avatarSrc = `/images/clients/client-${(i % 6) + 1}.jpg`;
+              const starCount = Math.max(1, Math.min(5, Number(t.rating) || 5));
 
               return (
                 <SectionReveal key={t.id} delay={i * 0.05}>
@@ -450,8 +371,19 @@ export default async function HomePage() {
                       <div className="font-bold text-[15px] text-[#0B1420] leading-tight">
                         {t.clientName}
                       </div>
-                      <div className="text-xs text-[#1853CF]/80 font-medium mt-0.5 mb-4">
-                        {[t.role, t.company].filter(Boolean).join(' · ')}
+                      <div className="text-xs text-[#1853CF]/80 font-medium mt-0.5 mb-3">
+                        {[t.role || t.clientRole, t.company].filter(Boolean).join(' · ')}
+                      </div>
+                      <div className="flex items-center justify-center gap-1 mb-4" aria-label={`${starCount} out of 5 stars`}>
+                        {Array.from({ length: 5 }).map((_, sIdx) => (
+                          <Star
+                            key={sIdx}
+                            className={`w-4 h-4 ${sIdx < starCount
+                              ? 'fill-amber-400 text-amber-400'
+                              : 'fill-slate-200 text-slate-200'
+                              }`}
+                          />
+                        ))}
                       </div>
                       <p className="text-[13px] sm:text-sm text-slate-600 leading-relaxed mb-6">
                         {t.content}

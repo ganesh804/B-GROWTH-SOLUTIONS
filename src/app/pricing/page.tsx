@@ -130,11 +130,11 @@ export default async function PricingPage() {
       {/* ================================================================
           HERO — Brand Blue (#1853CF) to White (Matches Home & Services)
           ================================================================ */}
-      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#106CD9_0%,#3A90FD_40%,#7FBAFE_70%,#EDF7FF_100%)] pt-24 sm:pt-28 pb-6 sm:pb-8">
-        {/* Soft Atmospheric Glow */}
+      <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-24 sm:pt-28 pb-10 sm:pb-12">
+        {/* Small bottom white fade */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(147,197,253,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-10 bg-gradient-to-t from-white via-white/60 to-transparent z-[5]"
         />
 
         {/* Ambient Sky Dots (hidden on mobile) */}
@@ -186,7 +186,7 @@ export default async function PricingPage() {
 
           {/* Bottom-Left Corner: Description + CTA */}
           <div className="pt-6 max-w-lg space-y-4">
-            <p className="text-xs sm:text-[13px] text-[#0B1420] font-medium leading-relaxed">
+            <p className="text-xs sm:text-[13px] text-white/95 font-medium leading-relaxed">
               Every sprint engagement is priced transparently upfront. No retainers you don&apos;t need, no scope creep, and zero hidden agency overhead.
             </p>
             <Link

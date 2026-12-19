@@ -83,9 +83,9 @@ export default function Navbar() {
             </Link>
             <Link
               href="/quote"
-              className="inline-flex items-center gap-1.5 px-5 py-2 bg-[#0B1420] hover:bg-[#1853CF] text-white text-[13px] font-bold tracking-wide rounded-full transition-all duration-200 shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-[13px] font-bold tracking-wide rounded-full transition-all duration-200 shadow-[0_4px_14px_rgba(24,83,207,0.35)] whitespace-nowrap"
             >
-              <span>Get Free Quote</span>
+              <span>Get Free Demo</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

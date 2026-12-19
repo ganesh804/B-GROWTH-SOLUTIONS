@@ -39,8 +39,8 @@ export default function IntroAnimation() {
         transition: split ? 'transform 0.72s cubic-bezier(0.76, 0, 0.24, 1)' : 'none',
       }}
     >
-      {/* Clean Sky-Blue Gradient Backdrop */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#106CD9_0%,#3380DA_50%,#3A90FD_100%)]" />
+      {/* Rich Royal-Blue Gradient Backdrop */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)]" />
 
       {/* Centre Lockup */}
       <div
