@@ -171,11 +171,7 @@ export default function PortalLookupPage() {
           <img
             src="/images/portal-3d-team.jpg"
             alt="B Growth Solutions Studio Team"
-            className="w-full h-[270px] sm:h-[330px] lg:h-[370px] object-cover object-top"
-            style={{
-              maskImage: 'linear-gradient(to bottom, transparent 0%, black 28%, black 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 28%, black 100%)',
-            }}
+            className="w-full h-[270px] sm:h-[330px] lg:h-[370px] object-cover object-top contrast-[1.08] saturate-[1.12] sm:contrast-100 sm:saturate-100 [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_100%)] sm:[mask-image:linear-gradient(to_bottom,transparent_0%,black_28%,black_100%)] sm:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_28%,black_100%)]"
           />
         </div>
       </div>
