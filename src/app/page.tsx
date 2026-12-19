@@ -187,13 +187,13 @@ export default async function HomePage() {
         {/* Giant Background Brand Watermark (masked softly at sphere center, shifted up) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-2 z-0 -translate-y-24 sm:-translate-y-32"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-20 sm:-translate-y-32"
           style={{
             maskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
             WebkitMaskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
           }}
         >
-          <span className="text-[clamp(3.1rem,9.4vw,9.6rem)] font-bold uppercase tracking-[-0.03em] text-white/[0.12] whitespace-nowrap leading-none">
+          <span className="text-[clamp(1.7rem,7vw,9.6rem)] font-bold uppercase tracking-[-0.03em] text-white/30 sm:text-white/[0.12] whitespace-nowrap leading-none">
             B GROWTH SOLUTIONS
           </span>
         </div>
@@ -204,7 +204,7 @@ export default async function HomePage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-12 sm:translate-y-4">
+          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-2 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               We Build{' '}
               <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">

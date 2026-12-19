@@ -95,6 +95,11 @@ export default function HeroPointSphere() {
     let startTime = performance.now();
 
     const render = (now: number) => {
+      if (width < 640 || height === 0) {
+        rafId = window.requestAnimationFrame(render);
+        return;
+      }
+
       const t = (now - startTime) * 0.001;
       rotY += 0.0028;
 
@@ -198,7 +203,7 @@ export default function HeroPointSphere() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
+      className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none z-[1]"
     />
   );
 }
