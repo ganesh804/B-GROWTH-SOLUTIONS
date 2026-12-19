@@ -112,8 +112,8 @@ export default function AboutPage() {
           className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_55%_at_25%_20%,rgba(147,197,253,0.22),transparent_70%)]"
         />
 
-        {/* Ambient Sky Dots */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
+        {/* Ambient Sky Dots (hidden on mobile) */}
+        <div aria-hidden="true" className="hidden sm:block absolute inset-0 pointer-events-none overflow-hidden z-[1]">
           {[
             { top: '14%', left: '10%', size: 'w-1 h-1', op: 'bg-white/60' },
             { top: '24%', left: '24%', size: 'w-1.5 h-1.5', op: 'bg-blue-100/70' },

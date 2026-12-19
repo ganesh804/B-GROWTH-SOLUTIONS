@@ -106,6 +106,196 @@ function getIcon(name: string) {
   }
 }
 
+const fallbackServices = [
+  {
+    id: 'fallback-web',
+    slug: 'custom-website-development',
+    title: 'Custom Website Development',
+    category: 'Web Development',
+    startingPrice: 14999,
+    isFeatured: true,
+    features: JSON.stringify([
+      'Custom Next.js & React App Architecture',
+      'Mobile-First & Pixel-Perfect Responsive Design',
+      'Search Engine Optimization (Technical & On-Page)',
+      'Content Management System (CMS) Integration',
+      'Speed Optimization with 95+ Lighthouse Score',
+      'Security Hardened & SSL Configured',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Starter Website', price: 14999 }]),
+  },
+  {
+    id: 'fallback-app',
+    slug: 'app-development',
+    title: 'Mobile & Web App Development',
+    category: 'App Development',
+    startingPrice: 29999,
+    isFeatured: true,
+    features: JSON.stringify([
+      'iOS & Android Cross-Platform (React Native)',
+      'Full-Stack SaaS & Real-Time APIs',
+      'Push Notifications & Payment Gateways',
+      'App Store & Google Play Deployment',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'MVP App Sprint', price: 29999 }]),
+  },
+  {
+    id: 'fallback-poster',
+    slug: 'poster-and-graphic-design',
+    title: 'Poster & Graphic Design',
+    category: 'Poster & Graphic Design',
+    startingPrice: 499,
+    isFeatured: true,
+    features: JSON.stringify([
+      'High-Resolution Print-Ready Artwork (300 DPI CMYK)',
+      'Social Media Optimized Formats (1:1, 9:16, 16:9)',
+      'Bespoke Typography & Color Theory Hierarchy',
+      'Editable Master Files (PSD, AI, or Figma)',
+      'Fast Turnaround within 24-48 Hours',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Single Poster', price: 499 }]),
+  },
+  {
+    id: 'fallback-video',
+    slug: 'cinematic-video-editing',
+    title: 'Cinematic Video Editing & Motion Graphics',
+    category: 'Video Editing',
+    startingPrice: 1999,
+    isFeatured: true,
+    features: JSON.stringify([
+      'Fast-Paced Hook Editing & Narrative Flow',
+      'Kinetic Subtitles & Animated Overlays',
+      'Hollywood-Grade Color Grading & Lut Application',
+      'Pro Sound Design & Licensed Music Track Sync',
+      'Export Optimized for 4K YouTube & 1080p Vertical Reels',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Single Reel / Short', price: 1999 }]),
+  },
+  {
+    id: 'fallback-branding',
+    slug: 'brand-identity-and-strategy',
+    title: 'Brand Identity & Strategy',
+    category: 'Branding',
+    startingPrice: 12999,
+    isFeatured: true,
+    features: JSON.stringify([
+      'Primary & Secondary Logo Variations',
+      'Curated Typography & Color Palette Architecture',
+      'Comprehensive 30+ Page Brand Guidelines PDF',
+      'Stationery Design (Business cards, Letterheads, Envelopes)',
+      'Social Media Kit & Favicon Suite',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Core Identity', price: 12999 }]),
+  },
+  {
+    id: 'fallback-social',
+    slug: 'social-media-growth-marketing',
+    title: 'Social Media Growth & Management',
+    category: 'Social Media',
+    startingPrice: 9999,
+    isFeatured: false,
+    features: JSON.stringify([
+      'Monthly Content Calendar & Theme Planning',
+      'High-Converting Graphic Carousel & Reel Posts',
+      'Copywriting with Engaging Calls to Action',
+      'Hashtag Research & Audience Targeting',
+      'Monthly Performance & Analytics Reports',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Starter Social', price: 9999 }]),
+  },
+  {
+    id: 'fallback-seo',
+    slug: 'search-engine-optimization',
+    title: 'Search Engine Optimization (SEO)',
+    category: 'SEO',
+    startingPrice: 7999,
+    isFeatured: false,
+    features: JSON.stringify([
+      'Comprehensive Technical SEO & Speed Audit',
+      'Competitor Keyword Gap Analysis',
+      'On-Page Schema & Metadata Optimization',
+      'High-Quality Content Strategy & Articles',
+      'Google Search Console & GA4 Setup',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Local SEO Audit & Fix', price: 7999 }]),
+  },
+  {
+    id: 'fallback-uiux',
+    slug: 'ui-ux-design-systems',
+    title: 'UI/UX & Product Design',
+    category: 'Web Development',
+    startingPrice: 15999,
+    isFeatured: false,
+    features: JSON.stringify([
+      'User Journey Mapping & Wireframes',
+      'Interactive Figma Clickable Prototypes',
+      'Component-Driven Design Systems',
+      'Developer Handoff with Design Tokens',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'App Wireframing', price: 15999 }]),
+  },
+  {
+    id: 'fallback-ecommerce',
+    slug: 'ecommerce-store-solutions',
+    title: 'E-Commerce Store Setup & Scaling',
+    category: 'Web Development',
+    startingPrice: 24999,
+    isFeatured: false,
+    features: JSON.stringify([
+      'Custom E-Commerce Architecture',
+      'Multi-Currency & Payment Gateway Integration',
+      'Abandoned Cart Automated Recovery',
+      'Product Catalog Management & Filtering',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Boutique Store', price: 24999 }]),
+  },
+  {
+    id: 'fallback-n8n',
+    slug: 'n8n-automation',
+    title: 'n8n Automation & AI Workflows',
+    category: 'Automation',
+    startingPrice: 14999,
+    isFeatured: true,
+    features: JSON.stringify([
+      'Custom n8n Multi-Step Workflows',
+      'AI Agent & LLM Tool Orchestration',
+      'CRM, WhatsApp & Webhook Integrations',
+      'Error Handling & Retry Monitoring',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Starter Workflows', price: 14999 }]),
+  },
+  {
+    id: 'fallback-ugc',
+    slug: 'ugc-content-creation',
+    title: 'UGC Content Creation',
+    category: 'Content & Ads',
+    startingPrice: 9999,
+    isFeatured: true,
+    features: JSON.stringify([
+      'Hook-Tested Direct Response Scripts',
+      'Creator-Led Product Demos & Unboxings',
+      'Multiple Hook & CTA Variations per Ad',
+      'Ready-to-Run 9:16 Vertical Ad Exports',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'UGC Starter Pack', price: 9999 }]),
+  },
+  {
+    id: 'fallback-logo',
+    slug: 'logo-design',
+    title: 'Logo Design & Brand Marks',
+    category: 'Branding',
+    startingPrice: 4999,
+    isFeatured: true,
+    features: JSON.stringify([
+      '3–5 Original Logo Concepts',
+      'Vector Source Files (SVG, AI, EPS, PNG)',
+      'Light, Dark & Monochrome Lockups',
+      'Mini Brand Color & Typography Guide',
+    ]),
+    pricingTiers: JSON.stringify([{ name: 'Essential Logo', price: 4999 }]),
+  },
+];
+
 export default async function PricingPage() {
   let faqs: any[] = [];
   let services: any[] = [];
@@ -123,6 +313,8 @@ export default async function PricingPage() {
   } catch (err) {
     console.error('PricingPage query error:', err);
   }
+
+  const displayedServices = services.length > 0 ? services : fallbackServices;
 
   return (
     <div className="min-h-screen bg-white">
@@ -162,9 +354,9 @@ export default async function PricingPage() {
         {/* Bright Background Watermark */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-20 sm:-translate-y-28"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-28 sm:-translate-y-28"
         >
-          <span className="text-[clamp(2.2rem,7vw,7.2rem)] font-bold uppercase tracking-[-0.03em] text-white/30 whitespace-nowrap leading-none">
+          <span className="text-[clamp(1.65rem,7vw,7.2rem)] font-bold uppercase tracking-[-0.03em] text-white/30 whitespace-nowrap leading-none">
             TRANSPARENT PRICING
           </span>
         </div>
@@ -172,12 +364,12 @@ export default async function PricingPage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-6 sm:translate-y-10">
-            <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
+          <div className="max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-4 sm:translate-y-10">
+            <h1 className="font-sans text-[clamp(2rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               Flexible Prices.{' '}
-              <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
-                Zero
-                <span className="block mt-1 sm:absolute sm:left-0 sm:top-full not-italic font-semibold whitespace-nowrap text-white">
+              <span className="block mt-1 sm:mt-0 sm:relative sm:inline-block italic font-semibold text-blue-100">
+                Zero{' '}
+                <span className="sm:block sm:mt-1 sm:absolute sm:left-0 sm:top-full not-italic font-semibold whitespace-nowrap text-white">
                   Surprises<span className="font-normal text-blue-100">.</span>
                 </span>
               </span>
@@ -284,7 +476,7 @@ export default async function PricingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {services.map((service, idx) => {
+            {displayedServices.map((service, idx) => {
               const features = service.features ? JSON.parse(service.features) : [];
               const pricing = service.pricingTiers ? JSON.parse(service.pricingTiers) : [];
               const starterPrice = pricing[0]?.price || service.startingPrice;
