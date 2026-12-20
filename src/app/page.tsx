@@ -193,7 +193,7 @@ export default async function HomePage() {
             WebkitMaskImage: 'radial-gradient(circle at 50% 68%, transparent 6%, rgba(0,0,0,0.42) 16%, rgba(0,0,0,0.88) 28%, black 38%)',
           }}
         >
-          <span className="text-[clamp(1.7rem,7vw,9.6rem)] font-bold uppercase tracking-[-0.03em] text-white/30 sm:text-white/[0.12] whitespace-nowrap leading-none">
+          <span className="text-[clamp(1.7rem,7vw,3rem)] sm:text-[clamp(3.1rem,9.4vw,9.6rem)] font-bold uppercase tracking-[-0.03em] text-white/30 sm:text-white/[0.12] whitespace-nowrap leading-none">
             B GROWTH SOLUTIONS
           </span>
         </div>
