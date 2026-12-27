@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { MessageSquare, ArrowRight, Zap, ShieldCheck } from 'lucide-react';
@@ -11,7 +11,7 @@ export default function ContactHeroTerminal() {
     const text = encodeURIComponent(
       `Hi Adharsh, I am interested in partnering with B Growth Solutions.\nService: ${service}\nTimeline: ${timeline}`
     );
-    return `https://wa.me/919392241180?text=${text}`;
+    return `https://wa.me/916309189339?text=${text}`;
   };
 
   return (

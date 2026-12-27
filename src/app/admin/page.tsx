@@ -43,13 +43,39 @@ export default async function AdminDashboardPage() {
       take: 4,
     }),
     prisma.portfolioItem.findMany({
-      select: { type: true },
+      select: { type: true, createdAt: true },
     }),
     prisma.invoice.aggregate({
       _sum: { total: true },
       where: { status: 'PAID' },
     }),
   ]);
+
+  const paidInvoicesList = await prisma.invoice.findMany({
+    where: { status: 'PAID' },
+    select: { total: true, createdAt: true },
+  });
+
+  const now = new Date();
+  const monthlySeries = Array.from({ length: 12 }).map((_, idx) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - (11 - idx), 1);
+    const monthLabel = d.toLocaleString('en-US', { month: 'short' });
+    const monthProjects = portfolioItems.filter((p) => {
+      const pd = new Date(p.createdAt);
+      return pd.getFullYear() === d.getFullYear() && pd.getMonth() === d.getMonth();
+    }).length;
+    const monthRevenue = paidInvoicesList
+      .filter((inv) => {
+        const id = new Date(inv.createdAt);
+        return id.getFullYear() === d.getFullYear() && id.getMonth() === d.getMonth();
+      })
+      .reduce((sum, inv) => sum + (inv.total || 0), 0);
+    return {
+      month: monthLabel,
+      projects: monthProjects,
+      revenue: Number((monthRevenue / 100000).toFixed(2)),
+    };
+  });
 
   const worksByType = {
     Websites: portfolioItems.filter((p) => p.type === 'Website').length,
@@ -70,7 +96,7 @@ export default async function AdminDashboardPage() {
     {
       label: 'Paid Revenue',
       value: `₹${totalRevenue.toLocaleString('en-IN')}`,
-      trend: '+15%',
+      trend: `${paidInvoicesList.length} paid`,
       sub: 'Manage invoices & billing',
       href: '/admin/invoices',
       illustration: 'revenue',
@@ -78,7 +104,7 @@ export default async function AdminDashboardPage() {
     {
       label: 'Website Projects',
       value: String(portfolioCount),
-      trend: '+12%',
+      trend: `${portfolioCount} live`,
       sub: 'Edit projects & media',
       href: '/admin/portfolio',
       illustration: 'projects',
@@ -187,6 +213,7 @@ export default async function AdminDashboardPage() {
         newInquiries={newInquiriesCount}
         activePortals={activePortalsCount}
         dealsCount={dealsCount}
+        monthlySeries={monthlySeries}
       />
 
       {/* Quick Actions + Temporary Client Portal Access */}

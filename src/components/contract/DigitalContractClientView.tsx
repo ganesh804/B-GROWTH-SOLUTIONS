@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -117,8 +117,8 @@ export default function DigitalContractClientView({ contract: initialContract }:
               </span>
               <div className="font-black text-sm text-[#0B1420]">B Growth Solutions</div>
               <div className="text-slate-600 mt-0.5">Represented by Adharsh Katari (Founder)</div>
-              <div className="text-slate-500 mt-0.5">HITEC City, Hyderabad, TG, India — 500081</div>
-              <div className="text-[#1853CF] font-bold mt-1">contact@bgrowthagency.com</div>
+              <div className="text-slate-500 mt-0.5">Madanapalle (MPL), AP, India — 517325</div>
+              <div className="text-[#1853CF] font-bold mt-1">bgrowthsolutions8@gmail.com</div>
             </div>
 
             <div>

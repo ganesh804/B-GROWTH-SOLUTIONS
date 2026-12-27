@@ -304,7 +304,7 @@ export default function AdminShell({
             />
             {!collapsed && (
               <span className="text-[14px] font-bold tracking-tight text-[#0B1420] whitespace-nowrap">
-                B Growth Solutions
+                Growth Solutions
               </span>
             )}
           </Link>
@@ -464,7 +464,7 @@ export default function AdminShell({
                     alt="B Growth Solutions"
                     className="w-8 h-8 rounded-xl object-cover flex-shrink-0"
                   />
-                  <span className="text-sm font-bold text-[#0B1420]">B Growth Solutions</span>
+                  <span className="text-sm font-bold text-[#0B1420]">Growth Solutions</span>
                 </div>
                 <button onClick={() => setSidebarOpen(false)} className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
                   <X className="w-5 h-5" />

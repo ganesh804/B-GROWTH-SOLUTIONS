@@ -82,10 +82,10 @@ export default function Footer() {
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-2">
               <a
-                href="mailto:hello@bgrowth.solutions"
+                href="mailto:bgrowthsolutions8@gmail.com"
                 className="block text-base sm:text-lg font-medium text-[#0B1420] hover:text-[#1853CF] transition-colors"
               >
-                hello@bgrowth.solutions
+                bgrowthsolutions8@gmail.com
               </a>
               <a
                 href="https://linkedin.com"
@@ -100,7 +100,7 @@ export default function Footer() {
 
             <div className="space-y-2">
               <p className="text-xs text-slate-500 font-medium">
-                <span className="text-[#0B1420] font-semibold">Based in Hyderabad, IN</span>
+                <span className="text-[#0B1420] font-semibold">Based in Madanapalle (MPL), IN</span>
                 <span className="mx-2 text-slate-300">·</span>
                 Serving clients globally
               </p>

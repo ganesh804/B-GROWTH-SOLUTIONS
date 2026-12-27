@@ -11,60 +11,68 @@ export const metadata = {
 const teamMembers = [
   {
     name: 'Adharsh Katari',
-    role: 'Founder & Principal Lead',
-    discipline: 'Strategy & Engineering Direction',
-    avatar: '/founder.jpg',
-    bio: 'Founder of B Growth Solutions in Hyderabad. Directing full-stack Next.js web systems, commercial cinema ad productions, and high-conversion brand scaling campaigns for market-defining founders.',
+    role: 'Founder & Lead Developer',
+    discipline: 'Full-Stack Development & Strategy',
+    avatar: '/founder-suit.png',
+    bio: 'Founder & Lead Developer at B Growth Solutions in Madanapalle (MPL). Architecting full-stack Next.js web applications, AI automation workflows, and high-conversion digital experiences for ambitious brands.',
     isFounder: true,
-    skills: ['Full-Stack Next.js 14', 'Brand Positioning', 'Cinema Ad Direction', 'Growth Architecture'],
+    skills: ['Full-Stack Next.js 14', 'TypeScript & APIs', 'AI & n8n Automation', 'Growth Architecture'],
   },
   {
-    name: 'Rohan Mehta',
-    role: 'Lead Full-Stack Architect',
+    name: 'Shahid Khan',
+    role: 'Full-Stack Developer',
     discipline: 'Next.js & Cloud Systems',
-    avatar: '/images/team/rohan.jpg',
-    bio: '7+ years building enterprise web applications, headless commerce systems, and ultra-fast Next.js architectures with sub-second page loads and Lighthouse 98+ scores.',
+    avatar: '/images/team/shahid.png',
+    bio: 'Full-stack developer building scalable Next.js web applications, clean APIs, and ultra-fast digital products with sub-second page loads and Lighthouse 98+ scores.',
     skills: ['Next.js 14', 'TypeScript', 'Prisma / SQL', 'Cloud Deployments'],
   },
   {
-    name: 'Sneha Reddy',
-    role: 'Senior UI/UX & Design Director',
+    name: 'Ganesh Boggiti',
+    role: 'Senior UI/UX & Brand Designer',
     discipline: 'Design Systems & Brand Identity',
-    avatar: '/images/team/sneha.jpg',
-    bio: 'Award-winning digital designer specializing in conversion-driven user interfaces, Swiss architectural typography, and multi-platform visual identity guidelines.',
-    skills: ['Figma Mastery', 'Design Systems', 'Commercial Posters', 'Micro-Interactions'],
+    avatar: '/images/team/ganesh.jpg',
+    bio: 'Digital designer specializing in conversion-driven user interfaces, Swiss architectural typography, and multi-platform visual identity systems.',
+    skills: ['Figma Mastery', 'Design Systems', 'Commercial Posters', 'UI/UX Design'],
   },
   {
-    name: 'Vikram Malhotra',
-    role: 'Lead Video Post-Production & Colorist',
-    discipline: 'Commercial Video & Motion',
-    avatar: '/images/team/vikram.jpg',
-    bio: 'Cinematic video editor with deep expertise in retention curves, DaVinci Resolve color grading, sound design, and viral short-form advertising cuts.',
-    skills: ['DaVinci Resolve', 'Sound Design', 'Commercial Reels', 'Color Grading'],
+    name: 'Phani Charan SM',
+    role: 'Content & Media',
+    discipline: 'Content & Media Production',
+    avatar: '/images/team/phani.png',
+    bio: 'Content & media specialist directing high-retention video cuts, commercial reels, color grading, and engaging visual storytelling for fast-growing brands.',
+    skills: ['Content Strategy', 'Video Production', 'Commercial Reels', 'Color Grading'],
   },
   {
-    name: 'Ananya Sharma',
-    role: 'Growth Marketing & SEO Specialist',
-    discipline: 'Search & Conversion Science',
-    avatar: '/images/team/ananya.jpg',
-    bio: 'Data-driven growth strategist managing technical on-page SEO, conversion rate optimization (CRO), and organic customer acquisition funnels.',
-    skills: ['Technical SEO', 'Schema Markup', 'CRO Audits', 'Analytics Strategy'],
+    name: 'Ghouse Bhasha',
+    role: 'Marketing',
+    discipline: 'Growth Marketing & SEO',
+    avatar: '/images/team/ghouse.png',
+    bio: 'Data-driven marketing specialist managing performance campaigns, technical SEO, conversion rate optimization (CRO), and organic customer acquisition funnels.',
+    skills: ['Performance Marketing', 'Technical SEO', 'CRO Audits', 'Growth Strategy'],
   },
   {
-    name: 'David Chen',
-    role: 'Motion Graphics & 3D Animator',
-    discipline: 'Visual Effects & Animation',
-    avatar: '/images/team/david.jpg',
-    bio: 'Creating thumb-stopping 3D product visualizations, kinetic typography, and motion identities that elevate brand perception across digital channels.',
-    skills: ['After Effects', 'Blender 3D', 'Kinetic Type', 'Lottie Animation'],
+    name: 'Harish',
+    role: 'Social Media Management',
+    discipline: 'Social Media & Community Growth',
+    avatar: '/images/team/harish.png',
+    bio: 'Social media strategist managing content calendars, viral reel campaigns, audience engagement, and cross-platform brand growth across Instagram, LinkedIn, and YouTube.',
+    skills: ['Social Media Strategy', 'Reels & Carousels', 'Community Growth', 'Campaign Analytics'],
   },
   {
-    name: 'Priya Nair',
-    role: 'Client Solutions & Operations Director',
-    discipline: 'Project Delivery & Milestones',
-    avatar: '/images/team/priya.jpg',
-    bio: 'Ensuring seamless agency sprints, daily client transparent updates, milestone delivery guarantees, and high-touch relationship management.',
-    skills: ['Agile Sprints', 'Client Portals', 'Quality Assurance', 'Timeline Delivery'],
+    name: 'Roshan Raj',
+    role: 'Sales Executive',
+    discipline: 'Client Acquisition & Partnerships',
+    avatar: '/images/team/roshan.png',
+    bio: 'Sales executive driving client acquisition, discovery consultations, tailored proposal delivery, and long-term partnership growth.',
+    skills: ['Client Acquisition', 'Consultative Sales', 'Proposal Strategy', 'Account Growth'],
+  },
+  {
+    name: 'Maniteja Katari',
+    role: 'Video Editor',
+    discipline: 'Video Post-Production & Motion',
+    avatar: '/images/team/maniteja.png',
+    bio: 'Video editor specializing in high-retention reels, commercial ad cuts, dynamic motion graphics, and cinematic color grading.',
+    skills: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Commercial Reels'],
   },
 ];
 
@@ -100,7 +108,7 @@ export default function AboutPage() {
       {/* ================================================================
           HERO — Asymmetric 2-Column Editorial Studio Showcase
           ================================================================ */}
-      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-32 sm:pt-36 pb-24 sm:pb-32">
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-[linear-gradient(180deg,#0F5BC2_0%,#106CD9_50%,#1A73E8_100%)] pt-32 sm:pt-36 pb-24 sm:pb-32">
         {/* Small bottom white fade */}
         <div
           aria-hidden="true"
@@ -169,11 +177,11 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Right Column: Clean Portrait Card (Image 2 Reference) */}
+            {/* Right Column: Clean Portrait Card */}
             <div className="lg:col-span-5">
               <div className="relative h-[370px] sm:h-[400px] max-w-sm lg:ml-auto rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(11,20,32,0.22)] border border-white/25 bg-[#0B1420]">
                 <Image
-                  src={founder.avatar}
+                  src="/founder.jpg"
                   alt={founder.name}
                   fill
                   className="object-cover object-[50%_15%]"
@@ -184,7 +192,7 @@ export default function AboutPage() {
                     {founder.name}
                   </div>
                   <div className="text-xs font-medium text-blue-200 mt-1">
-                    Founder &amp; Principal
+                    Founder &amp; CEO
                   </div>
                 </div>
               </div>
@@ -209,7 +217,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left: Accurate Dotted India Map with Cobalt Hyderabad Pin */}
+            {/* Left: Accurate Dotted India Map with Cobalt Madanapalle (MPL) Pin */}
             <div className="lg:col-span-6 flex items-center justify-center">
               <div className="w-full max-w-md p-6 rounded-3xl bg-[#F8FAFF] border border-blue-100/80">
                 <svg viewBox="0 0 320 260" className="w-full h-auto" fill="none">
@@ -246,12 +254,12 @@ export default function AboutPage() {
                   ].map(([cx, cy], idx) => (
                     <circle key={idx} cx={cx} cy={cy} r="2.6" fill="#CBD5E1" />
                   ))}
-                  {/* Glowing Hyderabad HQ Pin */}
-                  <circle cx="126" cy="148" r="14" fill="#1853CF" fillOpacity="0.18" />
-                  <circle cx="126" cy="148" r="6" fill="#1853CF" />
-                  <circle cx="126" cy="148" r="2.5" fill="#FFFFFF" />
-                  <text x="142" y="152" fill="#0B1420" fontSize="11" fontWeight="700" fontFamily="sans-serif">
-                    Hyderabad, IN
+                  {/* Glowing Madanapalle (MPL) HQ Pin */}
+                  <circle cx="126" cy="178" r="14" fill="#1853CF" fillOpacity="0.18" />
+                  <circle cx="126" cy="178" r="6" fill="#1853CF" />
+                  <circle cx="126" cy="178" r="2.5" fill="#FFFFFF" />
+                  <text x="142" y="182" fill="#0B1420" fontSize="11" fontWeight="700" fontFamily="sans-serif">
+                    Madanapalle (MPL)
                   </text>
                 </svg>
               </div>
@@ -260,7 +268,7 @@ export default function AboutPage() {
             {/* Right: Story Copy */}
             <div className="lg:col-span-6">
               <p className="text-lg sm:text-2xl text-[#0B1420] font-medium leading-relaxed">
-                Founded in Hyderabad by{' '}
+                Founded in Madanapalle (MPL) by{' '}
                 <span className="text-[#1853CF] font-semibold">
                   marketers, designers, and engineers,
                 </span>{' '}
@@ -291,12 +299,26 @@ export default function AboutPage() {
                 desc: 'To become the premier creative engineering partner for ambitious founders building category-defining brands globally with absolute reliability.',
               },
             ].map((item, i) => (
-              <div key={i} className="rounded-3xl bg-gradient-to-b from-[#EFF5FF] via-[#F8FAFF] to-white border border-blue-200/70 p-8 sm:p-10 shadow-[0_12px_30px_rgba(24,83,207,0.07)] hover:border-[#1853CF]/40 hover:-translate-y-1 transition-all duration-300">
-                <div className="w-12 h-12 rounded-2xl bg-[#1853CF] flex items-center justify-center mb-6 shadow-md shadow-blue-600/20">
-                  <item.icon className="w-6 h-6 text-white" />
+              <div
+                key={i}
+                className="group relative rounded-3xl bg-gradient-to-b from-[#EFF5FF] via-[#F8FAFF] to-white border border-blue-200/70 p-8 sm:p-10 shadow-[0_12px_30px_rgba(24,83,207,0.07)] hover:border-[#1853CF]/40 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="relative flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-2xl bg-[#1853CF]/15 rotate-6 flex items-center justify-center transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1853CF] to-[#3B82F6] -rotate-6 flex items-center justify-center shadow-[0_8px_20px_rgba(24,83,207,0.3)] transition-transform duration-300 group-hover:-rotate-3">
+                        <item.icon className="w-5 h-5 text-white" strokeWidth={2} />
+                      </div>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/90 border border-blue-200/80 text-[11px] font-bold uppercase tracking-widest text-[#1853CF] shadow-xs">
+                    {item.label}
+                  </span>
                 </div>
-                <div className="text-[11px] font-bold uppercase tracking-widest text-[#1853CF] mb-2">{item.label}</div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1420] mb-3 leading-tight">{item.title}</h3>
+
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B1420] mb-3 leading-tight tracking-tight">
+                  {item.title}
+                </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -317,15 +339,15 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v, i) => {
               const gradients = [
-                'from-[#1853CF] via-[#6095F8] to-white',
-                'from-[#1D4ED8] via-[#6DA5FA] to-white',
-                'from-[#2563EB] via-[#78AEFB] to-white',
-                'from-[#1E40AF] via-[#5988EF] to-white',
+                'from-[#1853CF] via-[#6095F8] to-[#EDF4FF]',
+                'from-[#1D4ED8] via-[#6DA5FA] to-[#EDF4FF]',
+                'from-[#2563EB] via-[#78AEFB] to-[#EDF4FF]',
+                'from-[#1E40AF] via-[#5988EF] to-[#EDF4FF]',
               ];
               return (
                 <div
                   key={i}
-                  className={`group relative h-full min-h-[340px] rounded-3xl bg-gradient-to-b ${gradients[i % gradients.length]} p-7 flex flex-col justify-between overflow-hidden border border-blue-100/70 shadow-[0_10px_32px_rgba(24,83,207,0.08)] hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(24,83,207,0.16)] transition-all duration-300`}
+                  className={`group relative h-full min-h-[340px] rounded-3xl bg-gradient-to-b ${gradients[i % gradients.length]} p-7 flex flex-col justify-between overflow-hidden border border-blue-300/80 shadow-[0_12px_32px_rgba(24,83,207,0.12)] hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(24,83,207,0.18)] transition-all duration-300`}
                 >
                   <div>
                     <h3 className="text-xl font-extrabold text-white leading-tight tracking-tight">
@@ -379,7 +401,7 @@ export default function AboutPage() {
                   <img
                     src={member.avatar}
                     alt={member.name}
-                    className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-[50%_18%] mix-blend-multiply group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1420]/85 via-[#0B1420]/45 to-transparent group-hover:h-20 transition-all duration-500" />
                   <div className="absolute bottom-3.5 left-5 right-5 text-center transition-all duration-500">

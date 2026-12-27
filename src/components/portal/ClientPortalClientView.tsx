@@ -1140,12 +1140,12 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
                   </div>
                   <h3 className="text-xl font-bold">{portal.agencyContactName || 'Adharsh Katari'}</h3>
                   <p className="text-xs text-blue-100">
-                    {portal.agencyContactPhone || '+91 93922 41180'} · {portal.agencyContactEmail || 'hello@bgrowth.solutions'}
+                    {portal.agencyContactPhone || '+91 63091 89339'} · {portal.agencyContactEmail || 'bgrowthsolutions8@gmail.com'}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   <a
-                    href={`https://wa.me/${(portal.agencyContactPhone || '919392241180').replace(/[^0-9]/g, '')}`}
+                    href={`https://wa.me/${(portal.agencyContactPhone || '916309189339').replace(/[^0-9]/g, '')}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-5 py-2.5 rounded-full bg-white text-[#1853CF] text-xs font-bold hover:bg-blue-50 transition-colors"

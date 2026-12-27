@@ -21,6 +21,11 @@ interface Props {
   newInquiries: number;
   activePortals: number;
   dealsCount: number;
+  monthlySeries: {
+    month: string;
+    projects: number;
+    revenue: number;
+  }[];
 }
 
 export default function AdminDashboardCharts({
@@ -29,6 +34,7 @@ export default function AdminDashboardCharts({
   newInquiries,
   activePortals,
   dealsCount,
+  monthlySeries,
 }: Props) {
   const [mounted, setMounted] = useState(false);
   const [range, setRange] = useState<'6m' | '12m'>('6m');
@@ -37,25 +43,7 @@ export default function AdminDashboardCharts({
     setMounted(true);
   }, []);
 
-  const growthSeries =
-    range === '6m'
-      ? [
-          { month: 'Jul', projects: 12, revenue: 4.8 },
-          { month: 'Aug', projects: 15, revenue: 6.2 },
-          { month: 'Sep', projects: 14, revenue: 5.9 },
-          { month: 'Oct', projects: 19, revenue: 8.4 },
-          { month: 'Nov', projects: 22, revenue: 10.6 },
-          { month: 'Dec', projects: 26, revenue: 12.5 },
-        ]
-      : [
-          { month: 'Jan', projects: 6, revenue: 2.1 },
-          { month: 'Mar', projects: 9, revenue: 3.4 },
-          { month: 'May', projects: 11, revenue: 4.2 },
-          { month: 'Jul', projects: 12, revenue: 4.8 },
-          { month: 'Sep', projects: 14, revenue: 5.9 },
-          { month: 'Nov', projects: 22, revenue: 10.6 },
-          { month: 'Dec', projects: 26, revenue: 12.5 },
-        ];
+  const growthSeries = range === '6m' ? monthlySeries.slice(-6) : monthlySeries;
 
   const totalWorks = worksByType.Websites + worksByType.Posters + worksByType.Videos || 1;
   const breakdown = [

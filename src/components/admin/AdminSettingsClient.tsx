@@ -133,7 +133,7 @@ export default function AdminSettingsClient({ initialSettings }: { initialSettin
               </label>
               <input
                 type="email"
-                value={settings.contactEmail || 'hello@bgrowth.solutions'}
+                value={settings.contactEmail || 'bgrowthsolutions8@gmail.com'}
                 onChange={(e) => handleChange('contactEmail', e.target.value)}
                 className={inputClass}
               />
@@ -144,7 +144,7 @@ export default function AdminSettingsClient({ initialSettings }: { initialSettin
               </label>
               <input
                 type="text"
-                value={settings.contactPhone || '+91 93922 41180'}
+                value={settings.contactPhone || '+91 63091 89339'}
                 onChange={(e) => handleChange('contactPhone', e.target.value)}
                 className={inputClass}
               />
@@ -155,7 +155,7 @@ export default function AdminSettingsClient({ initialSettings }: { initialSettin
               </label>
               <input
                 type="text"
-                value={settings.whatsappNumber || '+919392241180'}
+                value={settings.whatsappNumber || '+916309189339'}
                 onChange={(e) => handleChange('whatsappNumber', e.target.value)}
                 className={inputClass}
               />

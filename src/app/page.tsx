@@ -57,7 +57,7 @@ export default async function HomePage() {
   ].slice(0, 2);
 
   const stats = [
-    { num: '150+', label: 'Projects Delivered' },
+    { num: '10+', label: 'Projects Delivered' },
     { num: '98%', label: 'Client Satisfaction' },
     { num: '24/7', label: 'Support Available' },
   ];
@@ -67,25 +67,25 @@ export default async function HomePage() {
       icon: Zap,
       title: 'Speed to Market',
       desc: 'Most projects delivered in 2–4 weeks, not months. Agile sprints with daily updates.',
-      gradient: 'from-[#1853CF] via-[#6095F8] to-white',
+      gradient: 'from-[#1853CF] via-[#6095F8] to-[#EDF4FF]',
     },
     {
       icon: Globe,
       title: 'Global Standards',
       desc: 'Next.js, Lighthouse 95+, WCAG AA — built to international engineering benchmarks.',
-      gradient: 'from-[#1D4ED8] via-[#6DA5FA] to-white',
+      gradient: 'from-[#1D4ED8] via-[#6DA5FA] to-[#EDF4FF]',
     },
     {
       icon: Layers,
       title: 'Full-Stack Creative',
       desc: 'Web, apps, branding, video, AI agents, and n8n automation all under one roof.',
-      gradient: 'from-[#2563EB] via-[#78AEFB] to-white',
+      gradient: 'from-[#2563EB] via-[#78AEFB] to-[#EDF4FF]',
     },
     {
       icon: Star,
       title: 'Fixed-Price Clarity',
       desc: 'No hidden retainer fees. Clear milestones, deliverables agreed before work begins.',
-      gradient: 'from-[#1E40AF] via-[#5988EF] to-white',
+      gradient: 'from-[#1E40AF] via-[#5988EF] to-[#EDF4FF]',
     },
   ];
 
@@ -95,7 +95,7 @@ export default async function HomePage() {
       icon: Search,
       title: 'Diagnose',
       subtitle: 'Growth Audit & Leaks',
-      gradient: 'from-[#4E8BFF] via-[#C3DBFF] to-white',
+      gradient: 'from-[#4E8BFF] via-[#C3DBFF] to-[#EDF4FF]',
       iconColor: 'text-[#1853CF]',
     },
     {
@@ -103,7 +103,7 @@ export default async function HomePage() {
       icon: Compass,
       title: 'Prescribe',
       subtitle: 'AI & Tech Blueprint',
-      gradient: 'from-[#5B94FF] via-[#CBE0FF] to-white',
+      gradient: 'from-[#5B94FF] via-[#CBE0FF] to-[#EDF4FF]',
       iconColor: 'text-[#1853CF]',
     },
     {
@@ -111,7 +111,7 @@ export default async function HomePage() {
       icon: PenTool,
       title: 'Prototype',
       subtitle: 'Figma UI & Motion',
-      gradient: 'from-[#4583FD] via-[#BBD6FF] to-white',
+      gradient: 'from-[#4583FD] via-[#BBD6FF] to-[#EDF4FF]',
       iconColor: 'text-[#1853CF]',
     },
     {
@@ -119,7 +119,7 @@ export default async function HomePage() {
       icon: Code2,
       title: 'Engineer',
       subtitle: 'Full-Stack & 4K Shoot',
-      gradient: 'from-[#4E8BFF] via-[#C3DBFF] to-white',
+      gradient: 'from-[#4E8BFF] via-[#C3DBFF] to-[#EDF4FF]',
       iconColor: 'text-[#1853CF]',
     },
     {
@@ -127,7 +127,7 @@ export default async function HomePage() {
       icon: Gauge,
       title: 'Validate',
       subtitle: 'Lighthouse 98+ & CRO',
-      gradient: 'from-[#5B94FF] via-[#CBE0FF] to-white',
+      gradient: 'from-[#5B94FF] via-[#CBE0FF] to-[#EDF4FF]',
       iconColor: 'text-[#1853CF]',
     },
     {
@@ -135,7 +135,7 @@ export default async function HomePage() {
       icon: TrendingUp,
       title: 'Scale',
       subtitle: 'Live Client Portal',
-      gradient: 'from-[#4583FD] via-[#BBD6FF] to-white',
+      gradient: 'from-[#4583FD] via-[#BBD6FF] to-[#EDF4FF]',
       iconColor: 'text-[#1853CF]',
     },
   ];
@@ -266,7 +266,7 @@ export default async function HomePage() {
             {steps.map((step, i) => (
               <SectionReveal key={step.n} delay={i * 0.04}>
                 <div
-                  className={`h-full rounded-2xl bg-gradient-to-b ${step.gradient} border border-blue-200/70 shadow-[0_12px_30px_rgba(24,83,207,0.09)] px-4 pt-8 pb-7 text-center flex flex-col items-center justify-between hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(24,83,207,0.16)] transition-all duration-300 group`}
+                  className={`h-full rounded-2xl bg-gradient-to-b ${step.gradient} border border-blue-300/80 shadow-[0_12px_30px_rgba(24,83,207,0.12)] px-4 pt-8 pb-7 text-center flex flex-col items-center justify-between hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(24,83,207,0.18)] transition-all duration-300 group`}
                 >
                   <div className="relative mb-6">
                     <div className="w-16 h-16 rounded-2xl bg-white/90 shadow-[0_8px_20px_rgba(11,20,32,0.06)] flex items-center justify-center group-hover:scale-105 transition-transform">
@@ -310,7 +310,7 @@ export default async function HomePage() {
             {whyUs.map((w, i) => (
               <SectionReveal key={i} delay={i * 0.06}>
                 <div
-                  className={`group relative h-full min-h-[370px] rounded-3xl bg-gradient-to-b ${w.gradient} p-7 flex flex-col justify-between overflow-hidden border border-blue-100/70 shadow-[0_10px_32px_rgba(24,83,207,0.08)] hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(24,83,207,0.16)] transition-all duration-300`}
+                  className={`group relative h-full min-h-[370px] rounded-3xl bg-gradient-to-b ${w.gradient} p-7 flex flex-col justify-between overflow-hidden border border-blue-300/80 shadow-[0_12px_32px_rgba(24,83,207,0.12)] hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(24,83,207,0.18)] transition-all duration-300`}
                 >
                   {/* Top Headline */}
                   <div>

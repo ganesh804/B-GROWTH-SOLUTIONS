@@ -4,14 +4,14 @@ import ContactForm from '@/components/contact/ContactForm';
 
 export const metadata = {
   title: 'Contact Us — Start a Project | B Growth Solutions',
-  description: 'Get in touch with B Growth Solutions in Hyderabad. Direct founder line, transparent pricing, and fast response times.',
+  description: 'Get in touch with B Growth Solutions in Madanapalle (MPL). Direct founder line, transparent pricing, and fast response times.',
 };
 
 const contactDetails = [
-  { icon: Mail, label: 'Official Studio Email', value: 'contact@bgrowthagency.com', href: 'mailto:contact@bgrowthagency.com' },
-  { icon: Phone, label: 'Direct Agency Line', value: '+91 93922 41180', href: 'tel:+919392241180' },
-  { icon: MessageSquare, label: 'Instant WhatsApp Desk', value: '+91 93922 41180', href: 'https://wa.me/919392241180?text=Hi%20Adharsh,%20I%20am%20interested%20in%20partnering%20with%20B%20Growth%20Agency.' },
-  { icon: MapPin, label: 'Headquarters', value: 'HITEC City, Hyderabad, TG, India', href: 'https://maps.google.com/?q=HITEC+City+Hyderabad' },
+  { icon: Mail, label: 'Official Studio Email', value: 'bgrowthsolutions8@gmail.com', href: 'mailto:bgrowthsolutions8@gmail.com' },
+  { icon: Phone, label: 'Direct Agency Line', value: '+91 63091 89339', href: 'tel:+916309189339' },
+  { icon: MessageSquare, label: 'Instant WhatsApp Desk', value: '+91 63091 89339', href: 'https://wa.me/916309189339?text=Hi%20Adharsh,%20I%20am%20interested%20in%20partnering%20with%20B%20Growth%20Solutions.' },
+  { icon: MapPin, label: 'Headquarters', value: 'Madanapalle (MPL), AP, India', href: 'https://maps.google.com/?q=Madanapalle,Andhra+Pradesh' },
 ];
 
 const hours = [
@@ -141,13 +141,13 @@ export default function ContactPage() {
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1853CF]">Studio Location</span>
-                <h3 className="text-xl sm:text-2xl font-semibold text-[#0B1420] tracking-tight">HITEC City, Hyderabad</h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Telangana, India — 500081 (Available for in-person strategic briefings)</p>
+                <h3 className="text-xl sm:text-2xl font-semibold text-[#0B1420] tracking-tight">Madanapalle (MPL)</h3>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Andhra Pradesh, India — 517325 (Available for in-person strategic briefings)</p>
               </div>
             </div>
 
             <a
-              href="https://maps.google.com/?q=HITEC+City+Hyderabad"
+              href="https://maps.google.com/?q=Madanapalle,Andhra+Pradesh"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#1853CF] text-white hover:bg-[#1447B3] text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-[0_6px_20px_rgba(24,83,207,0.28)]"
@@ -161,7 +161,7 @@ export default function ContactPage() {
           <div className="rounded-3xl overflow-hidden border border-slate-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.06)] h-80 sm:h-96 relative bg-slate-100">
             <iframe
               title="B Growth Solutions Studio Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.3079978648116!2d78.37877807516625!3d17.445209383452298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93dc8c5d69df%3A0x19688beb557fa0ee!2sHITEC%20City%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps?q=Madanapalle,Andhra+Pradesh&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0 }}
