@@ -9,13 +9,14 @@ import {
   LayoutDashboard,
   Eye,
   EyeOff,
-  Sparkles,
   ArrowLeft,
 } from 'lucide-react';
 
 export default function PortalLookupPage() {
   const [mode, setMode] = useState<'client' | 'admin'>('client');
   const [token, setToken] = useState('');
+  const [clientPin, setClientPin] = useState('');
+  const [showClientPin, setShowClientPin] = useState(false);
   const [error, setError] = useState('');
 
   // Admin login state
@@ -178,10 +179,38 @@ export default function PortalLookupPage() {
 
       {/* RIGHT PANEL — Clean White Form */}
       <div className="lg:col-span-6 px-6 py-8 sm:px-14 lg:px-20 flex flex-col justify-center max-w-xl mx-auto w-full">
+        {/* Portal Mode Switcher */}
+        <div className="flex items-center justify-center mb-6">
+          <div className="inline-flex items-center p-1 rounded-full bg-[#F3F5F9] border border-slate-200/80">
+            <button
+              type="button"
+              onClick={() => { setMode('client'); setError(''); }}
+              className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
+                mode === 'client'
+                  ? 'bg-[#1853CF] text-white shadow-sm'
+                  : 'text-slate-600 hover:text-[#0B1420]'
+              }`}
+            >
+              Client Portal
+            </button>
+            <button
+              type="button"
+              onClick={() => { setMode('admin'); setError(''); }}
+              className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
+                mode === 'admin'
+                  ? 'bg-[#1853CF] text-white shadow-sm'
+                  : 'text-slate-600 hover:text-[#0B1420]'
+              }`}
+            >
+              Admin Portal
+            </button>
+          </div>
+        </div>
+
         {/* Welcome Heading */}
         <div className="text-center mb-7">
           <h2 className="text-2xl sm:text-[1.85rem] font-bold text-[#0B1420] tracking-tight">
-            Welcome Back
+            {mode === 'client' ? 'Client Portal' : 'Admin Portal'}
           </h2>
           <p className="text-xs text-slate-400 mt-1.5">
             {mode === 'client'
@@ -198,11 +227,40 @@ export default function PortalLookupPage() {
                 type="text"
                 value={token}
                 onChange={(e) => { setToken(e.target.value); setError(''); }}
-                placeholder="Project access token (e.g. apex-wealth)"
+                placeholder="Project access token"
                 className="w-full px-4 py-3.5 rounded-2xl bg-[#F3F5F9] border border-transparent text-sm font-medium text-[#0B1420] placeholder:text-slate-400 focus:outline-none focus:border-[#1853CF]/40 focus:bg-white focus:ring-4 focus:ring-[#1853CF]/10 transition-all"
               />
-              {error && <p className="text-xs text-rose-500 mt-1.5 font-medium">{error}</p>}
             </div>
+
+            <div className="relative">
+              <input
+                id="portal-pin"
+                type={showClientPin ? 'text' : 'password'}
+                value={clientPin}
+                onChange={(e) => { setClientPin(e.target.value); setError(''); }}
+                placeholder="Access PIN (if required)"
+                className="w-full px-4 py-3.5 pr-11 rounded-2xl bg-[#F3F5F9] border border-transparent text-sm font-medium text-[#0B1420] placeholder:text-slate-400 focus:outline-none focus:border-[#1853CF]/40 focus:bg-white focus:ring-4 focus:ring-[#1853CF]/10 transition-all"
+              />
+              <button
+                type="button"
+                onClick={() => setShowClientPin(!showClientPin)}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                aria-label="Toggle access PIN visibility"
+              >
+                {showClientPin ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+
+            <div className="flex justify-end">
+              <Link
+                href="/contact"
+                className="text-xs font-medium text-slate-400 hover:text-[#1853CF] transition-colors"
+              >
+                Need an access token?
+              </Link>
+            </div>
+
+            {error && <p className="text-xs text-rose-500 font-medium">{error}</p>}
 
             <button
               type="submit"
@@ -221,23 +279,15 @@ export default function PortalLookupPage() {
               <div className="border-t border-slate-200/80 w-full" />
             </div>
 
-            {/* Direct Google Login + Demo Token */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Direct Google Login */}
+            <div>
               <a
                 href="/api/auth/google"
-                className="py-2.5 px-3 rounded-2xl border border-slate-200/90 hover:border-[#1853CF]/40 hover:bg-[#F8FAFF] text-xs font-semibold text-[#0B1420] flex items-center justify-center gap-2 transition-all"
+                className="w-full py-2.5 px-3 rounded-2xl border border-slate-200/90 hover:border-[#1853CF]/40 hover:bg-[#F8FAFF] text-xs font-semibold text-[#0B1420] flex items-center justify-center gap-2 transition-all"
               >
                 <GoogleIcon />
-                <span>Google</span>
+                <span>Continue with Google</span>
               </a>
-              <button
-                type="button"
-                onClick={() => { setToken('apex-wealth'); setError(''); }}
-                className="py-2.5 px-3 rounded-2xl border border-slate-200/90 hover:border-[#1853CF]/40 hover:bg-[#F8FAFF] text-xs font-semibold text-[#0B1420] flex items-center justify-center gap-1.5 transition-all"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#1853CF]" />
-                <span>Demo Token</span>
-              </button>
             </div>
           </form>
         ) : (
@@ -320,32 +370,7 @@ export default function PortalLookupPage() {
           </form>
         )}
 
-        <div className="mt-7 text-center space-y-2 text-xs text-slate-400">
-          <div>
-            {mode === 'client' ? (
-              <>
-                Team or Studio Lead?{' '}
-                <button
-                  type="button"
-                  onClick={() => { setMode('admin'); setError(''); }}
-                  className="text-[#1853CF] font-semibold hover:underline"
-                >
-                  Admin Portal
-                </button>
-              </>
-            ) : (
-              <>
-                Looking for project tracking?{' '}
-                <button
-                  type="button"
-                  onClick={() => { setMode('client'); setError(''); }}
-                  className="text-[#1853CF] font-semibold hover:underline"
-                >
-                  Client Portal
-                </button>
-              </>
-            )}
-          </div>
+        <div className="mt-7 text-center text-xs text-slate-400">
           <div>
             <Link href="/" className="inline-flex items-center gap-1 text-[11px] hover:text-[#1853CF] transition-colors">
               <ArrowLeft className="w-3 h-3" />

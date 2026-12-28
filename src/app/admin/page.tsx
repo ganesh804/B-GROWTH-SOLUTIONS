@@ -120,7 +120,7 @@ export default async function AdminDashboardPage() {
     {
       label: 'Open Operations Tasks',
       value: String(openTasksCount),
-      trend: `${activePortalsCount} portals`,
+      trend: `${activePortalsCount} ${activePortalsCount === 1 ? 'portal' : 'portals'}`,
       sub: 'View team task board',
       href: '/admin/tasks',
       illustration: 'tasks',

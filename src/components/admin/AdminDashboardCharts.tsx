@@ -101,37 +101,46 @@ export default function AdminDashboardCharts({
         </div>
 
         <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={growthSeries} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <defs>
-                <linearGradient id="cobaltArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#1853CF" stopOpacity={0.22} />
-                  <stop offset="95%" stopColor="#1853CF" stopOpacity={0.01} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E2E8F0" />
-              <XAxis dataKey="month" fontSize={11} tickLine={false} axisLine={false} stroke="#94A3B8" />
-              <YAxis fontSize={11} tickLine={false} axisLine={false} stroke="#94A3B8" />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '16px',
-                  boxShadow: '0 12px 30px rgba(15,23,42,0.08)',
-                  fontSize: '12px',
-                }}
-              />
-              <Area
-                type="monotone"
-                dataKey="revenue"
-                name="Revenue (₹L)"
-                stroke="#1853CF"
-                strokeWidth={2.5}
-                fillOpacity={1}
-                fill="url(#cobaltArea)"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
+          {growthSeries.every((m) => m.revenue === 0 && m.projects === 0) ? (
+            <div className="h-full w-full rounded-2xl bg-[#F8FAFF] border border-dashed border-blue-200/80 flex flex-col items-center justify-center text-center px-6">
+              <p className="text-sm font-semibold text-[#0B1420]">No revenue or delivery data yet</p>
+              <p className="text-xs text-slate-500 mt-1 max-w-sm">
+                Add portfolio projects or mark invoices as paid to see your monthly growth trajectory here.
+              </p>
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={growthSeries} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="cobaltArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#1853CF" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="#1853CF" stopOpacity={0.01} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E2E8F0" />
+                <XAxis dataKey="month" fontSize={11} tickLine={false} axisLine={false} stroke="#94A3B8" />
+                <YAxis fontSize={11} tickLine={false} axisLine={false} stroke="#94A3B8" />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '16px',
+                    boxShadow: '0 12px 30px rgba(15,23,42,0.08)',
+                    fontSize: '12px',
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="revenue"
+                  name="Revenue (₹L)"
+                  stroke="#1853CF"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#cobaltArea)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          )}
         </div>
       </div>
 
@@ -158,7 +167,7 @@ export default function AdminDashboardCharts({
               <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                 <div
                   className={`h-full rounded-full ${item.color} transition-all duration-500`}
-                  style={{ width: `${Math.max(item.pct, 8)}%` }}
+                  style={{ width: `${item.count === 0 ? 0 : Math.max(item.pct, 8)}%` }}
                 />
               </div>
             </div>

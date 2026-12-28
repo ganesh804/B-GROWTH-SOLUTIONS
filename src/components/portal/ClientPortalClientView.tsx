@@ -45,11 +45,18 @@ type ModuleId =
   | 'files'
   | 'approvals'
   | 'notifications'
-  | 'history';
+  | 'history'
+  | 'profile';
 
 export default function ClientPortalClientView({ portal, contract }: Props) {
   const [activeTab, setActiveTab] = useState<ModuleId>('dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Client Profile State
+  const [profileName, setProfileName] = useState<string>(portal.clientName || 'Client');
+  const [profileCompany, setProfileCompany] = useState<string>(portal.company || '');
+  const [profileEmail, setProfileEmail] = useState<string>(portal.clientEmail || '');
+  const [savingProfile, setSavingProfile] = useState(false);
 
   // Live Chat State
   const [messages, setMessages] = useState<any[]>(portal.messages || []);
@@ -91,7 +98,35 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
     .reduce((acc, inv) => acc + (Number(inv.total) || 0), 0);
   const pendingAmount = Math.max(0, totalInvoiced - paidAmount);
 
-  const firstName = (portal.clientName || 'Client').split(' ')[0];
+  const firstName = (profileName || 'Client').split(' ')[0];
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileName.trim() || savingProfile) return;
+    setSavingProfile(true);
+    try {
+      const res = await fetch(`/api/portal/${portal.token}/profile`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          clientName: profileName.trim(),
+          company: profileCompany.trim(),
+          clientEmail: profileEmail.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.profile) {
+        setProfileName(data.profile.clientName);
+        setProfileCompany(data.profile.company);
+        setProfileEmail(data.profile.clientEmail);
+        showConfirmation('Your profile details have been updated.');
+      }
+    } catch {
+      showConfirmation('Could not save profile changes. Please try again.');
+    } finally {
+      setSavingProfile(false);
+    }
+  };
 
   const handleSendMessage = async (e: React.FormEvent, customText?: string) => {
     e.preventDefault();
@@ -247,7 +282,7 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
               className="w-9 h-9 rounded-xl object-cover shadow-[0_6px_14px_rgba(11,20,32,0.2)] flex-shrink-0"
             />
             <span className="text-[15px] font-bold tracking-tight text-white">
-              B Growth
+              Growth Solutions
             </span>
           </Link>
           <div>
@@ -322,23 +357,10 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
           </button>
         </div>
 
-        {/* Client Account Pill */}
-        <div className="rounded-2xl bg-black/15 border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-white text-[#1853CF] font-bold text-xs flex items-center justify-center flex-shrink-0">
-              {(portal.company || 'C').slice(0, 2).toUpperCase()}
-            </div>
-            <div className="min-w-0 leading-tight">
-              <div className="text-xs font-semibold text-white truncate">{portal.company}</div>
-              <div className="text-[10px] text-blue-200">Client</div>
-            </div>
-          </div>
-        </div>
-
         {/* Logout */}
         <Link
           href="/portal"
-          className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-colors"
+          className="rounded-2xl bg-black/15 hover:bg-black/25 border border-white/15 px-3.5 py-2.5 flex items-center justify-center gap-2.5 text-xs font-semibold text-white transition-colors"
         >
           <LogOut className="w-4 h-4" />
           <span>Logout</span>
@@ -388,15 +410,20 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
               )}
             </button>
 
-            <div className="flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-white border border-slate-200/80 shadow-[0_2px_8px_rgba(15,23,42,0.03)]">
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              title="Update your profile details"
+              className="flex items-center gap-3 pl-2.5 pr-4 py-2 rounded-full bg-white border border-slate-200/80 hover:border-[#1853CF]/40 shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition-all cursor-pointer"
+            >
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1853CF] to-[#3B76EA] text-white flex items-center justify-center text-xs font-bold">
                 {firstName.charAt(0).toUpperCase()}
               </div>
               <div className="hidden sm:block text-left leading-tight">
-                <div className="text-xs font-semibold text-[#0B1420]">{portal.clientName}</div>
-                <div className="text-[10px] text-slate-400 font-medium">{portal.company}</div>
+                <div className="text-xs font-semibold text-[#0B1420]">{profileName}</div>
+                <div className="text-[10px] text-slate-400 font-medium">{profileCompany}</div>
               </div>
-            </div>
+            </button>
           </div>
         </header>
 
@@ -1159,6 +1186,86 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
                     Explore More Services
                   </Link>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* ==============================================================
+              10. PROFILE / ACCOUNT DETAILS TAB
+              ============================================================== */}
+          {activeTab === 'profile' && (
+            <div className="max-w-2xl mx-auto">
+              <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-[0_10px_30px_rgba(15,23,42,0.04)] space-y-6">
+                <div className="flex items-center gap-4 pb-5 border-b border-slate-100">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#1853CF] to-[#3B76EA] text-white flex items-center justify-center text-xl font-bold shadow-md">
+                    {firstName.charAt(0).toUpperCase()}
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-bold text-[#0B1420]">My Account Details</h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Update your name, company, and contact email for this project portal
+                    </p>
+                  </div>
+                </div>
+
+                <form onSubmit={handleSaveProfile} className="space-y-4">
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={profileName}
+                      onChange={(e) => setProfileName(e.target.value)}
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F3F5F9] border border-transparent text-sm font-medium text-[#0B1420] focus:outline-none focus:border-[#1853CF]/40 focus:bg-white focus:ring-4 focus:ring-[#1853CF]/10 transition-all"
+                      placeholder="Your full name"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Company / Brand Name
+                    </label>
+                    <input
+                      type="text"
+                      value={profileCompany}
+                      onChange={(e) => setProfileCompany(e.target.value)}
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F3F5F9] border border-transparent text-sm font-medium text-[#0B1420] focus:outline-none focus:border-[#1853CF]/40 focus:bg-white focus:ring-4 focus:ring-[#1853CF]/10 transition-all"
+                      placeholder="Company or brand"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      value={profileEmail}
+                      onChange={(e) => setProfileEmail(e.target.value)}
+                      className="w-full px-4 py-3 rounded-2xl bg-[#F3F5F9] border border-transparent text-sm font-medium text-[#0B1420] focus:outline-none focus:border-[#1853CF]/40 focus:bg-white focus:ring-4 focus:ring-[#1853CF]/10 transition-all"
+                      placeholder="you@company.com"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('dashboard')}
+                      className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0B1420] transition-colors"
+                    >
+                      Back to Dashboard
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={savingProfile}
+                      className="px-6 py-2.5 rounded-full bg-[#1853CF] hover:bg-[#1447B3] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors disabled:opacity-60"
+                    >
+                      {savingProfile ? 'Saving...' : 'Save Details'}
+                    </button>
+                  </div>
+                </form>
               </div>
             </div>
           )}
