@@ -118,7 +118,7 @@ export default function ServicesPage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-4 sm:translate-y-4">
+          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-4 sm:translate-y-10">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               Services{' '}
               <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
