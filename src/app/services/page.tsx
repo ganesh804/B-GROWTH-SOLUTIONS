@@ -108,9 +108,9 @@ export default function ServicesPage() {
         {/* Bright Background Watermark */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-20 sm:-translate-y-28"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-24 sm:-translate-y-28"
         >
-          <span className="text-[clamp(2.2rem,7vw,7.2rem)] font-bold uppercase tracking-[-0.03em] text-white/30 whitespace-nowrap leading-none">
+          <span className="text-[clamp(1.6rem,6.4vw,7.2rem)] font-bold uppercase tracking-[-0.03em] text-white/30 whitespace-nowrap leading-none">
             STUDIO CAPABILITIES
           </span>
         </div>
@@ -118,7 +118,7 @@ export default function ServicesPage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-2 sm:translate-y-4">
+          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-3 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               Services{' '}
               <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
@@ -132,17 +132,17 @@ export default function ServicesPage() {
 
           {/* Bottom Bar: CTAs (Left) */}
           <div className="pt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-xs sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(24,83,207,0.35)] hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-[11px] sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(24,83,207,0.35)] hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <span>GET FREE PROPOSAL</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-white hover:bg-blue-50 text-[#0B1420] hover:text-[#1853CF] text-xs sm:text-sm font-bold rounded-full border border-slate-200 hover:border-[#1853CF] transition-all shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-6 py-2.5 bg-white hover:bg-blue-50 text-[#0B1420] hover:text-[#1853CF] text-[11px] sm:text-sm font-bold rounded-full border border-slate-200 hover:border-[#1853CF] transition-all shadow-xs whitespace-nowrap"
               >
                 <span>VIEW PRICING TIERS</span>
               </Link>
