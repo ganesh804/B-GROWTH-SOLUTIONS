@@ -108,7 +108,7 @@ export default function ServicesPage() {
         {/* Bright Background Watermark */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-24 sm:-translate-y-28"
+          className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden px-4 z-0 -translate-y-28 sm:-translate-y-28"
         >
           <span className="text-[clamp(1.6rem,6.4vw,7.2rem)] font-bold uppercase tracking-[-0.03em] text-white/30 whitespace-nowrap leading-none">
             STUDIO CAPABILITIES
@@ -118,7 +118,7 @@ export default function ServicesPage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 translate-y-3 sm:translate-y-4">
+          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-2 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               Services{' '}
               <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
