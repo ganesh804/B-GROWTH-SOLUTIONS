@@ -118,7 +118,7 @@ export default function ServicesPage() {
         <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 sm:px-10 lg:px-14">
 
           {/* Centered Hero Copy */}
-          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-2 sm:translate-y-4">
+          <div className="relative max-w-4xl mx-auto text-center my-auto py-4 sm:py-6 -translate-y-4 sm:translate-y-4">
             <h1 className="font-sans text-[clamp(2.25rem,4.6vw,3.85rem)] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:pb-16 sm:-translate-x-10">
               Services{' '}
               <span className="sm:relative sm:inline-block italic font-semibold text-blue-100">
@@ -130,9 +130,12 @@ export default function ServicesPage() {
             </h1>
           </div>
 
-          {/* Bottom Bar: CTAs (Left) */}
-          <div className="pt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+          {/* Bottom Bar: Description + CTAs (Left) */}
+          <div className="pt-6 flex flex-col items-start justify-end gap-4 max-w-xl">
+            <p className="text-xs sm:text-[13px] text-white/95 font-medium leading-relaxed">
+              Full-stack Next.js engineering, brand systems, cinematic video production, and AI automation — engineered under one roof for measurable growth.
+            </p>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               <Link
                 href="/quote"
                 className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 bg-gradient-to-r from-[#1853CF] to-[#3B82F6] hover:from-[#1446B0] hover:to-[#2563EB] text-white text-[11px] sm:text-sm font-bold rounded-full transition-all shadow-[0_10px_24px_rgba(24,83,207,0.35)] hover:-translate-y-0.5 whitespace-nowrap"
