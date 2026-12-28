@@ -119,10 +119,12 @@ export default function ClientPortalClientView({ portal, contract }: Props) {
         setProfileName(data.profile.clientName);
         setProfileCompany(data.profile.company);
         setProfileEmail(data.profile.clientEmail);
-        showConfirmation('Your profile details have been updated.');
+        setActionBanner('Your profile details have been updated.');
+        setTimeout(() => setActionBanner(''), 3500);
       }
     } catch {
-      showConfirmation('Could not save profile changes. Please try again.');
+      setActionBanner('Could not save profile changes. Please try again.');
+      setTimeout(() => setActionBanner(''), 3500);
     } finally {
       setSavingProfile(false);
     }
